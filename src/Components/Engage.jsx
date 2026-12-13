@@ -97,6 +97,62 @@ export default function Engage() {
   return (
     <LandingPage headerOnly>
 
+    <section className="relative w-full overflow-hidden font-sans bg-[#141D14]">
+      <div className="relative w-full min-h-120 sm:min-h-135 md:min-h-145 lg:min-h-155 flex items-center">
+        <img
+          src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=85"
+          alt="Hands cradling dark soil with a growing green sapling"
+          className="
+            pointer-events-none select-none
+            absolute inset-0 w-full h-full
+            object-cover object-center
+          "
+        />
+
+        <div
+          aria-hidden="true"
+          className="
+            pointer-events-none absolute inset-0
+            bg-linear-to-t from-black/80 via-black/60 to-black/45
+            md:bg-linear-to-r md:from-black/75 md:via-black/45 md:to-black/25
+          "
+        />
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-16 py-14 sm:py-16 md:py-20 lg:py-24">
+          <div className="max-w-lg">
+            <h1 className="text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.13] text-white drop-shadow-xs">
+              Don’t just
+              <br />
+              Watch Change.
+              <br />
+              <span className="text-[#96D13B]">Grow it.</span>
+            </h1>
+
+            <p className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-[15px] text-white/90 leading-[1.65] max-w-md font-normal drop-shadow-xs">
+              Change begins when someone chooses to care. Together, we can turn
+              small actions into lasting impact for people and the planet.
+            </p>
+
+            <div className="mt-7 sm:mt-8 flex flex-col min-[430px]:flex-row items-stretch min-[430px]:items-center gap-3 sm:gap-4">
+              <a
+                href="#start-action"
+                className="inline-flex items-center justify-center rounded-full border border-white/60 bg-black/25 backdrop-blur-xs px-6 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-[13.5px] font-semibold text-white transition-all duration-200 hover:bg-[#96D13B] hover:border-[#96D13B] hover:text-[#11240C] focus:outline-none focus:ring-2 focus:ring-[#96D13B]/60"
+              >
+                Start Your Green Action
+              </a>
+
+              <a
+                href="#engage"
+                className="inline-flex items-center justify-center rounded-full border border-white/60 bg-black/25 backdrop-blur-xs px-6 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-[13.5px] font-semibold text-white transition-all duration-200 hover:bg-white hover:border-white hover:text-[#141D14] focus:outline-none focus:ring-2 focus:ring-white/60"
+              >
+                Explore Ways to Engage
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contact-us" className="w-full min-h-screen bg-[#0D663E] text-white font-sans py-12 sm:py-16 md:py-20 lg:py-24 px-5 sm:px-8 md:px-12 lg:px-16">
       <div className="max-w-395 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col justify-between">
