@@ -1,7 +1,7 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase  } from '../lib/supaBaseClient';
 import { useRouteId } from '../hooks/useRouteId';
-import { useState, useEffect, useRef } from 'react';
 import Footer from '../Components/Footer';
 import { Link } from 'react-router';
 
@@ -854,7 +854,7 @@ export default function HomePage({ headerOnly = false, children }) {
         >
           <div className="relative min-h-80 overflow-hidden bg-[#E8ECE9] sm:min-h-110 lg:min-h-155">
             <img
-              src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1600&q=85"
+              src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=1600&q=85"
               alt=""
               aria-hidden="true"
               loading="lazy"
