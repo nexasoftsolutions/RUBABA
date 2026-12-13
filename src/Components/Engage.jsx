@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from 'react';
 import LandingPage from '../pages/LandingPage';
 import { useParams } from 'react-router';
+import Footer from './Footer';
 
 const testimonials = [
   {
@@ -612,6 +613,8 @@ export default function Engage() {
         </button>
       </div>
     </section>
+    <Footer/>
     </LandingPage>
+
   );
 }

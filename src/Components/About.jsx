@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import LandingPage from '../pages/LandingPage';
 import { useLayoutEffect } from 'react';
+import Footer from './Footer';
 
 const pillars = [
   {
@@ -481,6 +482,7 @@ export default function About() {
         </div>
       </div>
     </section>
+    <Footer/>
     </LandingPage>
   );
 }
