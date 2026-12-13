@@ -1,5 +1,5 @@
 import SelectDetailsPage from "./Components/SelectDetailsPage"
-import { Route, Routes, useLocation } from "react-router"
+import { Navigate, Route, Routes, useLocation } from "react-router"
 import SelectAreaPage from "./Components/SelectAreaPage"
 import { useAuthSession } from "./hooks/useAuthSession"
 import TreesProducts from "./Components/TreesProducts"
@@ -15,6 +15,8 @@ import CartPage from "./Components/CartPage"
 import { toast } from "react-toastify"
 import SignUp from "./Auth/Signup"
 import Login from "./Auth/Login"
+import About from "./Components/About"
+import Engage from "./Components/Engage"
 
 const App = () => {
 
@@ -25,7 +27,13 @@ const App = () => {
     const root = document.documentElement
     const previousScrollBehavior = root.style.scrollBehavior
     root.style.scrollBehavior = "auto"
-    window.scrollTo(0, 0)
+    if (
+      location.pathname !== "/about/our-mission" &&
+      location.pathname !== "/engage/start-campaign" &&
+      location.pathname !== "/engage/testimonials"
+    ) {
+      window.scrollTo(0, 0)
+    }
     root.style.scrollBehavior = previousScrollBehavior
   }, [location.pathname])
   
@@ -45,6 +53,11 @@ const App = () => {
       <Routes>
         <Route index path="/" element={<LandingPage/>} />
         <Route path="/volunteer" element={<VolunteerPage/>} />
+        <Route path="/about/our-apporch" element={<Navigate replace to="/about/our-approach" />} />
+        <Route path="/about/:slug" element={<About/>} />
+
+        <Route path="/engage/:slug" element={<Engage/>} />
+
 
         <Route path="/auth/login/:id" element={<Login/>} />
         <Route path="/auth/signup/:id" element={<SignUp/>} />

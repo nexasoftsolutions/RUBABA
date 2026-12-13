@@ -5,6 +5,23 @@ import { useState, useEffect, useRef } from 'react';
 import Footer from '../Components/Footer';
 import { Link } from 'react-router';
 
+const ABOUT_MENU_ITEMS = [
+  { label: 'Our Approach', slug: 'our-approach' },
+  { label: 'Mission & Vision', slug: 'our-mission' },
+  { label: 'Our Journey' },
+  { label: 'Our Impact', href: '#our-impact' },
+  { label: 'Our Team' },
+  { label: 'Gallery' },
+];
+
+const ENGAGE_MENU_ITEMS = [
+  { label: 'Corporate Partnerships', path: '/engage/contact-us' },
+  { label: 'Ways to Engage', path: '/volunteer' },
+  { label: 'Start a Campaign', path: '/engage/start-campaign' },
+  { label: 'Testimonials', path: '/engage/testimonials' },
+  { label: 'Contact Us', path: '/engage/contact-us' },
+];
+
 const TRANSLATIONS = {
   en: {
     brandName: 'Sabz Civic',
@@ -14,6 +31,25 @@ const TRANSLATIONS = {
     heroTitle: 'Plant a Tree, Grow Our Future',
     heroSubtitle:
       'Pledge a native sapling in your Union Council in under two minutes and receive a verified digital certificate to share on WhatsApp.',
+    giftTitleLineOne: 'A Tree is a Gift to an',
+    giftTitleLineTwo: 'Ecosystem.',
+    giftSubtitle:
+      'Shelter for birds. Food for pollinators. Shade for the life beneath it.',
+    giftEmphasis: 'Extend this gift in someone’s name.',
+    giftCta: 'Gift a Tree',
+    survivalTitleLineOne: 'Globally, 40% of',
+    survivalTitleLineTwo: 'Saplings Don’t Survive',
+    survivalTitleLineThree: 'Next Year.',
+    survivalSubtitle: 'We make sure yours does.',
+    survivalCtaLineOne: 'Plant a Tree Online.',
+    survivalCtaLineTwo: 'Stay Connected to its Journey.',
+    volunteerTitleLineOne: 'Join Hands for',
+    volunteerTitleLineTwo: 'Greener Tomorrow',
+    volunteerBannerCta: 'Become a Volunteer',
+    footerCtaTitle: 'Start with One Tree',
+    footerCtaButton: 'Plant Now',
+    footerCtaCaption: 'SMALL STEP FOR YOU... BIG CHANGE FOR OUR PLANET!',
+    goToTop: 'Go to Top',
     donateCta: 'Donate a Tree',
     volunteerCta: 'Volunteer',
     treesForAreaCta: 'Trees for My Area',
@@ -67,6 +103,25 @@ const TRANSLATIONS = {
     heroTitle: 'درخت لگائیں، مستقبل سنواریں',
     heroSubtitle:
       'دو منٹ سے کم وقت میں اپنی یونین کونسل میں مقامی پودا بک کریں اور واٹس ایپ پر شیئر کرنے کے لیے تصدیق شدہ ڈیجیٹل سرٹیفکیٹ حاصل کریں۔',
+    giftTitleLineOne: 'ایک درخت ماحولیاتی نظام کے لیے',
+    giftTitleLineTwo: 'تحفہ ہے۔',
+    giftSubtitle:
+      'پرندوں کے لیے پناہ۔ جرگ افشانی کرنے والوں کے لیے خوراک۔ اس کے نیچے زندگی کے لیے سایہ۔',
+    giftEmphasis: 'یہ تحفہ کسی کے نام سے آگے بڑھائیں۔',
+    giftCta: 'درخت تحفے میں دیں',
+    survivalTitleLineOne: 'دنیا بھر میں 40 فیصد',
+    survivalTitleLineTwo: 'پودے اگلے سال تک',
+    survivalTitleLineThree: 'زندہ نہیں رہتے۔',
+    survivalSubtitle: 'ہم آپ کے پودے کی بقا یقینی بناتے ہیں۔',
+    survivalCtaLineOne: 'آن لائن درخت لگائیں۔',
+    survivalCtaLineTwo: 'اس کے سفر سے جڑے رہیں۔',
+    volunteerTitleLineOne: 'سرسبز مستقبل کے لیے',
+    volunteerTitleLineTwo: 'ہاتھ ملائیں',
+    volunteerBannerCta: 'رضاکار بنیں',
+    footerCtaTitle: 'ایک درخت سے آغاز کریں',
+    footerCtaButton: 'ابھی درخت لگائیں',
+    footerCtaCaption: 'آپ کا چھوٹا قدم... ہمارے سیارے کے لیے بڑی تبدیلی!',
+    goToTop: 'اوپر جائیں',
     donateCta: 'درخت عطیہ کریں',
     treesForAreaCta: 'میرے علاقے کے لیے درخت',
     howCta: 'طریقہ کار',
@@ -114,7 +169,7 @@ const TRANSLATIONS = {
   },
 };
 
-export default function HomePage() {  
+export default function HomePage({ headerOnly = false, children }) {
   const [donatedTreeCount, setDonatedTreeCount] = useState(null);
   const [treeCountError, setTreeCountError] = useState('');
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
@@ -143,6 +198,8 @@ export default function HomePage() {
   }, [lang, isUrdu]);
 
   useEffect(() => {
+    if (headerOnly) return undefined;
+
     let isMounted = true;
 
     async function fetchImpactStats() {
@@ -184,7 +241,7 @@ export default function HomePage() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [headerOnly]);
 
   const toggleFaq = (index) => {
     setOpenFaqIndex((prev) => (prev === index ? null : index));
@@ -194,8 +251,14 @@ export default function HomePage() {
     if (!isMobileMenuOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
+    const menuTrigger = mobileMenuTriggerRef.current;
     document.body.style.overflow = 'hidden';
-    mobileMenuCloseRef.current?.focus();
+    const firstFocusable = Array.from(
+      mobileNavigationRef.current?.querySelectorAll(
+        'a[href], button:not([disabled])',
+      ) || [],
+    ).find((item) => item.getClientRects().length > 0);
+    firstFocusable?.focus();
 
     const handleMenuKeydown = (event) => {
       if (event.key === 'Escape') {
@@ -205,10 +268,12 @@ export default function HomePage() {
 
       if (event.key !== 'Tab') return;
 
-      const focusableItems = mobileNavigationRef.current?.querySelectorAll(
-        'a[href], button:not([disabled])',
-      );
-      if (!focusableItems?.length) return;
+      const focusableItems = Array.from(
+        mobileNavigationRef.current?.querySelectorAll(
+          'a[href], button:not([disabled])',
+        ) || [],
+      ).filter((item) => item.getClientRects().length > 0);
+      if (!focusableItems.length) return;
 
       const firstItem = focusableItems[0];
       const lastItem = focusableItems[focusableItems.length - 1];
@@ -225,8 +290,8 @@ export default function HomePage() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleMenuKeydown);
-      if (mobileMenuTriggerRef.current?.isConnected) {
-        mobileMenuTriggerRef.current.focus();
+      if (menuTrigger?.isConnected) {
+        menuTrigger.focus();
       }
     };
   }, [isMobileMenuOpen]);
@@ -238,55 +303,45 @@ export default function HomePage() {
         isUrdu ? 'font-urdu' : ''
       }`}
     >
-      <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 bg-primary text-on-primary shadow-sm">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center gap-3 sm:gap-4">
           <Link
             to="/"
-            className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-primary rounded-md shrink-0"
+            className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-on-primary rounded-md shrink-0"
           >
-            <span className="w-9 h-9 md:w-10 md:h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 md:w-10 md:h-10 rounded-md bg-on-primary text-primary flex items-center justify-center shrink-0">
               <Trees className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
             </span>
-            <span className="font-headline text-base md:text-lg font-bold text-primary leading-none">
+            <span className="font-headline text-base md:text-lg font-bold leading-none">
               {t.brandName}
             </span>
           </Link>
 
-          <nav
-            aria-label="Primary navigation"
-            className="hidden xl:flex items-center gap-5 2xl:gap-8"
+          <button
+            ref={mobileMenuTriggerRef}
+            type="button"
+            onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-on-primary/20 bg-primary-hover text-on-primary transition-colors hover:bg-on-primary/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary shrink-0"
           >
-            <Link
-              to={`/donate-tree/${id}`}
-              className="font-label text-sm font-medium text-on-surface-variant hover:text-primary transition-colors"
-            > 
-              {t.treesForAreaCta}
-            </Link>
-            <a
-              href="#how-it-works"
-              className="font-label text-sm font-medium text-on-surface-variant hover:text-primary transition-colors"
-            >
-              {t.howTitle}
-            </a>
-            <a
-              href="#faq"
-              className="font-label text-sm font-medium text-on-surface-variant hover:text-primary transition-colors"
-            >
-              {t.faqHeading}
-            </a>
-            <Link
-              to="/volunteer"
-              className="font-label text-sm font-medium text-on-surface-variant hover:text-primary transition-colors"
-            >
-              {t.volunteerCta}
-            </Link>
-          </nav>
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
 
-          <div className="hidden xl:flex items-center gap-2 sm:gap-3 shrink-0">
+          <span className="hidden sm:inline font-label text-sm md:text-base font-bold uppercase leading-tight">
+            Plant or gift a tree
+          </span>
+
+          <div className="ms-auto flex items-center gap-2 sm:gap-3 shrink-0">
             <div
               role="group"
               aria-label="Language toggle"
-              className="inline-flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant"
+              className="hidden sm:inline-flex items-center p-1 rounded-full bg-on-primary/10 border border-on-primary/20"
             >
               <button
                 type="button"
@@ -294,8 +349,8 @@ export default function HomePage() {
                 aria-pressed={lang === 'en'}
                 className={`px-2.5 sm:px-3 py-1 rounded-full font-label text-xs font-semibold transition-colors duration-150 ${
                   lang === 'en'
-                    ? 'bg-primary text-on-primary'
-                    : 'text-on-surface-variant hover:text-primary'
+                    ? 'bg-on-primary text-primary'
+                    : 'text-on-primary/80 hover:text-on-primary'
                 }`}
               >
                 EN
@@ -306,8 +361,8 @@ export default function HomePage() {
                 aria-pressed={lang === 'ur'}
                 className={`px-2.5 sm:px-3 py-1 rounded-full font-label text-xs font-semibold transition-colors duration-150 ${
                   lang === 'ur'
-                    ? 'bg-primary text-on-primary'
-                    : 'text-on-surface-variant hover:text-primary'
+                    ? 'bg-on-primary text-primary'
+                    : 'text-on-primary/80 hover:text-on-primary'
                 }`}
               >
                 اردو
@@ -316,54 +371,42 @@ export default function HomePage() {
 
             <Link
               to={`/auth/login/${id}`}
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 min-h-10 rounded-full bg-primary-container text-on-primary-container hover:bg-outline-variant font-label text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 sm:px-4 min-h-10 rounded-full text-on-primary hover:bg-on-primary/10 font-label text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-on-primary"
             >
               <User className="w-4 h-4" aria-hidden="true" />
               <span>{t.myTreesLink}</span>
             </Link>
 
             <Link
-              to={`/auth/login/${id}`}
-              className="hidden lg:inline-flex items-center gap-2 px-5 min-h-10.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-sm font-semibold transition-colors duration-150 shadow-sm"
+              to={`/donate-tree/${id}`}
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 min-h-10 rounded-full bg-on-primary text-primary hover:bg-primary-container font-label text-xs sm:text-sm font-semibold transition-colors duration-150 shadow-sm"
             >
               <Trees className="w-4 h-4" aria-hidden="true" />
-              <span>{t.donateCta}</span>
+              <span className="hidden sm:inline">{t.donateCta}</span>
             </Link>
           </div>
-
-          <button
-            ref={mobileMenuTriggerRef}
-            type="button"
-            onClick={() => setIsMobileMenuOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-navigation"
-            className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          </button>
         </div>
       </header>
 
       {isMobileMenuOpen && (
-        <div className="xl:hidden fixed inset-0 z-50">
+        <div className="pointer-events-none fixed inset-0 z-50">
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="absolute inset-0 bg-black/40"
+            className="pointer-events-auto absolute inset-0 bg-black/40 xl:top-20"
           />
           <aside
             ref={mobileNavigationRef}
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile navigation"
-            className={`absolute inset-y-0 ${
+            aria-label="Site navigation"
+            className={`pointer-events-auto absolute inset-y-0 ${
               isUrdu ? 'right-0' : 'left-0'
-            } flex w-[min(88vw,22rem)] flex-col overflow-y-auto bg-surface-lowest p-5 shadow-2xl`}
+            } flex w-[min(88vw,22rem)] flex-col overflow-y-auto bg-surface-lowest p-5 shadow-2xl xl:inset-x-4 xl:inset-y-auto xl:top-20 xl:mx-auto xl:grid xl:w-auto xl:max-w-7xl xl:grid-cols-[minmax(240px,0.8fr)_2fr] xl:overflow-hidden xl:rounded-b-2xl xl:p-0`}
           >
-            <div className="flex items-center justify-between border-b border-outline-variant pb-5">
+            <div className="flex items-center justify-between border-b border-outline-variant pb-5 xl:hidden">
               <Link
                 to="/"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -387,41 +430,230 @@ export default function HomePage() {
               </button>
             </div>
 
-            <nav
-              aria-label="Mobile primary navigation"
-              className="flex flex-col gap-1 py-5"
-            >
-              <Link
-                to={`/donate-tree/${id}`}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="rounded-xl px-4 py-3 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
-              >
-                {t.treesForAreaCta}
-              </Link>
-              <a
-                href="#how-it-works"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="rounded-xl px-4 py-3 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
-              >
-                {t.howTitle}
-              </a>
-              <a
-                href="#faq"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="rounded-xl px-4 py-3 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
-              >
-                {t.faqHeading}
-              </a>
-              <Link
-                to="/volunteer"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="rounded-xl px-4 py-3 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
-              >
-                {t.volunteerCta}
-              </Link>
-            </nav>
+            <div className="hidden xl:flex flex-col justify-between gap-8 bg-primary p-8 text-on-primary">
+              <div className="flex flex-col gap-3">
+                <span className="font-label text-xs font-bold uppercase tracking-[0.18em] text-on-primary/70">
+                  Sabz Civic
+                </span>
+                <h2 className="font-headline text-2xl font-bold leading-tight">
+                  Grow a greener local community.
+                </h2>
+                <p className="font-body text-sm leading-relaxed text-on-primary/80">
+                  Choose a tree, support local planting, and follow your impact.
+                </p>
+              </div>
+              <div className="flex flex-col items-start gap-3">
+                <Link
+                  to={`/donate-tree/${id}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-on-primary px-5 font-label text-sm font-semibold text-primary transition-colors hover:bg-primary-container"
+                >
+                  <Trees className="h-4 w-4" aria-hidden="true" />
+                  {t.donateCta}
+                </Link>
+                <Link
+                  to="/volunteer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="px-2 py-2 font-label text-sm font-semibold text-on-primary hover:underline"
+                >
+                  {t.volunteerCta}
+                </Link>
+              </div>
+            </div>
 
-            <div className="mt-auto flex flex-col gap-4 border-t border-outline-variant pt-5">
+            <div className="flex flex-col gap-5 py-5 xl:hidden">
+              <nav aria-label="About Sabz Civic" className="flex flex-col gap-1">
+                <h2 className="px-4 pb-1 font-headline text-lg font-bold text-primary">
+                  About
+                </h2>
+                {ABOUT_MENU_ITEMS.map((item) => {
+                  const className =
+                    'rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary';
+                  if (item.slug) {
+                    return (
+                      <Link
+                        key={item.label}
+                        to={`/about/${item.slug}`}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={className}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+                  if (item.href) {
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={className}
+                      >
+                        {item.label}
+                      </a>
+                    );
+                  }
+                  return (
+                    <span
+                      key={item.label}
+                      title="Details coming soon"
+                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface-variant"
+                    >
+                      {item.label}
+                      <span className="shrink-0 text-[10px] font-medium text-outline">
+                        Coming soon
+                      </span>
+                    </span>
+                  );
+                })}
+              </nav>
+              <nav aria-label="Engage with Sabz Civic" className="flex flex-col gap-1 border-t border-outline-variant pt-4">
+                <h2 className="px-4 pb-1 font-headline text-lg font-bold text-primary">
+                  Engage
+                </h2>
+                {ENGAGE_MENU_ITEMS.map((item) => {
+                  const className =
+                    'rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary';
+                  if (item.path) {
+                    return (
+                      <Link
+                        key={item.label}
+                        to={item.path}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={className}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+                  return (
+                    <span
+                      key={item.label}
+                      title="Details coming soon"
+                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface-variant"
+                    >
+                      {item.label}
+                      <span className="shrink-0 text-[10px] font-medium text-outline">
+                        Coming soon
+                      </span>
+                    </span>
+                  );
+                })}
+              </nav>
+              <div className="flex flex-col gap-1 border-t border-outline-variant pt-4">
+                <a
+                  href="#how-it-works"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
+                >
+                  {t.howTitle}
+                </a>
+                <a
+                  href="#faq"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
+                >
+                  {t.faqHeading}
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden flex-1 grid-cols-2 gap-10 bg-surface-lowest p-8 xl:grid">
+              <nav aria-label="About Sabz Civic" className="flex flex-col gap-1">
+                <h2 className="pb-2 font-headline text-lg font-bold text-primary">
+                  About
+                </h2>
+                {ABOUT_MENU_ITEMS.map((item) => {
+                  const className =
+                    'py-2 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary';
+                  if (item.slug) {
+                    return (
+                      <Link
+                        key={item.label}
+                        to={`/about/${item.slug}`}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={className}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+                  if (item.href) {
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={className}
+                      >
+                        {item.label}
+                      </a>
+                    );
+                  }
+                  return (
+                    <span
+                      key={item.label}
+                      title="Details coming soon"
+                      className="flex items-center justify-between gap-3 py-2 font-label text-sm font-medium text-on-surface-variant"
+                    >
+                      {item.label}
+                      <span className="text-[10px] font-medium text-outline">
+                        Coming soon
+                      </span>
+                    </span>
+                  );
+                })}
+                <a
+                  href="#how-it-works"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-2 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
+                >
+                  {t.howTitle}
+                </a>
+                <a
+                  href="#faq"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-2 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
+                >
+                  {t.faqHeading}
+                </a>
+              </nav>
+              <nav aria-label="Engage with Sabz Civic" className="flex flex-col gap-1">
+                <h2 className="pb-2 font-headline text-lg font-bold text-primary">
+                  Engage
+                </h2>
+                {ENGAGE_MENU_ITEMS.map((item) => {
+                  const className =
+                    'py-2 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary';
+                  if (item.path) {
+                    return (
+                      <Link
+                        key={item.label}
+                        to={item.path}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={className}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+                  return (
+                    <span
+                      key={item.label}
+                      title="Details coming soon"
+                      className="flex items-center justify-between gap-3 py-2 font-label text-sm font-medium text-on-surface-variant"
+                    >
+                      {item.label}
+                      <span className="text-[10px] font-medium text-outline">
+                        Coming soon
+                      </span>
+                    </span>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="mt-auto flex flex-col gap-4 border-t border-outline-variant pt-5 xl:hidden">
               <div
                 role="group"
                 aria-label="Language toggle"
@@ -473,10 +705,57 @@ export default function HomePage() {
         </div>
       )}
 
-      <main
-        id="top"
-        className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14 flex flex-col gap-10 sm:gap-14 lg:gap-20"
-      >
+      {headerOnly ? children : (
+        <>
+          <section
+            aria-labelledby="gift-ecosystem-title"
+            className="relative isolate flex min-h-140 items-center overflow-hidden bg-[#123B27] sm:min-h-160 lg:min-h-[min(800px,calc(100vh-5rem))]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=2400&q=85"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-[62%_center]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-r from-[#0B321D]/95 via-[#0B321D]/75 to-[#0B321D]/10"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-[#0B321D]/35 via-transparent to-[#0B321D]/10"
+            />
+
+            <div className="relative mx-auto w-full max-w-375 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+              <div className="max-w-3xl text-start text-white">
+                <h1
+                  id="gift-ecosystem-title"
+                  className="text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl xl:text-[78px]"
+                >
+                  <span className="block">{t.giftTitleLineOne}</span>
+                  <span className="block">{t.giftTitleLineTwo}</span>
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/95 sm:mt-8 sm:text-lg md:text-xl">
+                  {t.giftSubtitle}
+                </p>
+                <p className="mt-2 text-lg font-bold leading-relaxed text-white sm:text-xl md:text-2xl">
+                  {t.giftEmphasis}
+                </p>
+                <Link
+                  to={`/donate-tree/${id}`}
+                  className="mt-7 inline-flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white bg-[#0B6A4D] px-7 text-base font-semibold text-white transition-colors hover:bg-[#09563E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-9 sm:min-w-62.5 sm:text-lg"
+                >
+                  <Sprout className="h-6 w-6" aria-hidden="true" />
+                  <span>{t.giftCta}</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          <main
+            id="top"
+            className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14 flex flex-col gap-10 sm:gap-14 lg:gap-20"
+          >
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-6 order-2 lg:order-1">
             <div className="bg-surface-lowest rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col gap-5">
@@ -522,7 +801,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <article className="w-full bg-primary-container text-on-primary-container rounded-2xl p-6 sm:p-7 flex flex-col gap-4">
+            <article id="our-impact" className="w-full scroll-mt-24 bg-primary-container text-on-primary-container rounded-2xl p-6 sm:p-7 flex flex-col gap-4">
               <header className="flex items-center justify-between gap-2">
                 <span
                   role="status"
@@ -558,13 +837,64 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-6 order-1 lg:order-2">
-            <div className="relative h-56 sm:h-72 lg:h-full min-h-60 w-full rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] bg-primary-container">
+            <div className="relative h-56 sm:h-72 lg:h-full min-h-60 w-full overflow-hidden rounded-2xl border border-white/70 bg-primary-container shadow-[0_12px_36px_rgba(10,45,25,0.16)]">
               <img
-                src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80"
-                alt="Lush green tree foliage in morning sunlight"
-                className="w-full h-full object-cover"
+                src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=85"
+                alt="A green forest filled with mature trees"
+                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-on-surface/40 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#082A1E]/45 via-transparent to-[#082A1E]/10" />
+            </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="sapling-survival-title"
+          className="relative left-1/2 grid w-screen -translate-x-1/2 grid-cols-1 items-stretch bg-white text-[#073827] lg:grid-cols-2"
+        >
+          <div className="relative min-h-80 overflow-hidden bg-[#E8ECE9] sm:min-h-110 lg:min-h-155">
+            <img
+              src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1600&q=85"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </div>
+
+          <div className="flex items-center justify-center px-6 py-12 text-center sm:px-10 sm:py-16 lg:justify-end lg:px-12 lg:py-20 lg:text-right xl:px-20">
+            <div className="max-w-2xl">
+              <h2
+                id="sapling-survival-title"
+                className="text-3xl font-bold leading-[1.08] tracking-tight text-[#073827] text-balance sm:text-4xl md:text-5xl xl:text-[54px]"
+              >
+                <span className="block">{t.survivalTitleLineOne}</span>
+                <span className="block text-[#0C7653]">{t.survivalTitleLineTwo}</span>
+                <span className="block">{t.survivalTitleLineThree}</span>
+              </h2>
+
+              <p className="mt-6 text-xl font-normal leading-relaxed text-[#123D2D] sm:mt-8 sm:text-2xl md:text-3xl">
+                {t.survivalSubtitle}
+              </p>
+
+              <div className="mt-8 flex justify-center lg:justify-end">
+                <Link
+                  to={`/donate-tree/${id}`}
+                  className="group inline-flex min-h-14 items-center gap-4 rounded-full text-[#08734F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08734F]"
+                >
+                  <span className="flex flex-col text-sm font-bold leading-tight sm:text-base">
+                    <span>{t.survivalCtaLineOne}</span>
+                    <span>{t.survivalCtaLineTwo}</span>
+                  </span>
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#08734F] text-white transition-transform duration-200 group-hover:translate-x-1">
+                    {isUrdu ? (
+                      <ArrowLeft className="h-6 w-6" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="h-6 w-6" aria-hidden="true" />
+                    )}
+                  </span>
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -658,6 +988,46 @@ export default function HomePage() {
         </section>
 
         <section
+          aria-labelledby="volunteer-callout-title"
+          className="relative left-1/2 grid w-screen -translate-x-1/2 grid-cols-1 items-stretch bg-white text-[#073827] lg:grid-cols-2"
+        >
+          <div className="flex items-center px-6 py-12 sm:px-10 sm:py-16 lg:justify-start lg:px-12 lg:py-20 xl:px-20">
+            <div className="mx-auto w-full max-w-162.5 text-center lg:mx-0 lg:text-start">
+              <h2
+                id="volunteer-callout-title"
+                className="text-4xl font-bold leading-[1.08] tracking-tight text-[#073827] text-balance sm:text-5xl md:text-6xl"
+              >
+                <span className="block">{t.volunteerTitleLineOne}</span>
+                <span className="block text-[#0C7653]">{t.volunteerTitleLineTwo}</span>
+              </h2>
+              <Link
+                to="/volunteer"
+                className="group mt-7 inline-flex min-h-14 items-center gap-4 rounded-full text-base font-semibold text-[#08734F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08734F] sm:mt-9 sm:text-lg"
+              >
+                <span>{t.volunteerBannerCta}</span>
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#08734F] text-white transition-transform duration-200 group-hover:translate-x-1">
+                  {isUrdu ? (
+                    <ArrowLeft className="h-6 w-6" aria-hidden="true" />
+                  ) : (
+                    <ArrowRight className="h-6 w-6" aria-hidden="true" />
+                  )}
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative min-h-75 overflow-hidden bg-[#F4F6F4] sm:min-h-105 lg:min-h-155">
+            <img
+              src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-[72%_bottom]"
+            />
+          </div>
+        </section>
+
+        <section
           id="faq"
           className="w-full max-w-4xl mx-auto flex flex-col gap-5 sm:gap-6 scroll-mt-24"
         >
@@ -707,9 +1077,72 @@ export default function HomePage() {
             })}
           </div>
         </section>
-      </main>
+          </main>
 
-      <Footer />
+          <section
+            aria-labelledby="footer-plant-cta-title"
+            className="relative isolate flex min-h-110 flex-col items-center justify-center overflow-hidden bg-[#062B20] px-5 py-16 text-center text-white sm:min-h-130 sm:px-8 sm:py-20 lg:min-h-160 lg:py-24"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2200&q=85"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[#003426]/75"
+            />
+
+            <div className="relative z-10 flex w-full max-w-195 flex-col items-center">
+              <h2
+                id="footer-plant-cta-title"
+                className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl md:text-6xl"
+              >
+                {t.footerCtaTitle}
+              </h2>
+              <Link
+                to={`/donate-tree/${id}`}
+                className="mt-7 inline-flex min-h-14 w-full max-w-175 items-center justify-center rounded-full border-2 border-white px-6 text-base font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-9 sm:text-lg"
+              >
+                {t.footerCtaButton}
+              </Link>
+
+              <div className="mt-8 flex w-full max-w-180 items-center justify-center gap-3 sm:gap-4">
+                <span className="hidden h-px flex-1 bg-white/80 min-[440px]:block" />
+                <p className="text-[10px] font-semibold tracking-wide text-white sm:text-xs md:text-sm">
+                  {t.footerCtaCaption}
+                </p>
+                <span className="hidden h-px flex-1 bg-white/80 min-[440px]:block" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="absolute bottom-5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/40 bg-white/20 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 12.5V3.5" />
+                <path d="M4.5 7L8 3.5L11.5 7" />
+              </svg>
+              {t.goToTop}
+            </button>
+          </section>
+
+          <Footer />
+        </>
+      )}
     </div>
   );
 }
