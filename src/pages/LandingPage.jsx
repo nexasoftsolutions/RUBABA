@@ -712,7 +712,7 @@ export default function HomePage({ headerOnly = false, children }) {
             className="relative isolate flex min-h-140 items-center overflow-hidden bg-[#123B27] sm:min-h-160 lg:min-h-[min(800px,calc(100vh-5rem))]"
           >
             <img
-              src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=2400&q=85"
+              src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=85"
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover object-[62%_center]"
@@ -730,7 +730,7 @@ export default function HomePage({ headerOnly = false, children }) {
               <div className="max-w-3xl text-start text-white">
                 <h1
                   id="gift-ecosystem-title"
-                  className="text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl xl:text-[78px]"
+                  className="text-3xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-[56px] xl:text-[64px]"
                 >
                   <span className="block">{t.giftTitleLineOne}</span>
                   <span className="block">{t.giftTitleLineTwo}</span>
@@ -738,7 +738,7 @@ export default function HomePage({ headerOnly = false, children }) {
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/95 sm:mt-8 sm:text-lg md:text-xl">
                   {t.giftSubtitle}
                 </p>
-                <p className="mt-2 text-lg font-bold leading-relaxed text-white sm:text-xl md:text-2xl">
+                <p className="mt-2 text-base font-medium leading-relaxed text-white/90 sm:text-lg md:text-xl">
                   {t.giftEmphasis}
                 </p>
                 <Link
