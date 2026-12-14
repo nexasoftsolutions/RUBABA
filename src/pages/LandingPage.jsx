@@ -712,18 +712,18 @@ export default function HomePage({ headerOnly = false, children }) {
             className="relative isolate flex min-h-140 items-center overflow-hidden bg-[#123B27] sm:min-h-160 lg:min-h-[min(800px,calc(100vh-5rem))]"
           >
             <img
-              src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=85"
+              src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=2400&q=85"
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-[62%_center]"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-r from-[#0B321D]/95 via-[#0B321D]/75 to-[#0B321D]/10"
+              className="absolute inset-0 bg-linear-to-r from-[#0B321D]/80 via-[#0B321D]/50 to-[#0B321D]/10"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-[#0B321D]/35 via-transparent to-[#0B321D]/10"
+              className="absolute inset-0 bg-linear-to-t from-[#0B321D]/25 via-transparent to-transparent"
             />
 
             <div className="relative mx-auto w-full max-w-375 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
