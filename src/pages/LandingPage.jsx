@@ -711,20 +711,55 @@ export default function HomePage({ headerOnly = false, children }) {
             aria-labelledby="gift-ecosystem-title"
             className="relative isolate flex min-h-140 items-center overflow-hidden bg-[#123B27] sm:min-h-160 lg:min-h-[min(800px,calc(100vh-5rem))]"
           >
+            {/* Background image with slow Ken Burns zoom */}
             <img
-              src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=2400&q=85"
+              src="https://images.unsplash.com/photo-1467533003447-e295ff1b0435?auto=format&fit=crop&w=2400&q=85"
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="hero-bg-img absolute inset-0 h-full w-full object-cover object-[65%_center]"
+              style={{ animation: 'hero-bg-zoom 22s ease-in-out infinite alternate' }}
             />
+
+            {/* Dark green gradient — text side */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-r from-[#0B321D]/80 via-[#0B321D]/50 to-[#0B321D]/10"
+              className="absolute inset-0 bg-linear-to-r from-[#0B321D]/85 via-[#0B321D]/55 to-[#0B321D]/5"
             />
+            {/* Shimmer overlay */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-[#0B321D]/25 via-transparent to-transparent"
+              className="hero-shimmer-ol absolute inset-0 bg-linear-to-r from-[#1B5E20]/20 via-transparent to-transparent"
+              style={{ animation: 'hero-shimmer 7s ease-in-out infinite' }}
             />
+            {/* Bottom fade */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-[#0B321D]/30 via-transparent to-transparent"
+            />
+
+            {/* Glowing orb behind tree area */}
+            <div
+              aria-hidden="true"
+              className="hero-glow absolute right-[10%] top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#4ADE80]/15 blur-3xl"
+              style={{ animation: 'hero-glow-pulse 5s ease-in-out infinite' }}
+            />
+
+            {/* Floating particles */}
+            {[
+              { left: '12%',  delay: '0s',   dur: '8s'  },
+              { left: '28%',  delay: '2.5s', dur: '10s' },
+              { left: '50%',  delay: '5s',   dur: '7s'  },
+              { left: '68%',  delay: '1.5s', dur: '9s'  },
+              { left: '82%',  delay: '3.5s', dur: '11s' },
+              { left: '92%',  delay: '0.8s', dur: '8s'  },
+            ].map((p, i) => (
+              <div
+                key={i}
+                aria-hidden="true"
+                className="hero-particle absolute bottom-0 h-2 w-2 rounded-full bg-white/40"
+                style={{ left: p.left, animation: `float-orb ${p.dur} ease-in-out infinite`, animationDelay: p.delay }}
+              />
+            ))}
 
             <div className="relative mx-auto w-full max-w-375 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
               <div className="max-w-3xl text-start text-white">

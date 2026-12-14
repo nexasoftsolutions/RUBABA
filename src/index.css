@@ -11,3 +11,33 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Hero section animations */
+@keyframes hero-bg-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+
+@keyframes hero-shimmer {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.65; }
+}
+
+@keyframes float-orb {
+  0%   { transform: translateY(0px) translateX(0px) scale(1);   opacity: 0; }
+  12%  { opacity: 0.8; }
+  88%  { opacity: 0.5; }
+  100% { transform: translateY(-480px) translateX(35px) scale(0.5); opacity: 0; }
+}
+
+@keyframes hero-glow-pulse {
+  0%, 100% { opacity: 0;    transform: scale(0.9); }
+  50%       { opacity: 0.18; transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-img      { animation: none !important; }
+  .hero-shimmer-ol  { animation: none !important; }
+  .hero-particle    { display: none !important; }
+  .hero-glow        { display: none !important; }
+}
