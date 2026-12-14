@@ -900,6 +900,85 @@ export default function HomePage({ headerOnly = false, children }) {
         </section>
 
         <section
+          aria-labelledby="how-different-title"
+          className="relative left-1/2 w-screen -translate-x-1/2 bg-[#8BAE96]"
+        >
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+              {/* Left: headline + CTA */}
+              <div className="flex flex-col gap-7">
+                <h2
+                  id="how-different-title"
+                  className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05] tracking-tight"
+                >
+                  How We Are<br />Different?
+                </h2>
+                <div className="flex items-center gap-5">
+                  <p className="text-white/90 font-medium text-base sm:text-lg leading-snug">
+                    Live Impact from<br className="hidden sm:block" /> Your Neighbourhood
+                  </p>
+                  <a
+                    href="#our-impact"
+                    aria-label="See our live impact"
+                    className="shrink-0 w-14 h-14 rounded-full border-2 border-white/50 flex items-center justify-center text-white hover:bg-white/20 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    {isUrdu ? (
+                      <ArrowLeft className="w-6 h-6" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="w-6 h-6" aria-hidden="true" />
+                    )}
+                  </a>
+                </div>
+              </div>
+
+              {/* Right: 3 feature rows */}
+              <div className="flex flex-col">
+                {[
+                  {
+                    Icon: BadgeCheck,
+                    title: 'UC Verified',
+                    subtitle: 'Transparent Planting',
+                    desc: 'Every sapling is registered to your Union Council. Local nursery teams confirm and track each plantation.',
+                  },
+                  {
+                    Icon: Award,
+                    title: 'Digital Certificate',
+                    subtitle: 'Instant Proof',
+                    desc: 'Download your personalized plantation certificate the moment your pledge is confirmed.',
+                  },
+                  {
+                    Icon: MapPin,
+                    title: 'Community Driven',
+                    subtitle: 'Local Impact',
+                    desc: 'Saplings planted by neighbourhood volunteer teams, right in your Union Council streets.',
+                  },
+                ].map(({ Icon, title, subtitle, desc }, idx) => (
+                  <div
+                    key={title}
+                    className={`grid grid-cols-[52px_1fr] sm:grid-cols-[64px_1fr_1.1fr] gap-x-4 gap-y-1 py-7 items-start${idx !== 0 ? ' border-t border-white/20' : ''}`}
+                  >
+                    <div className="row-span-2 sm:row-span-1 flex items-start pt-1">
+                      <Icon
+                        className="w-10 h-10 sm:w-12 sm:h-12 text-[#1B4A30]"
+                        strokeWidth={1.3}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-white text-lg sm:text-xl leading-tight">{title}</h3>
+                      <p className="text-white/75 text-sm mt-0.5 font-medium">{subtitle}</p>
+                    </div>
+                    <p className="col-start-2 sm:col-start-3 text-white/80 text-sm leading-relaxed">{desc}</p>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section
           id="how-it-works"
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch scroll-mt-24"
         >
