@@ -749,20 +749,52 @@ export default function HomePage({ headerOnly = false, children }) {
               style={{ animation: 'hero-glow-pulse 5s ease-in-out infinite' }}
             />
 
+            {/* Diagonal light ray */}
+            <div
+              aria-hidden="true"
+              className="hero-particle pointer-events-none absolute inset-y-0 left-[8%] w-16 -skew-x-12 bg-gradient-to-b from-white/0 via-white/[0.06] to-white/0 blur-sm"
+              style={{ animation: 'light-ray 14s ease-in-out infinite', animationDelay: '4s' }}
+            />
+            <div
+              aria-hidden="true"
+              className="hero-particle pointer-events-none absolute inset-y-0 left-[8%] w-8 -skew-x-12 bg-gradient-to-b from-white/0 via-white/[0.09] to-white/0 blur-[2px]"
+              style={{ animation: 'light-ray 14s ease-in-out infinite', animationDelay: '4.3s' }}
+            />
+
+            {/* Falling leaves */}
             {[
-              { left: '12%',  delay: '0s',   dur: '8s'  },
-              { left: '28%',  delay: '2.5s', dur: '10s' },
-              { left: '50%',  delay: '5s',   dur: '7s'  },
-              { left: '68%',  delay: '1.5s', dur: '9s'  },
-              { left: '82%',  delay: '3.5s', dur: '11s' },
-              { left: '92%',  delay: '0.8s', dur: '8s'  },
-            ].map((p, i) => (
-              <div
+              { left: '5%',  size: 20, color: '#86EFAC', delay: '0s',    dur: '9s',   anim: 'leaf-fall-a' },
+              { left: '14%', size: 14, color: '#4ADE80', delay: '3.2s',  dur: '11s',  anim: 'leaf-fall-b' },
+              { left: '24%', size: 18, color: '#BEF264', delay: '6.5s',  dur: '8.5s', anim: 'leaf-fall-c' },
+              { left: '36%', size: 11, color: '#86EFAC', delay: '1.8s',  dur: '10s',  anim: 'leaf-fall-a' },
+              { left: '48%', size: 22, color: '#4ADE80', delay: '8s',    dur: '12s',  anim: 'leaf-fall-b' },
+              { left: '58%', size: 15, color: '#BEF264', delay: '4.5s',  dur: '9.5s', anim: 'leaf-fall-c' },
+              { left: '68%', size: 13, color: '#86EFAC', delay: '7.2s',  dur: '10s',  anim: 'leaf-fall-a' },
+              { left: '78%', size: 19, color: '#4ADE80', delay: '2.1s',  dur: '11.5s',anim: 'leaf-fall-b' },
+              { left: '88%', size: 16, color: '#BEF264', delay: '5.5s',  dur: '8s',   anim: 'leaf-fall-c' },
+              { left: '94%', size: 12, color: '#86EFAC', delay: '0.6s',  dur: '9.5s', anim: 'leaf-fall-a' },
+              { left: '42%', size: 10, color: '#4ADE80', delay: '10s',   dur: '10s',  anim: 'leaf-fall-c' },
+              { left: '20%', size: 17, color: '#BEF264', delay: '11.5s', dur: '9s',   anim: 'leaf-fall-b' },
+            ].map((leaf, i) => (
+              <svg
                 key={i}
                 aria-hidden="true"
-                className="hero-particle absolute bottom-0 h-2 w-2 rounded-full bg-white/40"
-                style={{ left: p.left, animation: `float-orb ${p.dur} ease-in-out infinite`, animationDelay: p.delay }}
-              />
+                viewBox="0 0 24 24"
+                className="hero-particle pointer-events-none absolute top-0"
+                style={{
+                  left: leaf.left,
+                  width: leaf.size,
+                  height: leaf.size,
+                  color: leaf.color,
+                  opacity: 0,
+                  animation: `${leaf.anim} ${leaf.dur} ease-in-out infinite`,
+                  animationDelay: leaf.delay,
+                  filter: 'drop-shadow(0 1px 4px rgba(0,0,0,0.25))',
+                }}
+                fill="currentColor"
+              >
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-.29C6.57 20.63 8.38 15.65 15 14c-2.08 2.08-3.3 5.02-3.5 8h2c.08-2.4 1.1-5.08 3-7 2.84-2.84 2.5-6.5 2.5-6.5S19.84 5.16 17 8z"/>
+              </svg>
             ))}
 
             <div className="relative mx-auto w-full max-w-375 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">

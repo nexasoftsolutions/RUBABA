@@ -23,11 +23,36 @@ html {
   50%       { opacity: 0.65; }
 }
 
-@keyframes float-orb {
-  0%   { transform: translateY(0px) translateX(0px) scale(1);   opacity: 0; }
-  12%  { opacity: 0.8; }
-  88%  { opacity: 0.5; }
-  100% { transform: translateY(-480px) translateX(35px) scale(0.5); opacity: 0; }
+/* Leaf fall — 3 path variants for natural, non-repeating motion */
+@keyframes leaf-fall-a {
+  0%   { transform: translateY(-80px) translateX(0px)   rotate(0deg);   opacity: 0; }
+  7%   { opacity: 0.9; }
+  93%  { opacity: 0.65; }
+  100% { transform: translateY(calc(100vh + 80px)) translateX(80px)  rotate(540deg); opacity: 0; }
+}
+@keyframes leaf-fall-b {
+  0%   { transform: translateY(-80px) translateX(0px)   rotate(25deg);  opacity: 0; }
+  7%   { opacity: 0.9; }
+  30%  { transform: translateY(28vh)   translateX(-55px) rotate(165deg); opacity: 0.85; }
+  65%  { transform: translateY(64vh)   translateX(65px)  rotate(330deg); opacity: 0.7; }
+  93%  { opacity: 0.5; }
+  100% { transform: translateY(calc(100vh + 80px)) translateX(-10px) rotate(510deg); opacity: 0; }
+}
+@keyframes leaf-fall-c {
+  0%   { transform: translateY(-80px) translateX(0px)   rotate(-12deg); opacity: 0; }
+  7%   { opacity: 0.9; }
+  40%  { transform: translateY(40vh)   translateX(55px)  rotate(220deg); opacity: 0.75; }
+  70%  { transform: translateY(72vh)   translateX(-35px) rotate(385deg); opacity: 0.65; }
+  93%  { opacity: 0.45; }
+  100% { transform: translateY(calc(100vh + 80px)) translateX(45px)  rotate(560deg); opacity: 0; }
+}
+
+/* Diagonal light ray sweep */
+@keyframes light-ray {
+  0%   { transform: translateX(-300%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(1200%); opacity: 0; }
 }
 
 @keyframes hero-glow-pulse {
