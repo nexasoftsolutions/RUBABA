@@ -1,9 +1,20 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { supabase  } from '../lib/supaBaseClient';
 import { useRouteId } from '../hooks/useRouteId';
 import Footer from '../Components/Footer';
 import { Link } from 'react-router';
+
+/* ── Animation variants ─────────────────────────────────────────── */
+const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
+const fadeIn   = { hidden: { opacity: 0 },           show: { opacity: 1,       transition: { duration: 0.5,  ease: 'easeOut' } } };
+const slideL   = { hidden: { opacity: 0, x: -44 },  show: { opacity: 1, x: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
+const slideR   = { hidden: { opacity: 0, x: 44 },   show: { opacity: 1, x: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
+const scaleIn  = { hidden: { opacity: 0, scale: 0.88 }, show: { opacity: 1, scale: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } };
+const stagger  = { hidden: {}, show: { transition: { staggerChildren: 0.11 } } };
+const staggerSlow = { hidden: {}, show: { transition: { staggerChildren: 0.16 } } };
+const VP = { once: true, margin: '-72px' };
 
 const ABOUT_MENU_ITEMS = [
   { label: 'Our Approach', slug: 'our-approach' },
@@ -798,28 +809,36 @@ export default function HomePage({ headerOnly = false, children }) {
             ))}
 
             <div className="relative mx-auto w-full max-w-375 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-              <div className="max-w-3xl text-start text-white">
-                <h1
+              <motion.div
+                className="max-w-3xl text-start text-white"
+                variants={stagger} initial="hidden" animate="show"
+              >
+                <motion.h1
                   id="gift-ecosystem-title"
+                  variants={fadeUp}
                   className="text-3xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-[56px] xl:text-[64px]"
                 >
                   <span className="block">{t.giftTitleLineOne}</span>
                   <span className="block">{t.giftTitleLineTwo}</span>
-                </h1>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/95 sm:mt-8 sm:text-lg md:text-xl">
+                </motion.h1>
+                <motion.p variants={fadeUp} className="mt-6 max-w-2xl text-base leading-relaxed text-white/95 sm:mt-8 sm:text-lg md:text-xl">
                   {t.giftSubtitle}
-                </p>
-                <p className="mt-2 text-base font-medium leading-relaxed text-white/90 sm:text-lg md:text-xl">
+                </motion.p>
+                <motion.p variants={fadeUp} className="mt-2 text-base font-medium leading-relaxed text-white/90 sm:text-lg md:text-xl">
                   {t.giftEmphasis}
-                </p>
-                <Link
-                  to={`/donate-tree/${id}`}
-                  className="mt-7 inline-flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white bg-[#0B6A4D] px-7 text-base font-semibold text-white transition-colors hover:bg-[#09563E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-9 sm:min-w-62.5 sm:text-lg"
-                >
-                  <Sprout className="h-6 w-6" aria-hidden="true" />
-                  <span>{t.giftCta}</span>
-                </Link>
-              </div>
+                </motion.p>
+                <motion.div variants={fadeUp}>
+                  <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="inline-block mt-7 sm:mt-9">
+                    <Link
+                      to={`/donate-tree/${id}`}
+                      className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-white bg-[#0B6A4D] px-7 text-base font-semibold text-white transition-colors hover:bg-[#09563E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:min-w-62.5 sm:text-lg"
+                    >
+                      <Sprout className="h-6 w-6" aria-hidden="true" />
+                      <span>{t.giftCta}</span>
+                    </Link>
+                  </motion.div>
+                </motion.div>
+              </motion.div>
             </div>
           </section>
 
@@ -828,8 +847,11 @@ export default function HomePage({ headerOnly = false, children }) {
             className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14 flex flex-col gap-10 sm:gap-14 lg:gap-20"
           >
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between gap-6 order-2 lg:order-1">
-            <div className="bg-surface-lowest rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col gap-5">
+          <motion.div
+            className="lg:col-span-6 flex flex-col justify-between gap-6 order-2 lg:order-1"
+            variants={stagger} initial="hidden" whileInView="show" viewport={VP}
+          >
+            <motion.div variants={slideL} className="bg-surface-lowest rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col gap-5">
               <div>
                 <span
                   role="status"
@@ -905,50 +927,64 @@ export default function HomePage({ headerOnly = false, children }) {
               </div>
 
             </article>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <div className="relative h-56 sm:h-72 lg:h-full min-h-60 w-full overflow-hidden rounded-2xl border border-white/70 bg-primary-container shadow-[0_12px_36px_rgba(10,45,25,0.16)]">
+          <motion.div
+            className="lg:col-span-6 order-1 lg:order-2"
+            variants={slideR} initial="hidden" whileInView="show" viewport={VP}
+          >
+            <motion.div
+              className="relative h-56 sm:h-72 lg:h-full min-h-60 w-full overflow-hidden rounded-2xl border border-white/70 bg-primary-container shadow-[0_12px_36px_rgba(10,45,25,0.16)]"
+              whileHover={{ scale: 1.02, boxShadow: '0 20px 48px rgba(10,45,25,0.22)' }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
               <img
                 src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=85"
                 alt="A green forest filled with mature trees"
                 className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-linear-to-t from-[#082A1E]/45 via-transparent to-[#082A1E]/10" />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
 
         <section
           aria-labelledby="sapling-survival-title"
           className="relative left-1/2 grid w-screen -translate-x-1/2 grid-cols-1 items-stretch bg-white text-[#073827] lg:grid-cols-2"
         >
-          <div className="relative min-h-80 overflow-hidden bg-[#E8ECE9] sm:min-h-110 lg:min-h-155">
+          <motion.div
+            className="relative min-h-80 overflow-hidden bg-[#E8ECE9] sm:min-h-110 lg:min-h-155"
+            variants={slideL} initial="hidden" whileInView="show" viewport={VP}
+          >
             <img
               src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=1600&q=85"
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.04]"
             />
-          </div>
+          </motion.div>
 
-          <div className="flex items-center justify-center px-6 py-12 text-center sm:px-10 sm:py-16 lg:justify-end lg:px-12 lg:py-20 lg:text-right xl:px-20">
-            <div className="max-w-2xl">
-              <h2
+          <motion.div
+            className="flex items-center justify-center px-6 py-12 text-center sm:px-10 sm:py-16 lg:justify-end lg:px-12 lg:py-20 lg:text-right xl:px-20"
+            variants={slideR} initial="hidden" whileInView="show" viewport={VP}
+          >
+            <motion.div className="max-w-2xl" variants={stagger} initial="hidden" whileInView="show" viewport={VP}>
+              <motion.h2
                 id="sapling-survival-title"
+                variants={fadeUp}
                 className="text-3xl font-bold leading-[1.08] tracking-tight text-[#073827] text-balance sm:text-4xl md:text-5xl xl:text-[54px]"
               >
                 <span className="block">{t.survivalTitleLineOne}</span>
                 <span className="block text-[#0C7653]">{t.survivalTitleLineTwo}</span>
                 <span className="block">{t.survivalTitleLineThree}</span>
-              </h2>
+              </motion.h2>
 
-              <p className="mt-6 text-xl font-normal leading-relaxed text-[#123D2D] sm:mt-8 sm:text-2xl md:text-3xl">
+              <motion.p variants={fadeUp} className="mt-6 text-xl font-normal leading-relaxed text-[#123D2D] sm:mt-8 sm:text-2xl md:text-3xl">
                 {t.survivalSubtitle}
-              </p>
+              </motion.p>
 
-              <div className="mt-8 flex justify-center lg:justify-end">
+              <motion.div variants={fadeUp} className="mt-8 flex justify-center lg:justify-end">
                 <Link
                   to={`/donate-tree/${id}`}
                   className="group inline-flex min-h-14 items-center gap-4 rounded-full text-[#08734F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08734F]"
@@ -957,17 +993,21 @@ export default function HomePage({ headerOnly = false, children }) {
                     <span>{t.survivalCtaLineOne}</span>
                     <span>{t.survivalCtaLineTwo}</span>
                   </span>
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#08734F] text-white transition-transform duration-200 group-hover:translate-x-1">
+                  <motion.span
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#08734F] text-white"
+                    whileHover={{ x: isUrdu ? -4 : 4, scale: 1.1 }}
+                    transition={{ duration: 0.2 }}
+                  >
                     {isUrdu ? (
                       <ArrowLeft className="h-6 w-6" aria-hidden="true" />
                     ) : (
                       <ArrowRight className="h-6 w-6" aria-hidden="true" />
                     )}
-                  </span>
+                  </motion.span>
                 </Link>
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </section>
 
         <section
@@ -978,7 +1018,10 @@ export default function HomePage({ headerOnly = false, children }) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
               {/* Left: headline + CTA */}
-              <div className="flex flex-col gap-7">
+              <motion.div
+                className="flex flex-col gap-7"
+                variants={slideL} initial="hidden" whileInView="show" viewport={VP}
+              >
                 <h2
                   id="how-different-title"
                   className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05] tracking-tight"
@@ -989,22 +1032,28 @@ export default function HomePage({ headerOnly = false, children }) {
                   <p className="text-white/90 font-medium text-base sm:text-lg leading-snug">
                     Live Impact from<br className="hidden sm:block" /> Your Neighbourhood
                   </p>
-                  <a
+                  <motion.a
                     href="#our-impact"
                     aria-label="See our live impact"
-                    className="shrink-0 w-14 h-14 rounded-full border-2 border-white/50 flex items-center justify-center text-white hover:bg-white/20 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-white"
+                    className="shrink-0 w-14 h-14 rounded-full border-2 border-white/50 flex items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-white"
+                    whileHover={{ scale: 1.12, backgroundColor: 'rgba(255,255,255,0.2)' }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
                   >
                     {isUrdu ? (
                       <ArrowLeft className="w-6 h-6" aria-hidden="true" />
                     ) : (
                       <ArrowRight className="w-6 h-6" aria-hidden="true" />
                     )}
-                  </a>
+                  </motion.a>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Right: 3 feature rows */}
-              <div className="flex flex-col">
+              <motion.div
+                className="flex flex-col"
+                variants={staggerSlow} initial="hidden" whileInView="show" viewport={VP}
+              >
                 {[
                   {
                     Icon: BadgeCheck,
@@ -1025,9 +1074,12 @@ export default function HomePage({ headerOnly = false, children }) {
                     desc: 'Saplings planted by neighbourhood volunteer teams, right in your Union Council streets.',
                   },
                 ].map(({ Icon, title, subtitle, desc }, idx) => (
-                  <div
+                  <motion.div
                     key={title}
-                    className={`grid grid-cols-[52px_1fr] sm:grid-cols-[64px_1fr_1.1fr] gap-x-4 gap-y-1 py-7 items-start${idx !== 0 ? ' border-t border-white/20' : ''}`}
+                    variants={slideR}
+                    whileHover={{ x: isUrdu ? -4 : 4, backgroundColor: 'rgba(255,255,255,0.05)' }}
+                    transition={{ duration: 0.25 }}
+                    className={`grid grid-cols-[52px_1fr] sm:grid-cols-[64px_1fr_1.1fr] gap-x-4 gap-y-1 py-7 items-start rounded-xl px-2${idx !== 0 ? ' border-t border-white/20' : ''}`}
                   >
                     <div className="row-span-2 sm:row-span-1 flex items-start pt-1">
                       <Icon
@@ -1041,9 +1093,9 @@ export default function HomePage({ headerOnly = false, children }) {
                       <p className="text-white/75 text-sm mt-0.5 font-medium">{subtitle}</p>
                     </div>
                     <p className="col-start-2 sm:col-start-3 text-white/80 text-sm leading-relaxed">{desc}</p>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
 
             </div>
           </div>
@@ -1053,7 +1105,12 @@ export default function HomePage({ headerOnly = false, children }) {
           id="how-it-works"
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch scroll-mt-24"
         >
-          <article className="lg:col-span-5 bg-surface-lowest text-on-surface-lowest rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between gap-5">
+          <motion.article
+            className="lg:col-span-5 bg-surface-lowest text-on-surface-lowest rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between gap-5"
+            variants={slideL} initial="hidden" whileInView="show" viewport={VP}
+            whileHover={{ y: -4, boxShadow: '0 20px 48px rgba(0,0,0,0.1)' }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="flex flex-col gap-4">
               <span className="self-start px-3 py-1 rounded-full bg-primary-container text-primary font-label text-xs font-semibold">
                 {t.leaderBadge}
@@ -1079,154 +1136,169 @@ export default function HomePage({ headerOnly = false, children }) {
                 </p>
               </div>
             </footer>
-          </article>
+          </motion.article>
 
-          <div className="lg:col-span-7 bg-surface-lowest rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between gap-6">
-            <div className="flex flex-col gap-1">
+          <motion.div
+            className="lg:col-span-7 bg-surface-lowest rounded-2xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between gap-6"
+            variants={slideR} initial="hidden" whileInView="show" viewport={VP}
+          >
+            <motion.div className="flex flex-col gap-1" variants={fadeUp}>
               <h2 className="font-headline text-xl sm:text-2xl font-bold text-primary">
                 {t.howTitle}
               </h2>
               <p className="font-body text-sm text-on-surface-variant">
                 {t.howSubtitle}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-              <div className="p-4 sm:p-5 rounded-xl bg-surface-container-low border border-outline-variant/60 flex sm:flex-col items-start gap-3.5">
-                <span className="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-title text-sm sm:text-base font-bold text-on-surface">
-                    {t.step1Title}
-                  </h3>
-                  <p className="font-body text-xs sm:text-sm text-on-surface-variant">
-                    {t.step1Desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-xl bg-surface-container-low border border-outline-variant/60 flex sm:flex-col items-start gap-3.5">
-                <span className="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <Sprout className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-title text-sm sm:text-base font-bold text-on-surface">
-                    {t.step2Title}
-                  </h3>
-                  <p className="font-body text-xs sm:text-sm text-on-surface-variant">
-                    {t.step2Desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-xl bg-surface-container-low border border-outline-variant/60 flex sm:flex-col items-start gap-3.5">
-                <span className="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <Award className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-title text-sm sm:text-base font-bold text-on-surface">
-                    {t.step3Title}
-                  </h3>
-                  <p className="font-body text-xs sm:text-sm text-on-surface-variant">
-                    {t.step3Desc}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+            <motion.div
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5"
+              variants={stagger} initial="hidden" whileInView="show" viewport={VP}
+            >
+              {[
+                { icon: <MapPin className="w-5 h-5" aria-hidden="true" />, iconBg: 'bg-primary-container text-primary', title: t.step1Title, desc: t.step1Desc },
+                { icon: <Sprout className="w-5 h-5" aria-hidden="true" />, iconBg: 'bg-primary-container text-primary', title: t.step2Title, desc: t.step2Desc },
+                { icon: <Award className="w-5 h-5" aria-hidden="true" />,  iconBg: 'bg-secondary-container text-on-secondary-container', title: t.step3Title, desc: t.step3Desc },
+              ].map((step) => (
+                <motion.div
+                  key={step.title}
+                  variants={fadeUp}
+                  whileHover={{ y: -6, boxShadow: '0 12px_32px rgba(27,94,32,0.12)' }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="p-4 sm:p-5 rounded-xl bg-surface-container-low border border-outline-variant/60 flex sm:flex-col items-start gap-3.5 cursor-default"
+                >
+                  <span className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${step.iconBg}`}>
+                    {step.icon}
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="font-title text-sm sm:text-base font-bold text-on-surface">{step.title}</h3>
+                    <p className="font-body text-xs sm:text-sm text-on-surface-variant">{step.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
         </section>
 
         <section
           aria-labelledby="volunteer-callout-title"
           className="relative left-1/2 grid w-screen -translate-x-1/2 grid-cols-1 items-stretch bg-white text-[#073827] lg:grid-cols-2"
         >
-          <div className="flex items-center px-6 py-12 sm:px-10 sm:py-16 lg:justify-start lg:px-12 lg:py-20 xl:px-20">
-            <div className="mx-auto w-full max-w-162.5 text-center lg:mx-0 lg:text-start">
-              <h2
+          <motion.div
+            className="flex items-center px-6 py-12 sm:px-10 sm:py-16 lg:justify-start lg:px-12 lg:py-20 xl:px-20"
+            variants={slideL} initial="hidden" whileInView="show" viewport={VP}
+          >
+            <motion.div className="mx-auto w-full max-w-162.5 text-center lg:mx-0 lg:text-start" variants={stagger} initial="hidden" whileInView="show" viewport={VP}>
+              <motion.h2
                 id="volunteer-callout-title"
+                variants={fadeUp}
                 className="text-4xl font-bold leading-[1.08] tracking-tight text-[#073827] text-balance sm:text-5xl md:text-6xl"
               >
                 <span className="block">{t.volunteerTitleLineOne}</span>
                 <span className="block text-[#0C7653]">{t.volunteerTitleLineTwo}</span>
-              </h2>
-              <Link
-                to="/volunteer"
-                className="group mt-7 inline-flex min-h-14 items-center gap-4 rounded-full text-base font-semibold text-[#08734F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08734F] sm:mt-9 sm:text-lg"
-              >
-                <span>{t.volunteerBannerCta}</span>
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#08734F] text-white transition-transform duration-200 group-hover:translate-x-1">
-                  {isUrdu ? (
-                    <ArrowLeft className="h-6 w-6" aria-hidden="true" />
-                  ) : (
-                    <ArrowRight className="h-6 w-6" aria-hidden="true" />
-                  )}
-                </span>
-              </Link>
-            </div>
-          </div>
+              </motion.h2>
+              <motion.div variants={fadeUp}>
+                <Link
+                  to="/volunteer"
+                  className="group mt-7 inline-flex min-h-14 items-center gap-4 rounded-full text-base font-semibold text-[#08734F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08734F] sm:mt-9 sm:text-lg"
+                >
+                  <span>{t.volunteerBannerCta}</span>
+                  <motion.span
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#08734F] text-white"
+                    whileHover={{ x: isUrdu ? -4 : 4, scale: 1.1 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {isUrdu ? (
+                      <ArrowLeft className="h-6 w-6" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="h-6 w-6" aria-hidden="true" />
+                    )}
+                  </motion.span>
+                </Link>
+              </motion.div>
+            </motion.div>
+          </motion.div>
 
-          <div className="relative min-h-75 overflow-hidden bg-[#F4F6F4] sm:min-h-105 lg:min-h-155">
+          <motion.div
+            className="relative min-h-75 overflow-hidden bg-[#F4F6F4] sm:min-h-105 lg:min-h-155"
+            variants={slideR} initial="hidden" whileInView="show" viewport={VP}
+          >
             <img
               src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85"
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-[72%_bottom]"
+              className="absolute inset-0 h-full w-full object-cover object-[72%_bottom] transition-transform duration-700 hover:scale-[1.04]"
             />
-          </div>
+          </motion.div>
         </section>
 
-        <section
+        <motion.section
           id="faq"
           className="w-full max-w-4xl mx-auto flex flex-col gap-5 sm:gap-6 scroll-mt-24"
+          variants={stagger} initial="hidden" whileInView="show" viewport={VP}
         >
-          <div className="flex flex-col gap-1 sm:text-center">
+          <motion.div variants={fadeUp} className="flex flex-col gap-1 sm:text-center">
             <h2 className="font-headline text-xl sm:text-2xl lg:text-3xl font-bold text-primary">
               {t.faqHeading}
             </h2>
             <p className="font-body text-sm sm:text-base text-on-surface-variant">
               {t.faqSubtitle}
             </p>
-          </div>
+          </motion.div>
 
-          <div className="bg-surface-lowest rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] divide-y divide-outline-variant overflow-hidden">
+          <motion.div variants={fadeUp} className="bg-surface-lowest rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] divide-y divide-outline-variant overflow-hidden">
             {t.faqs.map((faq, index) => {
               const isOpen = openFaqIndex === index;
               return (
-                <div key={index} className="faq-item">
+                <motion.div
+                  key={index}
+                  className="faq-item"
+                  whileHover={{ backgroundColor: 'rgba(232,245,233,0.5)' }}
+                  transition={{ duration: 0.2 }}
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleFaq(index)}
-                    className={`w-full px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4 hover:bg-surface-container-low transition-colors duration-150 ${
+                    className={`w-full px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4 transition-colors duration-150 ${
                       isUrdu ? 'text-right' : 'text-left'
                     }`}
                   >
                     <span className="font-title text-base sm:text-lg font-semibold text-on-surface">
                       {faq.q}
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-primary-container/70 text-primary flex items-center justify-center shrink-0">
+                    <motion.span
+                      className="w-8 h-8 rounded-full bg-primary-container/70 text-primary flex items-center justify-center shrink-0"
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
                       {isOpen ? (
                         <Minus className="w-4 h-4" aria-hidden="true" />
                       ) : (
                         <Plus className="w-4 h-4" aria-hidden="true" />
                       )}
-                    </span>
+                    </motion.span>
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-8 pb-5 sm:pb-6">
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="px-5 sm:px-8 pb-5 sm:pb-6"
+                    >
                       <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed text-pretty">
                         {faq.a}
                       </p>
-                    </div>
+                    </motion.div>
                   )}
-                </div>
+                </motion.div>
               );
             })}
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
           </main>
 
           <section
@@ -1245,28 +1317,34 @@ export default function HomePage({ headerOnly = false, children }) {
               className="absolute inset-0 bg-[#003426]/75"
             />
 
-            <div className="relative z-10 flex w-full max-w-195 flex-col items-center">
-              <h2
+            <motion.div
+              className="relative z-10 flex w-full max-w-195 flex-col items-center"
+              variants={stagger} initial="hidden" whileInView="show" viewport={VP}
+            >
+              <motion.h2
                 id="footer-plant-cta-title"
+                variants={scaleIn}
                 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl md:text-6xl"
               >
                 {t.footerCtaTitle}
-              </h2>
-              <Link
-                to={`/donate-tree/${id}`}
-                className="mt-7 inline-flex min-h-14 w-full max-w-175 items-center justify-center rounded-full border-2 border-white px-6 text-base font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-9 sm:text-lg"
-              >
-                {t.footerCtaButton}
-              </Link>
+              </motion.h2>
+              <motion.div variants={fadeUp} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="mt-7 sm:mt-9 w-full max-w-175">
+                <Link
+                  to={`/donate-tree/${id}`}
+                  className="inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 border-white px-6 text-base font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-lg"
+                >
+                  {t.footerCtaButton}
+                </Link>
+              </motion.div>
 
-              <div className="mt-8 flex w-full max-w-180 items-center justify-center gap-3 sm:gap-4">
+              <motion.div variants={fadeIn} className="mt-8 flex w-full max-w-180 items-center justify-center gap-3 sm:gap-4">
                 <span className="hidden h-px flex-1 bg-white/80 min-[440px]:block" />
                 <p className="text-[10px] font-semibold tracking-wide text-white sm:text-xs md:text-sm">
                   {t.footerCtaCaption}
                 </p>
                 <span className="hidden h-px flex-1 bg-white/80 min-[440px]:block" />
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             <button
               type="button"
