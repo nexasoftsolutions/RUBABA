@@ -314,7 +314,7 @@ export default function HomePage({ headerOnly = false, children }) {
         isUrdu ? 'font-urdu' : ''
       }`}
     >
-      <header className="sticky top-0 z-30 bg-primary text-on-primary shadow-sm">
+      <header className="sticky top-0 z-30 bg-gradient-to-r from-[#062B20] via-[#0D3D25] to-[#1B5E20] text-on-primary shadow-md backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center gap-3 sm:gap-4">
           <Link
             to="/"
@@ -339,7 +339,7 @@ export default function HomePage({ headerOnly = false, children }) {
             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-on-primary/20 bg-primary-hover text-on-primary transition-colors hover:bg-on-primary/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary shrink-0"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-on-primary transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary shrink-0"
           >
             {isMobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
