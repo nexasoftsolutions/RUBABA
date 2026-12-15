@@ -1,4 +1,4 @@
-import { Trees, Eye, EyeOff, ArrowLeft, ShieldCheck, Award, Sparkles, } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, ShieldCheck, Award, Sparkles } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router";
 import { supabase } from "../lib/supaBaseClient";
@@ -83,10 +83,10 @@ export default function Login() {
 
           <Link to="/" className="flex items-center gap-2">
             <span className="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
-              <Trees className="w-4 h-4" aria-hidden="true" />
+              <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
             </span>
             <span className="font-headline text-sm font-bold text-primary">
-              Sabz Civic
+              RUBABA
             </span>
           </Link>
           <div className="w-12" aria-hidden="true" />
@@ -107,10 +107,10 @@ export default function Login() {
                 className="inline-flex items-center gap-2.5 self-start focus-visible:outline-2 focus-visible:outline-on-primary rounded-md"
               >
                 <span className="w-10 h-10 rounded-lg bg-on-primary text-primary flex items-center justify-center shrink-0">
-                  <Trees className="w-5 h-5" aria-hidden="true" />
+                  <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
                 </span>
                 <span className="font-headline text-xl font-bold tracking-tight">
-                  Sabz Civic
+                  RUBABA
                 </span>
               </Link>
 
@@ -195,10 +195,10 @@ export default function Login() {
               <header className="flex flex-col items-center lg:items-start text-center lg:text-start gap-3">
                 <div className="hidden lg:hidden items-center gap-2">
                   <span className="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
-                    <Trees className="w-5 h-5" aria-hidden="true" />
+                    <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
                   </span>
                   <span className="font-headline text-xl font-bold text-primary">
-                    Sabz Civic
+                    RUBABA
                   </span>
                 </div>
 
@@ -365,7 +365,7 @@ export default function Login() {
 
               <footer className="pt-4 border-t border-outline-variant text-center">
                 <p className="font-body text-sm text-on-surface-variant">
-                  New to Sabz Civic?
+                  New to RUBABA?
                   <Link
                     to={`/auth/signup/${id}`}
                     className="font-label text-xs sm:text-sm font-semibold text-primary hover:text-primary-hover underline underline-offset-2 ml-1.5"

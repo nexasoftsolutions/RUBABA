@@ -1,4 +1,4 @@
-import { Trees, User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight } from "lucide-react";
+import { User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight } from "lucide-react";
 import { changeCartItem, clearCart } from "../store/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect, useMemo } from "react";
@@ -105,10 +105,10 @@ export default function TreesProducts() {
             className="flex items-center gap-2.5 max-[359px]:gap-1.5 focus-visible:outline-2 focus-visible:outline-primary rounded-md shrink-0"
           >
             <span className="w-9 h-9 max-[359px]:w-8 max-[359px]:h-8 md:w-10 md:h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <Trees className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
+              <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md" />
             </span>
             <span className="font-headline text-base max-[359px]:text-sm md:text-lg font-bold text-primary leading-none">
-              Sabz Civic
+              RUBABA
             </span>
           </Link>
 
@@ -221,7 +221,7 @@ export default function TreesProducts() {
                   to={GUEST_LOGIN_PATH}
                   className="hidden lg:inline-flex items-center gap-2 px-4 sm:px-5 min-h-10 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-xs sm:text-sm font-semibold transition-colors duration-150 shadow-sm"
                 >
-                  <Trees className="w-4 h-4" aria-hidden="true" />
+                  <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md" />
                   <span>Donate a Tree</span>
                 </Link>
               </div>

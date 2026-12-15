@@ -24,7 +24,7 @@ const ENGAGE_MENU_ITEMS = [
 
 const TRANSLATIONS = {
   en: {
-    brandName: 'Sabz Civic',
+    brandName: 'RUBABA',
     myTreesLink: 'My Trees',
     loginLink: 'Log In',
     seasonBadge: 'Monsoon Drive 2026',
@@ -93,10 +93,10 @@ const TRANSLATIONS = {
     footerDonate: 'Donate a Tree',
     footerLogin: 'Log In',
     footerCopy:
-      '© 2026 Sabz Civic • Verified by Local Union Council Nurseries',
+      '© 2026 RUBABA • Verified by Local Union Council Nurseries',
   },
   ur: {
-    brandName: 'سبز سِوک',
+    brandName: 'RUBABA',
     myTreesLink: 'میرے درخت',
     loginLink: 'لاگ ان',
     seasonBadge: 'مون سون مہم 2026',
@@ -433,7 +433,7 @@ export default function HomePage({ headerOnly = false, children }) {
             <div className="hidden xl:flex flex-col justify-between gap-8 bg-primary p-8 text-on-primary">
               <div className="flex flex-col gap-3">
                 <span className="font-label text-xs font-bold uppercase tracking-[0.18em] text-on-primary/70">
-                  Sabz Civic
+                  RUBABA
                 </span>
                 <h2 className="font-headline text-2xl font-bold leading-tight">
                   Grow a greener local community.
@@ -462,7 +462,7 @@ export default function HomePage({ headerOnly = false, children }) {
             </div>
 
             <div className="flex flex-col gap-5 py-5 xl:hidden">
-              <nav aria-label="About Sabz Civic" className="flex flex-col gap-1">
+              <nav aria-label="About RUBABA" className="flex flex-col gap-1">
                 <h2 className="px-4 pb-1 font-headline text-lg font-bold text-primary">
                   About
                 </h2>
@@ -507,7 +507,7 @@ export default function HomePage({ headerOnly = false, children }) {
                   );
                 })}
               </nav>
-              <nav aria-label="Engage with Sabz Civic" className="flex flex-col gap-1 border-t border-outline-variant pt-4">
+              <nav aria-label="Engage with RUBABA" className="flex flex-col gap-1 border-t border-outline-variant pt-4">
                 <h2 className="px-4 pb-1 font-headline text-lg font-bold text-primary">
                   Engage
                 </h2>
@@ -559,7 +559,7 @@ export default function HomePage({ headerOnly = false, children }) {
             </div>
 
             <div className="hidden flex-1 grid-cols-2 gap-10 bg-surface-lowest p-8 xl:grid">
-              <nav aria-label="About Sabz Civic" className="flex flex-col gap-1">
+              <nav aria-label="About RUBABA" className="flex flex-col gap-1">
                 <h2 className="pb-2 font-headline text-lg font-bold text-primary">
                   About
                 </h2>
@@ -618,7 +618,7 @@ export default function HomePage({ headerOnly = false, children }) {
                   {t.faqHeading}
                 </a>
               </nav>
-              <nav aria-label="Engage with Sabz Civic" className="flex flex-col gap-1">
+              <nav aria-label="Engage with RUBABA" className="flex flex-col gap-1">
                 <h2 className="pb-2 font-headline text-lg font-bold text-primary">
                   Engage
                 </h2>

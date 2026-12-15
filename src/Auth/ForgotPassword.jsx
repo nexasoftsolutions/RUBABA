@@ -1,4 +1,4 @@
-import { Trees, KeyRound, Eye, EyeOff, CheckCircle2, ArrowLeft, ShieldCheck, MailCheck, Lock } from 'lucide-react';
+import { KeyRound, Eye, EyeOff, CheckCircle2, ArrowLeft, ShieldCheck, MailCheck, Lock } from 'lucide-react';
 import { Controller, useForm } from 'react-hook-form';
 import { useState, useRef, useEffect } from 'react';
 import { useMutation } from '@tanstack/react-query';
@@ -208,10 +208,10 @@ export default function ForgotPassword() {
 
           <Link to="/" className="flex items-center gap-2">
             <span className="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
-              <Trees className="w-4 h-4" aria-hidden="true" />
+              <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
             </span>
             <span className="font-headline text-sm font-bold text-primary">
-              Sabz Civic
+              RUBABA
             </span>
           </Link>
 
@@ -233,10 +233,10 @@ export default function ForgotPassword() {
                 className="inline-flex items-center gap-2.5 self-start focus-visible:outline-2 focus-visible:outline-on-primary rounded-md"
               >
                 <span className="w-10 h-10 rounded-lg bg-on-primary text-primary flex items-center justify-center shrink-0">
-                  <Trees className="w-5 h-5" aria-hidden="true" />
+                  <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
                 </span>
                 <span className="font-headline text-xl font-bold tracking-tight">
-                  Sabz Civic
+                  RUBABA
                 </span>
               </Link>
 
@@ -245,7 +245,7 @@ export default function ForgotPassword() {
                   Quick &amp; secure account recovery.
                 </h2>
                 <p className="font-body text-sm text-primary-container/90 leading-relaxed">
-                  Regain access to your Sabz Civic profile in three quick steps
+                  Regain access to your RUBABA profile in three quick steps
                   to view your pledged saplings and download past plantation
                   certificates.
                 </p>
@@ -319,7 +319,6 @@ export default function ForgotPassword() {
 
           <section className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
             <div className="w-full max-w-md mx-auto flex flex-col gap-6">
-              {/* Brand Logo & Subheading */}
               <header className="flex flex-col items-center lg:items-start text-center lg:text-start gap-3">
                 <span className="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
                   <KeyRound className="w-6 h-6" aria-hidden="true" />

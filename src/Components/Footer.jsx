@@ -1,5 +1,5 @@
-import { Trees, Mail, Phone } from "lucide-react";
 import { useRouteId } from "../hooks/useRouteId";
+import { Mail, Phone } from "lucide-react";
 import { Link } from "react-router";
 
 const Footer = () => {
@@ -14,10 +14,10 @@ const Footer = () => {
             <div className="flex flex-col gap-3">
               <Link to="/" className="flex items-center gap-2.5 self-start">
                 <span className="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
-                  <Trees className="w-4 h-4" aria-hidden="true" />
+                  <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md" />
                 </span>
                 <span className="font-headline text-base font-bold text-primary">
-                  SabzCivic
+                  RUBABA
                 </span>
               </Link>
               <p className="font-body text-sm text-on-surface-variant text-pretty max-w-xs">
@@ -133,7 +133,7 @@ const Footer = () => {
 
           <div className="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-start">
             <p className="font-label text-xs font-medium text-on-surface-variant">
-              © 2026 SabzCivic. All rights reserved.
+              © 2026 RUBABA. All rights reserved.
             </p>
             <p className="font-label text-xs font-semibold text-primary">
               Designed and developed by Nexasoft Solutions
