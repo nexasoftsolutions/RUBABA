@@ -721,20 +721,21 @@ export default function HomePage({ headerOnly = false, children }) {
             className="relative isolate flex min-h-140 items-center overflow-hidden bg-[#123B27] sm:min-h-160 lg:min-h-[min(800px,calc(100vh-5rem))]"
           >
             <img
-              src="https://images.unsplash.com/photo-1467533003447-e295ff1b0435?auto=format&fit=crop&w=2400&q=85"
+              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2400&q=85"
               alt=""
               aria-hidden="true"
-              className="hero-bg-img absolute inset-0 h-full w-full object-cover object-[65%_center]"
+              className="hero-bg-img absolute inset-0 h-full w-full object-cover object-[55%_40%]"
               style={{ animation: 'hero-bg-zoom 22s ease-in-out infinite alternate' }}
             />
 
+            {/* Dark green gradient — text side, lighter so the green bokeh shows through */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-r from-[#0B321D]/85 via-[#0B321D]/55 to-[#0B321D]/5"
+              className="absolute inset-0 bg-linear-to-r from-[#0B321D]/78 via-[#0B321D]/40 to-transparent"
             />
             <div
               aria-hidden="true"
-              className="hero-shimmer-ol absolute inset-0 bg-linear-to-r from-[#1B5E20]/20 via-transparent to-transparent"
+              className="hero-shimmer-ol absolute inset-0 bg-linear-to-r from-[#1B5E20]/15 via-transparent to-transparent"
               style={{ animation: 'hero-shimmer 7s ease-in-out infinite' }}
             />
             <div
