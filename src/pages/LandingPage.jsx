@@ -892,7 +892,7 @@ export default function HomePage({ headerOnly = false, children }) {
                   {t.howCta}
                 </a>
               </div>
-            </div>
+            </motion.div>
 
             <article id="our-impact" className="w-full scroll-mt-24 bg-primary-container text-on-primary-container rounded-2xl p-6 sm:p-7 flex flex-col gap-4">
               <header className="flex items-center justify-between gap-2">
