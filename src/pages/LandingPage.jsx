@@ -299,7 +299,7 @@ export default function HomePage({ headerOnly = false, children }) {
   return (
     <div
       dir={isUrdu ? 'rtl' : 'ltr'}
-      className={`min-h-screen flex flex-col bg-surface text-on-surface antialiased ${
+      className={`min-h-screen flex flex-col overflow-x-clip bg-surface text-on-surface antialiased ${
         isUrdu ? 'font-urdu' : ''
       }`}
     >
@@ -307,10 +307,14 @@ export default function HomePage({ headerOnly = false, children }) {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center gap-3 sm:gap-4">
           <Link
             to="/"
-            className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-on-primary rounded-md shrink-0"
+            className="flex min-w-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-on-primary rounded-md shrink-0"
           >
-            <span className="w-9 h-9 md:w-10 md:h-10 rounded-md bg-on-primary text-primary flex items-center justify-center shrink-0">
-              <Trees className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
+            <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg bg-[#003426] shrink-0 sm:h-12 sm:w-12 md:h-14 md:w-14">
+              <img
+                src="/logo.jpeg"
+                alt="RUBABA logo"
+                className="h-full w-full object-contain"
+              />
             </span>
             <span className="font-headline text-base md:text-lg font-bold leading-none">
               {t.brandName}
@@ -381,7 +385,7 @@ export default function HomePage({ headerOnly = false, children }) {
               to={`/donate-tree/${id}`}
               className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 min-h-10 rounded-full bg-on-primary text-primary hover:bg-primary-container font-label text-xs sm:text-sm font-semibold transition-colors duration-150 shadow-sm"
             >
-              <Trees className="w-4 h-4" aria-hidden="true" />
+              <Trees className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{t.donateCta}</span>
             </Link>
           </div>
@@ -412,8 +416,13 @@ export default function HomePage({ headerOnly = false, children }) {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2.5 rounded-md"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary">
-                  <Trees className="h-5 w-5" aria-hidden="true" />
+                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-lg bg-[#003426]">
+                  <img
+                    src="/logo.jpeg"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-full w-full object-contain"
+                  />
                 </span>
                 <span className="font-headline text-base font-bold text-primary">
                   {t.brandName}
@@ -711,7 +720,6 @@ export default function HomePage({ headerOnly = false, children }) {
             aria-labelledby="gift-ecosystem-title"
             className="relative isolate flex min-h-140 items-center overflow-hidden bg-[#123B27] sm:min-h-160 lg:min-h-[min(800px,calc(100vh-5rem))]"
           >
-            {/* Background image with slow Ken Burns zoom */}
             <img
               src="https://images.unsplash.com/photo-1467533003447-e295ff1b0435?auto=format&fit=crop&w=2400&q=85"
               alt=""
@@ -720,31 +728,26 @@ export default function HomePage({ headerOnly = false, children }) {
               style={{ animation: 'hero-bg-zoom 22s ease-in-out infinite alternate' }}
             />
 
-            {/* Dark green gradient — text side */}
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-linear-to-r from-[#0B321D]/85 via-[#0B321D]/55 to-[#0B321D]/5"
             />
-            {/* Shimmer overlay */}
             <div
               aria-hidden="true"
               className="hero-shimmer-ol absolute inset-0 bg-linear-to-r from-[#1B5E20]/20 via-transparent to-transparent"
               style={{ animation: 'hero-shimmer 7s ease-in-out infinite' }}
             />
-            {/* Bottom fade */}
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-linear-to-t from-[#0B321D]/30 via-transparent to-transparent"
             />
 
-            {/* Glowing orb behind tree area */}
             <div
               aria-hidden="true"
               className="hero-glow absolute right-[10%] top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#4ADE80]/15 blur-3xl"
               style={{ animation: 'hero-glow-pulse 5s ease-in-out infinite' }}
             />
 
-            {/* Floating particles */}
             {[
               { left: '12%',  delay: '0s',   dur: '8s'  },
               { left: '28%',  delay: '2.5s', dur: '10s' },
@@ -818,7 +821,7 @@ export default function HomePage({ headerOnly = false, children }) {
                   to={`/auth/login/${id}`}
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 rounded-xl bg-primary text-on-primary font-label text-base font-semibold hover:bg-primary-hover active:scale-[0.99] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shadow-[0_4px_20px_rgba(0,0,0,0.05)]"
                 >
-                  <Trees className="w-5 h-5" aria-hidden="true" />
+                  <Trees className="h-5 w-5" aria-hidden="true" />
                   <span>{t.donateCta}</span>
                   {isUrdu ? (
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />

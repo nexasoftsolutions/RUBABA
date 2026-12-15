@@ -1,4 +1,4 @@
-import { User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight } from "lucide-react";
+import { Trees, User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight } from "lucide-react";
 import { changeCartItem, clearCart } from "../store/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect, useMemo } from "react";
@@ -102,10 +102,14 @@ export default function TreesProducts() {
         <div className="max-w-7xl mx-auto max-[359px]:px-2.5 px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3 max-[359px]:gap-2">
           <Link
             to={user ? `/dashboard/${routeId}` : "/"}
-            className="flex items-center gap-2.5 max-[359px]:gap-1.5 focus-visible:outline-2 focus-visible:outline-primary rounded-md shrink-0"
+            className="flex min-w-0 items-center gap-2.5 max-[359px]:gap-1.5 focus-visible:outline-2 focus-visible:outline-primary rounded-md shrink-0"
           >
-            <span className="w-9 h-9 max-[359px]:w-8 max-[359px]:h-8 md:w-10 md:h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#003426] max-[359px]:h-9 max-[359px]:w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
+              <img
+                src="/logo.jpeg"
+                alt="RUBABA logo"
+                className="h-full w-full object-contain"
+              />
             </span>
             <span className="font-headline text-base max-[359px]:text-sm md:text-lg font-bold text-primary leading-none">
               RUBABA
@@ -221,7 +225,7 @@ export default function TreesProducts() {
                   to={GUEST_LOGIN_PATH}
                   className="hidden lg:inline-flex items-center gap-2 px-4 sm:px-5 min-h-10 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-xs sm:text-sm font-semibold transition-colors duration-150 shadow-sm"
                 >
-                  <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md" />
+                  <Trees className="h-4 w-4" aria-hidden="true" />
                   <span>Donate a Tree</span>
                 </Link>
               </div>
