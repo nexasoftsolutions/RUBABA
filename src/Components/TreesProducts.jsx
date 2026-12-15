@@ -104,7 +104,7 @@ export default function TreesProducts() {
             to={user ? `/dashboard/${routeId}` : "/"}
             className="flex min-w-0 items-center gap-2.5 max-[359px]:gap-1.5 focus-visible:outline-2 focus-visible:outline-primary rounded-md shrink-0"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#003426] max-[359px]:h-9 max-[359px]:w-9 sm:h-12 sm:w-12 md:h-14 md:w-14">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-primary text-on-primary md:h-10 md:w-10">
               <img
                 src="/logo.jpeg"
                 alt="RUBABA logo"

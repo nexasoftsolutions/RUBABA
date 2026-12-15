@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Clock3, Leaf, MapPin, Minus, Plus, Trees } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock3, Leaf, MapPin, Minus, Plus } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { supabase } from "../lib/supaBaseClient";
 import { useForm } from "react-hook-form";
@@ -8,7 +8,7 @@ import Footer from "./Footer";
 
 const faqs = [
   {
-    question: "Who can volunteer with Sabz Civic?",
+    question: "Who can volunteer with RUBABA?",
     answer:
       "Anyone who cares about greener neighbourhoods can apply. You do not need previous planting experience.",
   },
@@ -85,12 +85,16 @@ export default function VolunteerPage() {
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
       <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface-lowest/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary">
-              <Trees className="h-5 w-5" aria-hidden="true" />
+          <Link to="/" className="flex shrink-0 items-center gap-2.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#003426] sm:h-12 sm:w-12 md:h-14 md:w-14">
+              <img
+                src="/logo.jpeg"
+                alt="RUBABA logo"
+                className="h-full w-full object-contain"
+              />
             </span>
             <span className="font-headline text-base font-bold text-primary sm:text-lg">
-              Sabz Civic
+              RUBABA
             </span>
           </Link>
           <Link
@@ -111,7 +115,7 @@ export default function VolunteerPage() {
               Grow a greener community
             </span>
             <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-              Volunteer with Sabz Civic
+              Volunteer with RUBABA
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-primary-container sm:text-base">
               Help bring locally rooted tree-planting projects to life. Share
@@ -396,7 +400,7 @@ export default function VolunteerPage() {
                   className="mt-1 h-4 w-4 accent-primary"
                 />
                 <span>
-                  I agree that Sabz Civic may contact me about volunteering and
+                  I agree that RUBABA may contact me about volunteering and
                   this application. *
                 </span>
               </label>
