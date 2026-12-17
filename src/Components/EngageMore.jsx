@@ -157,7 +157,7 @@ export default function EngageMore() {
                 </p>
               </div>
               <a
-                href={`mailto:hello@sabzcivic.org?subject=${encodeURIComponent(`Application: ${j.title}`)}`}
+                href={`mailto:barakat006@yahoo.com?subject=${encodeURIComponent(`Application: ${j.title}`)}`}
                 className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 font-label text-sm font-semibold text-on-primary hover:bg-primary-hover"
               >
                 Apply <ArrowRight className="h-4 w-4" aria-hidden="true" />

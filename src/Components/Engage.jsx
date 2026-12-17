@@ -189,10 +189,10 @@ export default function Engage() {
                   Tree Helpline
                 </p>
                 <a
-                  href="tel:+923004829104"
+                  href="tel:+923004281043"
                   className="block mt-1 text-2xl sm:text-[28px] lg:text-[31px] font-medium tracking-tight text-white hover:text-white/85 transition-colors"
                 >
-                  +92 300 4829104
+                  +92 300 4281043
                 </a>
                 <p className="mt-1 text-xs sm:text-[13px] text-white/85">
                   09.00 AM to 6.00 PM PKT (Monday to Saturday)
@@ -220,10 +220,10 @@ export default function Engage() {
                   Email Us
                 </p>
                 <a
-                  href="mailto:wishy@sankalptaru.org"
+                  href="mailto:barakat006@yahoo.com"
                   className="block mt-1 text-lg sm:text-xl lg:text-[22px] font-normal text-white hover:underline underline-offset-4"
                 >
-                  wishy@sankalptaru.org
+                  barakat006@yahoo.com
                 </a>
               </div>
             </div>

@@ -69,7 +69,7 @@ const Footer = () => {
               <h2 className="font-label text-xs font-bold text-white/50 uppercase tracking-wider">
                 Contact Us
               </h2>
-              <a href="barakat006@yahoo.com" className="font-body text-sm text-white/70 hover:text-white break-all transition-colors">
+              <a href="mailto:barakat006@yahoo.com" className="font-body text-sm text-white/70 hover:text-white break-all transition-colors">
                 barakat006@yahoo.com
               </a>
               <a href="tel:+923004281043" className="font-body text-sm text-white/70 hover:text-white tabular-nums transition-colors">
