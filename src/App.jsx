@@ -17,6 +17,9 @@ import SignUp from "./Auth/Signup"
 import Login from "./Auth/Login"
 import About from "./Components/About"
 import Engage from "./Components/Engage"
+import TermsPage from "./Components/TermsPage"
+import PrivacyPolicyPage from "./Components/PrivacyPolicyPage"
+import RefundPolicyPage from "./Components/RefundPolicyPage"
 
 const App = () => {
 
@@ -57,6 +60,9 @@ const App = () => {
         <Route path="/about/:slug" element={<About/>} />
 
         <Route path="/engage/:slug" element={<Engage/>} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/refund-policy" element={<RefundPolicyPage />} />
 
 
         <Route path="/auth/login/:id" element={<Login/>} />
