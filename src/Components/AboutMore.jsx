@@ -17,7 +17,7 @@ const journey = [
   { year: '2020', title: 'First Union Council partnership', text: 'Local councillors join in and give us space for a small community nursery.' },
   { year: '2021', title: 'Schools come on board', text: '40 schools adopt a "one class, one tree" programme across three districts.' },
   { year: '2022', title: 'Flood recovery drive', text: 'After the floods, volunteers replant riverbank belts in South Punjab.' },
-  { year: '2024', title: 'Going digital', text: 'Online pledges, digital certificates and geo-tagged photo updates launch.' },
+  { year: '2024', title: 'Going digital', text: 'Online pledges, digital certificates and photo updates launch.' },
   { year: '2026', title: 'Monsoon Drive 2026', text: 'Our largest season yet, reaching Union Councils across all of Punjab.' },
 ];
 

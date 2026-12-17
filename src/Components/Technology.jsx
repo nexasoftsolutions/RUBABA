@@ -1,6 +1,6 @@
 import { useParams } from 'react-router';
 import {
-  Satellite, MapPin, ScanEye, CloudRain, Globe, Smartphone, LayoutDashboard, Map, MessageCircle,
+  Satellite, Camera, ScanEye, CloudRain, Globe, Smartphone, LayoutDashboard, Map, MessageCircle,
   Ruler, FileBarChart, BadgeCheck, FileText, Mic, BookOpen, GraduationCap, CheckCircle2,
 } from 'lucide-react';
 import LandingPage from '../pages/LandingPage';
@@ -17,7 +17,7 @@ import { useScrollToSlug } from '../hooks/useScrollToSlug';
 // TODO(content): sample content — replace with verified RUBABA details before launch.
 const tech = [
   { icon: Satellite, title: 'Satellite & Drone Mapping', text: 'We study land cover, water and shade before choosing a planting site.' },
-  { icon: MapPin, title: 'GPS Geo-tagging', text: 'Every sapling gets exact coordinates and a photo on the day it is planted.' },
+  { icon: Camera, title: 'Planting-day Photos', text: 'Every sapling is photographed and logged on the day it is planted.' },
   { icon: ScanEye, title: 'Photo Survival Checks', text: 'Image checks flag dry or damaged saplings so field teams can act quickly.' },
   { icon: CloudRain, title: 'Weather-aware Watering', text: 'Heatwave and rain forecasts decide when caretakers go out to water.' },
 ];
@@ -36,7 +36,7 @@ const mrv = [
     icon: Ruler,
     letter: 'M',
     title: 'Measure',
-    points: ['Species, height and girth at planting', 'Geo-tagged photo every visit', 'Survival counts at 6, 12 and 24 months'],
+    points: ['Species, height and girth at planting', 'Photo on every visit', 'Survival counts at 6, 12 and 24 months'],
   },
   {
     icon: FileBarChart,

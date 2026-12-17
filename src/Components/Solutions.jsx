@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router';
 import {
   Sprout, ShieldCheck, BadgeCheck, HandCoins, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves,
-  Camera, MapPin, Bell, Link2, Fingerprint, Lock, CheckCircle2, Heart, MessageCircle,
+  Camera, Bell, Link2, Fingerprint, Lock, CheckCircle2, Heart, MessageCircle,
 } from 'lucide-react';
 import LandingPage from '../pages/LandingPage';
 import Footer from './Footer';
@@ -17,7 +17,7 @@ import { useScrollToSlug } from '../hooks/useScrollToSlug';
 const pillars = [
   { icon: Sprout, title: 'Plant', text: 'Native, climate-ready saplings from local Union Council nurseries, planted at the right time of year.' },
   { icon: ShieldCheck, title: 'Protect', text: 'Tree guards, watering rounds and caretakers through the hardest first two summers.' },
-  { icon: BadgeCheck, title: 'Prove', text: 'Geo-tagged photos and survival checks so every donor can see their tree is alive.' },
+  { icon: BadgeCheck, title: 'Prove', text: 'Photo updates and survival checks so every donor can see their tree is alive.' },
   { icon: HandCoins, title: 'Prosper', text: 'Fruit, fodder and shade that add value for the families living beside the trees.' },
 ];
 
@@ -46,7 +46,7 @@ const impactAreas = [
 
 const chainSteps = [
   { icon: Heart, title: 'Pledge', text: 'You choose a tree and a Union Council.' },
-  { icon: MapPin, title: 'Plant & Geo-tag', text: 'The field team plants it and records its exact location.' },
+  { icon: Sprout, title: 'Plant & Record', text: 'The field team plants it and records the species, date and Union Council.' },
   { icon: Fingerprint, title: 'Fingerprint', text: 'Photos and data are turned into a unique digital fingerprint.' },
   { icon: Lock, title: 'Lock the Record', text: 'The fingerprint is stored on a public ledger that cannot be edited.' },
   { icon: CheckCircle2, title: 'Verify Anytime', text: 'Anyone can check that the record matches your certificate.' },
@@ -114,12 +114,11 @@ export default function Solutions() {
               eyebrow="Green Gram"
               title="Watch Your Tree"
               highlight="Grow Up."
-              text="Green Gram is your tree's own photo feed. Our field teams post fresh, geo-tagged photos so you can follow its growth from sapling to shade."
+              text="Green Gram is your tree's own photo feed. Our field teams post fresh photos so you can follow its growth from sapling to shade."
             />
             <RevealGroup as="ul" className="flex flex-col gap-4">
               {[
                 { icon: Camera, text: 'New photos after every caretaker visit' },
-                { icon: MapPin, text: 'Exact GPS location on a live map' },
                 { icon: Bell, text: 'WhatsApp alerts on birthdays and milestones' },
               ].map((f) => (
                 <RevealItem as="li" key={f.text} className="flex items-center gap-3 font-body text-sm text-on-surface sm:text-base">
@@ -216,7 +215,6 @@ export default function Solutions() {
               {[
                 ['Tree ID', 'TREE-2026-00451'],
                 ['Species', 'Neem (Azadirachta indica)'],
-                ['Location', '31.5204° N, 74.3587° E'],
                 ['Union Council', 'UC-112, Lahore'],
                 ['Planted', '14 Jul 2026'],
                 ['Fingerprint', '0x7f3a…c91e'],
