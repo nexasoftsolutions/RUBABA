@@ -7,7 +7,7 @@ const Footer = () => {
 
   return (
     <>
-      <footer className="bg-gradient-to-r from-[#062B20] via-[#0D3D25] to-[#1B5E20] border-t border-white/10 mt-10">
+      <footer className="bg-linear-to-r from-[#062B20] via-[#0D3D25] to-[#1B5E20] border-t border-white/10 mt-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col gap-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="flex flex-col gap-3">
@@ -69,11 +69,11 @@ const Footer = () => {
               <h2 className="font-label text-xs font-bold text-white/50 uppercase tracking-wider">
                 Contact Us
               </h2>
-              <a href="mailto:hello@sabzcivic.org" className="font-body text-sm text-white/70 hover:text-white break-all transition-colors">
-                hello@sabzcivic.org
+              <a href="barakat006@yahoo.com" className="font-body text-sm text-white/70 hover:text-white break-all transition-colors">
+                barakat006@yahoo.com
               </a>
-              <a href="tel:+923004829104" className="font-body text-sm text-white/70 hover:text-white tabular-nums transition-colors">
-                +92 300 4829104
+              <a href="tel:+923004281043" className="font-body text-sm text-white/70 hover:text-white tabular-nums transition-colors">
+                +923004281043
               </a>
             </div>
           </div>

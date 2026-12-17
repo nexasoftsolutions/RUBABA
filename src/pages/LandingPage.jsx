@@ -1,12 +1,11 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { supabase  } from '../lib/supaBaseClient';
 import { useRouteId } from '../hooks/useRouteId';
 import Footer from '../Components/Footer';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router';
 
-/* ── Animation variants ─────────────────────────────────────────── */
 const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
 const fadeIn   = { hidden: { opacity: 0 },           show: { opacity: 1,       transition: { duration: 0.5,  ease: 'easeOut' } } };
 const slideL   = { hidden: { opacity: 0, x: -44 },  show: { opacity: 1, x: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
@@ -314,7 +313,7 @@ export default function HomePage({ headerOnly = false, children }) {
         isUrdu ? 'font-urdu' : ''
       }`}
     >
-      <header className="sticky top-0 z-30 bg-gradient-to-r from-[#062B20] via-[#0D3D25] to-[#1B5E20] text-on-primary shadow-md backdrop-blur-sm border-b border-white/10">
+      <header className="sticky top-0 z-30 bg-linear-to-r from-[#062B20] via-[#0D3D25] to-[#1B5E20] text-on-primary shadow-md backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center gap-3 sm:gap-4">
           <Link
             to="/"
@@ -760,19 +759,17 @@ export default function HomePage({ headerOnly = false, children }) {
               style={{ animation: 'hero-glow-pulse 5s ease-in-out infinite' }}
             />
 
-            {/* Diagonal light ray */}
             <div
               aria-hidden="true"
-              className="hero-particle pointer-events-none absolute inset-y-0 left-[8%] w-16 -skew-x-12 bg-gradient-to-b from-white/0 via-white/[0.06] to-white/0 blur-sm"
+              className="hero-particle pointer-events-none absolute inset-y-0 left-[8%] w-16 -skew-x-12 bg-linear-to-b from-white/0 via-white/6 to-white/0 blur-sm"
               style={{ animation: 'light-ray 14s ease-in-out infinite', animationDelay: '4s' }}
             />
             <div
               aria-hidden="true"
-              className="hero-particle pointer-events-none absolute inset-y-0 left-[8%] w-8 -skew-x-12 bg-gradient-to-b from-white/0 via-white/[0.09] to-white/0 blur-[2px]"
+              className="hero-particle pointer-events-none absolute inset-y-0 left-[8%] w-8 -skew-x-12 bg-linear-to-b from-white/0 via-white/9 to-white/0 blur-[2px]"
               style={{ animation: 'light-ray 14s ease-in-out infinite', animationDelay: '4.3s' }}
             />
 
-            {/* Falling leaves */}
             {[
               { left: '5%',  size: 20, color: '#86EFAC', delay: '0s',    dur: '9s',   anim: 'leaf-fall-a' },
               { left: '14%', size: 14, color: '#4ADE80', delay: '3.2s',  dur: '11s',  anim: 'leaf-fall-b' },
@@ -1017,7 +1014,6 @@ export default function HomePage({ headerOnly = false, children }) {
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-              {/* Left: headline + CTA */}
               <motion.div
                 className="flex flex-col gap-7"
                 variants={slideL} initial="hidden" whileInView="show" viewport={VP}
