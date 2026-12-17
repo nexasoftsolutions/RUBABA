@@ -255,7 +255,7 @@ export default function Dashboard() {
             className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-primary rounded-md shrink-0"
           >
             <span className="w-9 h-9 md:w-10 md:h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
+              <img src="/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
             </span>
             <span className="font-headline text-base md:text-lg font-bold text-primary leading-none">
               RUBABA

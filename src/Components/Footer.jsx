@@ -13,7 +13,7 @@ const Footer = () => {
             <div className="flex flex-col gap-3">
               <Link to="/" className="flex items-center gap-2.5 self-start">
                 <span className="w-8 h-8 rounded-md overflow-hidden shrink-0">
-                  <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain" />
+                  <img src="/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain" />
                 </span>
                 <span className="font-headline text-base font-bold text-white">
                   RUBABA

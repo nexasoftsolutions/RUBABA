@@ -208,7 +208,7 @@ export default function ForgotPassword() {
 
           <Link to="/" className="flex items-center gap-2">
             <span className="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
-              <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
+              <img src="/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
             </span>
             <span className="font-headline text-sm font-bold text-primary">
               RUBABA
@@ -233,7 +233,7 @@ export default function ForgotPassword() {
                 className="inline-flex items-center gap-2.5 self-start focus-visible:outline-2 focus-visible:outline-on-primary rounded-md"
               >
                 <span className="w-10 h-10 rounded-lg bg-on-primary text-primary flex items-center justify-center shrink-0">
-                  <img src="/public/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
+                  <img src="/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
                 </span>
                 <span className="font-headline text-xl font-bold tracking-tight">
                   RUBABA
