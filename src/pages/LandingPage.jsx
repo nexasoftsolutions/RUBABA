@@ -1,10 +1,10 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { supabase  } from '../lib/supaBaseClient';
 import { useRouteId } from '../hooks/useRouteId';
 import Footer from '../Components/Footer';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { SOLUTIONS_GROUP, TECHNOLOGY_GROUP, navPath } from '../data/navMenu';
 
 const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
@@ -20,7 +20,7 @@ const ABOUT_MENU_ITEMS = [
   { label: 'Our Approach', slug: 'our-approach' },
   { label: 'Mission & Vision', slug: 'our-mission' },
   { label: 'Our Journey', slug: 'our-journey' },
-  { label: 'Our Impact', href: '#our-impact' },
+  { label: 'Our Impact', href: '/#our-impact' },
   { label: 'Our Team', slug: 'our-team' },
   { label: 'Awards & Recognitions', slug: 'awards' },
   { label: 'Media Spotlight', slug: 'media' },
@@ -228,6 +228,26 @@ export default function HomePage({ headerOnly = false, children }) {
   const mobileMenuCloseRef = useRef(null);
   const mobileNavigationRef = useRef(null);
   const id = useRouteId();
+  const location = useLocation();
+
+  // Menu links like "/#faq" land here from any page. App.jsx resets scroll to the
+  // top on route change, so scroll to the section after that (microtask, pre-paint).
+  // Keyed on location.key so clicking the same link again scrolls again.
+  useLayoutEffect(() => {
+    if (headerOnly || !location.hash) return undefined;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const section = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!section) return;
+      const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+      const top = section.getBoundingClientRect().top + window.scrollY - headerHeight;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [headerOnly, location.hash, location.key]);
 
   const t = TRANSLATIONS[lang];
   const isUrdu = lang === 'ur';
@@ -540,14 +560,14 @@ export default function HomePage({ headerOnly = false, children }) {
                   }
                   if (item.href) {
                     return (
-                      <a
+                      <Link
                         key={item.label}
-                        href={item.href}
+                        to={item.href}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={className}
                       >
                         {item.label}
-                      </a>
+                      </Link>
                     );
                   }
                   return (
@@ -599,20 +619,20 @@ export default function HomePage({ headerOnly = false, children }) {
                 })}
               </nav>
               <div className="flex flex-col gap-1 border-t border-outline-variant pt-4">
-                <a
-                  href="#how-it-works"
+                <Link
+                  to="/#how-it-works"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
                 >
                   {t.howTitle}
-                </a>
-                <a
-                  href="#faq"
+                </Link>
+                <Link
+                  to="/#faq"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary"
                 >
                   {t.faqHeading}
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -638,14 +658,14 @@ export default function HomePage({ headerOnly = false, children }) {
                   }
                   if (item.href) {
                     return (
-                      <a
+                      <Link
                         key={item.label}
-                        href={item.href}
+                        to={item.href}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={className}
                       >
                         {item.label}
-                      </a>
+                      </Link>
                     );
                   }
                   return (
@@ -661,20 +681,20 @@ export default function HomePage({ headerOnly = false, children }) {
                     </span>
                   );
                 })}
-                <a
-                  href="#how-it-works"
+                <Link
+                  to="/#how-it-works"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="py-2 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
                 >
                   {t.howTitle}
-                </a>
-                <a
-                  href="#faq"
+                </Link>
+                <Link
+                  to="/#faq"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="py-2 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
                 >
                   {t.faqHeading}
-                </a>
+                </Link>
               </nav>
               <NewMenuGroups variant="desktop" onNavigate={() => setIsMobileMenuOpen(false)} />
               <nav aria-label="Engage with RUBABA" className="flex flex-col gap-1">
