@@ -136,6 +136,22 @@ const TRANSLATIONS = {
         q: 'When do I receive my digital certificate?',
         a: 'Immediately on the thank-you screen after confirming your tree, with one-tap download and WhatsApp sharing plus an email copy.',
       },
+      {
+        q: 'Can I choose which tree species is planted?',
+        a: 'You choose from the trees offered for your Union Council. We only list species that suit the local soil and climate and that the nearby nursery has in stock, so your sapling has the best chance of surviving.',
+      },
+      {
+        q: 'How soon after my pledge is the tree planted?',
+        a: 'Saplings are planted in the next suitable planting window, mainly the monsoon (July–August) and spring (February–March) seasons. Planting outside these windows puts young trees at risk, so we wait for the right weather.',
+      },
+      {
+        q: 'What happens if my sapling dies?',
+        a: 'Local caretakers water and protect saplings through their first two summers. If a sapling still does not survive, it is replaced free of charge in the next planting season.',
+      },
+      {
+        q: 'My payment was deducted but I got no confirmation. What should I do?',
+        a: 'First check My Trees on your dashboard, as confirmation can take a few minutes. If the payment failed, your bank normally reverses it within a few working days. If it still does not appear, email us with your order ID and payment reference and we will sort it out.',
+      },
     ],
     footerTagline: 'Verified civic plantation across local Union Councils.',
     footerDonate: 'Donate a Tree',
@@ -207,6 +223,22 @@ const TRANSLATIONS = {
       {
         q: 'مجھے ڈیجیٹل سرٹیفکیٹ کب ملے گا؟',
         a: 'درخت کی تصدیق کے فوراً بعد شکریہ اسکرین پر، جہاں سے آپ اسے ڈاؤن لوڈ اور واٹس ایپ پر شیئر کر سکتے ہیں۔',
+      },
+      {
+        q: 'کیا میں درخت کی قسم خود منتخب کر سکتا ہوں؟',
+        a: 'آپ اپنی یونین کونسل کے لیے دستیاب درختوں میں سے انتخاب کرتے ہیں۔ ہم صرف وہی اقسام دکھاتے ہیں جو مقامی مٹی اور موسم کے مطابق ہوں اور قریبی نرسری میں موجود ہوں، تاکہ آپ کا پودا زندہ رہ سکے۔',
+      },
+      {
+        q: 'عطیہ کے بعد درخت کتنی جلدی لگایا جاتا ہے؟',
+        a: 'پودے اگلے موزوں موسم میں لگائے جاتے ہیں، خاص طور پر مون سون (جولائی تا اگست) اور بہار (فروری تا مارچ) میں۔ دوسرے موسموں میں لگانے سے ننھے پودوں کو خطرہ ہوتا ہے، اس لیے ہم مناسب موسم کا انتظار کرتے ہیں۔',
+      },
+      {
+        q: 'اگر میرا پودا سوکھ جائے تو کیا ہوگا؟',
+        a: 'مقامی نگران پہلی دو گرمیوں تک پودوں کو پانی دیتے اور ان کی حفاظت کرتے ہیں۔ اگر پھر بھی پودا نہ بچ سکے تو اگلے موسم میں اسے مفت تبدیل کر دیا جاتا ہے۔',
+      },
+      {
+        q: 'میری رقم کٹ گئی لیکن تصدیق نہیں ملی، اب کیا کروں؟',
+        a: 'پہلے اپنے ڈیش بورڈ پر "میرے درخت" دیکھیں، کیونکہ تصدیق میں چند منٹ لگ سکتے ہیں۔ اگر ادائیگی ناکام ہوئی ہو تو بینک عموماً چند کاروباری دنوں میں رقم واپس کر دیتا ہے۔ پھر بھی مسئلہ رہے تو اپنا آرڈر آئی ڈی اور ادائیگی کا حوالہ ای میل کریں، ہم مدد کریں گے۔',
       },
     ],
     footerTagline: 'مقامی یونین کونسلز میں تصدیق شدہ شجرکاری مہم۔',
