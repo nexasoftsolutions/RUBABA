@@ -1,0 +1,41 @@
+// Free Unsplash photos taken in Pakistan (Punjab, Lahore, Islamabad, the northern areas).
+// Every id was checked to load on 2026-12-17.
+export const pkImg = (id, width = 1200) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+
+export const PK = {
+  northernLakeForest: '1597350340158-6b2c2ff93a3e',
+  northernTreesMountain: '1596464148416-e0916276a9f5',
+  greenMountain: '1572099259127-766d3444c234',
+  greenValleyRiver: '1605447610363-4f4f04760114',
+  greenField: '1569744405519-ba6615346f39',
+  sheepMeadow: '1592298285277-64da3dc70efb',
+  riverAerial: '1514558427911-8e293bebf18c',
+  punjabRiverTrees: '1602561706766-abb628548b6e',
+  punjabLoneTree: '1666113878114-c9a0192e864b',
+  punjabRiverbank: '1666114028792-1347f474ac87',
+  punjabPondTree: '1666113904544-70702a8b5b77',
+  punjabFieldSky: '1676837047565-94d5379ec097',
+  villageFields: '1707667573875-207658a82c68',
+  datePalms: '1676837018587-882e8038257a',
+  treesSunset: '1593503609497-7a5996ea0665',
+  peopleOnHill: '1707904960171-014f49b17272',
+  peopleInPark: '1605535839586-68f3358463a1',
+  lahoreGreenBuilding: '1607349964464-7d122258baf6',
+  lahoreParkPath: '1779133070773-94ecd119cc3b',
+  badshahiMosque: '1603491656337-3b491147917c',
+  faisalMosque: '1608020932658-d0e19a69580b',
+  islamabadAerial: '1646514323937-e49758815da7',
+  farmerKneeling: '1701021934374-df29f8f0ecf0',
+  farmerCrops: '1701021933812-7e027249a78a',
+  tractorSunset: '1745850783543-a29c3f3869ee',
+  wheatField: '1687161899137-5391bb465a63',
+  floodedField: '1739433108012-ebec4d134964',
+  beekeeper: '1692158730807-add8243cf2e5',
+  boysCornField: '1630310504261-fc44f719be87',
+  farmerInField: '1720968248369-8a46bd1f28b5',
+  yellowFlowers: '1708866358616-7fb29c8f7f4b',
+  womanBicycle: '1628672455749-89510181e191',
+  twoVolunteers: '1622218478798-ec7906afdb00',
+  greenTrain: '1636750404762-3a395794b2af',
+};

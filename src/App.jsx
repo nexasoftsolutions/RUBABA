@@ -20,6 +20,11 @@ import Engage from "./Components/Engage"
 import TermsPage from "./Components/TermsPage"
 import PrivacyPolicyPage from "./Components/PrivacyPolicyPage"
 import RefundPolicyPage from "./Components/RefundPolicyPage"
+import AboutMore from "./Components/AboutMore"
+import EngageMore from "./Components/EngageMore"
+import Solutions from "./Components/Solutions"
+import Technology from "./Components/Technology"
+import { ABOUT_MORE_PATHS, ENGAGE_MORE_PATHS } from "./data/navMenu"
 
 const App = () => {
 
@@ -63,6 +68,14 @@ const App = () => {
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/refund-policy" element={<RefundPolicyPage />} />
+
+        {/* New menu pages. Static paths outrank /about/:slug and /engage/:slug. */}
+        {ABOUT_MORE_PATHS.map((path) => <Route key={path} path={path} element={<AboutMore/>} />)}
+        {ENGAGE_MORE_PATHS.map((path) => <Route key={path} path={path} element={<EngageMore/>} />)}
+        <Route path="/solutions" element={<Navigate replace to="/solutions/our-pillars" />} />
+        <Route path="/solutions/:slug" element={<Solutions/>} />
+        <Route path="/technology" element={<Navigate replace to="/technology/our-technology" />} />
+        <Route path="/technology/:slug" element={<Technology/>} />
 
 
         <Route path="/auth/login/:id" element={<Login/>} />

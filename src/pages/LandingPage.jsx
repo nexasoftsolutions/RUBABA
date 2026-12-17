@@ -5,6 +5,7 @@ import { useRouteId } from '../hooks/useRouteId';
 import Footer from '../Components/Footer';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router';
+import { SOLUTIONS_GROUP, TECHNOLOGY_GROUP, navPath } from '../data/navMenu';
 
 const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
 const fadeIn   = { hidden: { opacity: 0 },           show: { opacity: 1,       transition: { duration: 0.5,  ease: 'easeOut' } } };
@@ -18,10 +19,12 @@ const VP = { once: true, margin: '-72px' };
 const ABOUT_MENU_ITEMS = [
   { label: 'Our Approach', slug: 'our-approach' },
   { label: 'Mission & Vision', slug: 'our-mission' },
-  { label: 'Our Journey' },
+  { label: 'Our Journey', slug: 'our-journey' },
   { label: 'Our Impact', href: '#our-impact' },
-  { label: 'Our Team' },
-  { label: 'Gallery' },
+  { label: 'Our Team', slug: 'our-team' },
+  { label: 'Awards & Recognitions', slug: 'awards' },
+  { label: 'Media Spotlight', slug: 'media' },
+  { label: 'Gallery', slug: 'gallery' },
 ];
 
 const ENGAGE_MENU_ITEMS = [
@@ -30,7 +33,42 @@ const ENGAGE_MENU_ITEMS = [
   { label: 'Start a Campaign', path: '/engage/start-campaign' },
   { label: 'Testimonials', path: '/engage/testimonials' },
   { label: 'Contact Us', path: '/engage/contact-us' },
+  { label: 'Blog', path: '/engage/blog' },
+  { label: 'Careers', path: '/engage/careers' },
+  { label: 'Start Here', path: '/engage/start-here' },
 ];
+
+// New menu columns (Solutions, Technology & Research).
+const NEW_MENU_GROUPS = [SOLUTIONS_GROUP, TECHNOLOGY_GROUP];
+
+function NewMenuGroups({ variant, onNavigate }) {
+  const mobile = variant === 'mobile';
+  return NEW_MENU_GROUPS.map((group) => (
+    <nav
+      key={group.base}
+      aria-label={group.title}
+      className={mobile ? 'flex flex-col gap-1 border-t border-outline-variant pt-4' : 'flex flex-col gap-1'}
+    >
+      <h2 className={mobile ? 'px-4 pb-1 font-headline text-lg font-bold text-primary' : 'pb-2 font-headline text-lg font-bold text-primary'}>
+        {group.title}
+      </h2>
+      {group.items.map((item) => (
+        <Link
+          key={item.slug}
+          to={navPath(group, item)}
+          onClick={onNavigate}
+          className={
+            mobile
+              ? 'rounded-xl px-4 py-2.5 font-label text-sm font-medium text-on-surface hover:bg-primary-container hover:text-primary'
+              : 'py-2 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary'
+          }
+        >
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  ));
+}
 
 const TRANSLATIONS = {
   en: {
@@ -418,7 +456,7 @@ export default function HomePage({ headerOnly = false, children }) {
             aria-label="Site navigation"
             className={`pointer-events-auto absolute inset-y-0 ${
               isUrdu ? 'right-0' : 'left-0'
-            } flex w-[min(88vw,22rem)] flex-col overflow-y-auto bg-surface-lowest p-5 shadow-2xl xl:inset-x-4 xl:inset-y-auto xl:top-20 xl:mx-auto xl:grid xl:w-auto xl:max-w-7xl xl:grid-cols-[minmax(240px,0.8fr)_2fr] xl:overflow-hidden xl:rounded-b-2xl xl:p-0`}
+            } flex w-[min(88vw,22rem)] flex-col overflow-y-auto bg-surface-lowest p-5 shadow-2xl xl:inset-x-4 xl:inset-y-auto xl:top-20 xl:mx-auto xl:grid xl:w-auto xl:max-w-7xl xl:grid-cols-[minmax(220px,0.6fr)_3fr] xl:overflow-hidden xl:rounded-b-2xl xl:p-0`}
           >
             <div className="flex items-center justify-between border-b border-outline-variant pb-5 xl:hidden">
               <Link
@@ -526,6 +564,7 @@ export default function HomePage({ headerOnly = false, children }) {
                   );
                 })}
               </nav>
+              <NewMenuGroups variant="mobile" onNavigate={() => setIsMobileMenuOpen(false)} />
               <nav aria-label="Engage with RUBABA" className="flex flex-col gap-1 border-t border-outline-variant pt-4">
                 <h2 className="px-4 pb-1 font-headline text-lg font-bold text-primary">
                   Engage
@@ -577,7 +616,7 @@ export default function HomePage({ headerOnly = false, children }) {
               </div>
             </div>
 
-            <div className="hidden flex-1 grid-cols-2 gap-10 bg-surface-lowest p-8 xl:grid">
+            <div className="hidden flex-1 grid-cols-4 gap-8 bg-surface-lowest p-8 xl:grid">
               <nav aria-label="About RUBABA" className="flex flex-col gap-1">
                 <h2 className="pb-2 font-headline text-lg font-bold text-primary">
                   About
@@ -637,6 +676,7 @@ export default function HomePage({ headerOnly = false, children }) {
                   {t.faqHeading}
                 </a>
               </nav>
+              <NewMenuGroups variant="desktop" onNavigate={() => setIsMobileMenuOpen(false)} />
               <nav aria-label="Engage with RUBABA" className="flex flex-col gap-1">
                 <h2 className="pb-2 font-headline text-lg font-bold text-primary">
                   Engage
