@@ -42,6 +42,7 @@ export const ENGAGE_MORE_GROUP = {
   title: 'Engage',
   base: 'engage',
   items: [
+    { label: 'Ways to Engage', slug: 'ways-to-engage' },
     { label: 'Blog', slug: 'blog' },
     { label: 'Careers', slug: 'careers' },
     { label: 'Start Here', slug: 'start-here' },

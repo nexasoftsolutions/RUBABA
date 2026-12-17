@@ -1,15 +1,26 @@
 import { useLocation, Link } from 'react-router';
-import { MapPin, Briefcase, Clock, ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap } from 'lucide-react';
+import { MapPin, Briefcase, Clock, ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
 import LandingPage from '../pages/LandingPage';
 import Footer from './Footer';
 import { ENGAGE_MORE_GROUP as GROUP } from '../data/navMenu';
-import { PK } from '../data/pakistanImages';
+import { PK, pkImg } from '../data/pakistanImages';
 import { useRouteId } from '../hooks/useRouteId';
 import {
   PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard,
   RevealGroup, RevealItem, Reveal, GoTopButton,
 } from './sections/PageKit';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
+
+// Seven ways to get involved. `to` is an in-app route; `donate` is filled in with the routeId.
+const ways = [
+  { icon: Gift, title: 'Plant or Gift a Tree', image: PK.punjabLoneTree, alt: 'A young tree standing in a Punjab field', text: 'Mark a birthday, Eid, a wedding or a loved one’s memory with a tree planted in their name — certificate included.', cta: 'Plant a Tree', to: 'donate' },
+  { icon: Users, title: 'Volunteer With Us', image: PK.peopleOnHill, alt: 'Volunteers standing together on a hillside', text: 'Join weekend planting drives, watering rounds, nursery days and awareness events in your own Union Council.', cta: 'Apply to Volunteer', to: '/volunteer' },
+  { icon: Briefcase, title: 'Build a Career', image: PK.lahoreGreenBuilding, alt: 'Green trees around a building in Lahore', text: 'Work full-time on climate action across field operations, technology, research and community work.', cta: 'See Open Roles', to: '/engage/careers' },
+  { icon: GraduationCap, title: 'Intern With Us', image: PK.twoVolunteers, alt: 'Two young people standing together outdoors', text: 'Students get real project experience in research, design, data and communications — with a certificate at the end.', cta: 'Ask About Internships', to: '/engage/contact-us' },
+  { icon: Wheat, title: 'Partner as a Farmer', image: PK.farmerKneeling, alt: 'A farmer kneeling among young green plants', text: 'Grow fruit and boundary trees on your land with free saplings and support — extra income without losing crop space.', cta: 'Register Your Land', to: '/engage/contact-us' },
+  { icon: Megaphone, title: 'Run a Campaign', image: PK.peopleInPark, alt: 'People walking through a green park', text: 'Bring your school, college, office or mohalla together for a green drive with a shared tree target.', cta: 'Start a Campaign', to: '/engage/start-campaign' },
+  { icon: HandCoins, title: 'Fundraise for Trees', image: PK.villageFields, alt: 'Village houses beside green fields', text: 'Set up your own green fundraiser and invite friends and family to help you reach a tree goal.', cta: 'Start Fundraising', to: '/engage/contact-us' },
+];
 
 // TODO(content): sample content — replace with real posts and openings before launch.
 const posts = [
@@ -68,6 +79,52 @@ export default function EngageMore() {
         ]}
       />
       <SectionNav group={GROUP} activeSlug={slug} />
+
+      {/* Ways to Engage */}
+      <Section id="ways-to-engage" tone="soft">
+        <SectionHeading
+          eyebrow="Ways to Engage"
+          title="Seven Ways to"
+          highlight="Grow With Us."
+          text="Whether you have five minutes, a free weekend or a piece of land — there’s a way for you to help green Pakistan."
+        />
+        <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {ways.map((w, i) => (
+            <RevealItem
+              as="article"
+              key={w.title}
+              className={`group flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition-shadow hover:shadow-xl ${
+                i === 0 ? 'sm:col-span-2' : ''
+              }`}
+            >
+              <div className={`relative overflow-hidden bg-surface-container ${i === 0 ? 'aspect-[4/3] sm:aspect-[2/1] lg:aspect-[16/7]' : 'aspect-[4/3]'}`}>
+                <img
+                  src={pkImg(w.image, i === 0 ? 1200 : 700)}
+                  alt={w.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute start-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-on-secondary shadow-md">
+                  <w.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span aria-hidden="true" className="absolute end-3 top-3 font-headline text-2xl font-bold text-white drop-shadow">
+                  0{i + 1}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col gap-2 p-5">
+                <h3 className={`font-headline font-bold text-primary ${i === 0 ? 'text-xl' : 'text-base'}`}>{w.title}</h3>
+                <p className="flex-1 font-body text-sm leading-relaxed text-on-surface-variant">{w.text}</p>
+                <Link
+                  to={w.to === 'donate' ? `/donate-tree/${routeId}` : w.to}
+                  className="mt-2 inline-flex items-center gap-1.5 self-start font-label text-sm font-bold text-primary hover:text-primary-hover hover:underline"
+                >
+                  {w.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
 
       {/* Blog */}
       <Section id="blog">

@@ -29,7 +29,17 @@ const faqs = [
   },
 ];
 
-const inputClassName = "w-full rounded-xl border border-outline-variant bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
+const MIN_VOLUNTEER_AGE = 12;
+
+// Latest allowed date of birth (YYYY-MM-DD, local time) for the minimum age.
+const maxBirthDate = (() => {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - MIN_VOLUNTEER_AGE);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+})();
+
+const inputClassName ="w-full rounded-xl border border-outline-variant bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
 
 export default function VolunteerPage() {
   const [successMessage, setSuccessMessage] = useState("");
@@ -46,6 +56,10 @@ export default function VolunteerPage() {
       email: "",
       phone: "",
       city: "",
+      gender: "",
+      date_of_birth: "",
+      occupation: "",
+      organisation: "",
       interest_area: "",
       availability: "",
       motivation: "",
@@ -77,6 +91,7 @@ export default function VolunteerPage() {
       email: values.email.trim().toLowerCase(),
       phone: values.phone.trim(),
       city: values.city.trim(),
+      organisation: values.organisation.trim() || null,
       motivation: values.motivation.trim(),
     });
   };
@@ -299,6 +314,119 @@ export default function VolunteerPage() {
                 {errors.city && (
                   <p className="text-xs text-red-600" role="alert">
                     {errors.city.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="volunteer-gender"
+                  className="text-sm font-semibold"
+                >
+                  Gender *
+                </label>
+                <select
+                  id="volunteer-gender"
+                  {...register("gender", {
+                    required: "Choose an option.",
+                  })}
+                  className={inputClassName}
+                  aria-invalid={Boolean(errors.gender)}
+                >
+                  <option value="">Select</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                  <option value="prefer_not_to_say">Prefer not to say</option>
+                </select>
+                {errors.gender && (
+                  <p className="text-xs text-red-600" role="alert">
+                    {errors.gender.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="volunteer-dob"
+                  className="text-sm font-semibold"
+                >
+                  Date of birth *
+                </label>
+                <input
+                  id="volunteer-dob"
+                  type="date"
+                  autoComplete="bday"
+                  max={maxBirthDate}
+                  {...register("date_of_birth", {
+                    required: "Enter your date of birth.",
+                    validate: (value) =>
+                      value <= maxBirthDate ||
+                      `Volunteers must be at least ${MIN_VOLUNTEER_AGE} years old.`,
+                  })}
+                  className={inputClassName}
+                  aria-invalid={Boolean(errors.date_of_birth)}
+                />
+                {errors.date_of_birth && (
+                  <p className="text-xs text-red-600" role="alert">
+                    {errors.date_of_birth.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="volunteer-occupation"
+                  className="text-sm font-semibold"
+                >
+                  Occupation *
+                </label>
+                <select
+                  id="volunteer-occupation"
+                  {...register("occupation", {
+                    required: "Choose your occupation.",
+                  })}
+                  className={inputClassName}
+                  aria-invalid={Boolean(errors.occupation)}
+                >
+                  <option value="">Select occupation</option>
+                  <option value="student">Student</option>
+                  <option value="employed">Employed</option>
+                  <option value="self_employed">Self-employed / Business</option>
+                  <option value="homemaker">Homemaker</option>
+                  <option value="retired">Retired</option>
+                  <option value="other">Other</option>
+                </select>
+                {errors.occupation && (
+                  <p className="text-xs text-red-600" role="alert">
+                    {errors.occupation.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="volunteer-organisation"
+                  className="text-sm font-semibold"
+                >
+                  School, college or workplace (optional)
+                </label>
+                <input
+                  id="volunteer-organisation"
+                  autoComplete="organization"
+                  {...register("organisation", {
+                    maxLength: {
+                      value: 160,
+                      message: "Use 160 characters or fewer.",
+                    },
+                  })}
+                  className={inputClassName}
+                  placeholder="e.g. Government College Lahore"
+                  aria-invalid={Boolean(errors.organisation)}
+                />
+                {errors.organisation && (
+                  <p className="text-xs text-red-600" role="alert">
+                    {errors.organisation.message}
                   </p>
                 )}
               </div>

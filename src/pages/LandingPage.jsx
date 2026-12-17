@@ -29,7 +29,7 @@ const ABOUT_MENU_ITEMS = [
 
 const ENGAGE_MENU_ITEMS = [
   { label: 'Corporate Partnerships', path: '/engage/contact-us' },
-  { label: 'Ways to Engage', path: '/volunteer' },
+  { label: 'Ways to Engage', path: '/engage/ways-to-engage' },
   { label: 'Start a Campaign', path: '/engage/start-campaign' },
   { label: 'Testimonials', path: '/engage/testimonials' },
   { label: 'Contact Us', path: '/engage/contact-us' },
