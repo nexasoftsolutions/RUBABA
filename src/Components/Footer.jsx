@@ -31,7 +31,6 @@ const Footer = () => {
               </h2>
               <ul className="flex flex-col gap-2">
                 {[
-                  { label: 'Homepage',         to: '/' },
                   { label: 'Donate a Tree',    to: `/donate-tree/${routeId}` },
                   { label: 'My Planted Trees', to: `/dashboard/${routeId}` },
                   { label: 'Log In',           to: `/auth/login/${routeId}` },
