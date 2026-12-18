@@ -1,13 +1,13 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { TECHNOLOGY_GROUP } from '../Components/Technology';
+import { SOLUTIONS_GROUP } from '../Components/Solutions';
 import { supabase  } from '../lib/supaBaseClient';
+import { Link, useLocation } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
+import { navPath } from '../data/navMenu';
 import Footer from '../Components/Footer';
 import { motion } from 'framer-motion';
-import { Link, useLocation } from 'react-router';
-import { navPath } from '../data/navMenu';
-import { SOLUTIONS_GROUP } from '../Components/Solutions';
-import { TECHNOLOGY_GROUP } from '../Components/Technology';
 
 const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
 const fadeIn   = { hidden: { opacity: 0 },           show: { opacity: 1,       transition: { duration: 0.5,  ease: 'easeOut' } } };
@@ -22,7 +22,7 @@ const ABOUT_MENU_ITEMS = [
   { label: 'Our Approach', slug: 'our-approach' },
   { label: 'Mission & Vision', slug: 'our-mission' },
   { label: 'Our Journey', slug: 'our-journey' },
-  { label: 'Our Impact', href: '/#our-impact' },
+  { label: 'Our Impact', slug: 'our-impact' },
   { label: 'Our Team', slug: 'our-team' },
   { label: 'Awards & Recognitions', slug: 'awards' },
   { label: 'Media Spotlight', slug: 'media' },
@@ -832,7 +832,6 @@ export default function HomePage({ headerOnly = false, children }) {
               style={{ animation: 'hero-bg-zoom 22s ease-in-out infinite alternate' }}
             />
 
-            {/* Dark green gradient — text side, lighter so the green bokeh shows through */}
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-linear-to-r from-[#0B321D]/78 via-[#0B321D]/40 to-transparent"
@@ -1139,7 +1138,6 @@ export default function HomePage({ headerOnly = false, children }) {
                 </div>
               </motion.div>
 
-              {/* Right: 3 feature rows */}
               <motion.div
                 className="flex flex-col"
                 variants={staggerSlow} initial="hidden" whileInView="show" viewport={VP}

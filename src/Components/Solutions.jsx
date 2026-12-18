@@ -1,4 +1,4 @@
-import { Sprout, ShieldCheck, BadgeCheck, HandCoins, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves, Camera, Bell, Link2, Fingerprint, Lock, CheckCircle2, Heart, MessageCircle} from 'lucide-react';
+import { Sprout, ShieldCheck, BadgeCheck, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves, Camera, Bell, Link2, Fingerprint, Lock, CheckCircle2, Heart, MessageCircle} from 'lucide-react';
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
@@ -53,8 +53,6 @@ const impactAreas = [
 const chainSteps = [
   { icon: Heart, title: 'Pledge', text: 'You choose a tree and a Union Council.' },
   { icon: Sprout, title: 'Plant & Record', text: 'The field team plants it and records the species, date and Union Council.' },
-  { icon: Fingerprint, title: 'Fingerprint', text: 'Photos and data are turned into a unique digital fingerprint.' },
-  { icon: Lock, title: 'Lock the Record', text: 'The fingerprint is stored on a public ledger that cannot be edited.' },
   { icon: CheckCircle2, title: 'Verify Anytime', text: 'Anyone can check that the record matches your certificate.' },
 ];
 

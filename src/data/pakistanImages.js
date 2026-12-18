@@ -1,5 +1,3 @@
-// Free Unsplash photos taken in Pakistan (Punjab, Lahore, Islamabad, the northern areas).
-// Every id was checked to load on 2026-12-17.
 export const pkImg = (id, width = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
 

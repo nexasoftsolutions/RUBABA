@@ -1,10 +1,9 @@
-import { Link } from 'react-router';
+import { pkImg } from '../../data/pakistanImages';
+import { navPath } from '../../data/navMenu';
 import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
-import { navPath } from '../../data/navMenu';
-import { pkImg } from '../../data/pakistanImages';
+import { Link } from 'react-router';
 
-/* ── Motion ──────────────────────────────────────────────────────── */
 const EASE = [0.22, 1, 0.36, 1];
 const VP = { once: true, margin: '-60px' };
 const fadeUp = {
@@ -40,10 +39,9 @@ export const RevealItem = ({ as = 'div', className = '', children, ...rest }) =>
   );
 };
 
-/* ── Building blocks ─────────────────────────────────────────────── */
 export function PageHero({ eyebrow, title, highlight, text, image, imageAlt, actions = [] }) {
   return (
-    <section className="relative isolate flex min-h-[26rem] items-center overflow-hidden bg-[#062B20] sm:min-h-[32rem]">
+    <section className="relative isolate flex min-h-104 items-center overflow-hidden bg-[#062B20] sm:min-h-128">
       <img
         src={pkImg(image, 2000)}
         alt={imageAlt}
@@ -89,7 +87,6 @@ export function PageHero({ eyebrow, title, highlight, text, image, imageAlt, act
   );
 }
 
-/** Sticky chip bar listing every section of the group's page. */
 export function SectionNav({ group, activeSlug }) {
   return (
     <nav
@@ -97,7 +94,7 @@ export function SectionNav({ group, activeSlug }) {
       aria-label={`${group.title} sections`}
       className="sticky top-16 z-20 border-b border-outline-variant bg-surface-lowest/95 backdrop-blur md:top-20"
     >
-      <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-8 lg:px-12 [scrollbar-width:none]">
+      <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-8 lg:px-12 scrollbar-none">
         {group.items.map((item) => {
           const active = item.slug === activeSlug;
           return (
@@ -168,7 +165,7 @@ export function ImageCard({ image, alt, title, text, tag, className = '' }) {
       as="article"
       className={`group overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition-shadow hover:shadow-xl ${className}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface-container">
+      <div className="relative aspect-4/3 overflow-hidden bg-surface-container">
         <img
           src={pkImg(image, 800)}
           alt={alt}
@@ -176,7 +173,7 @@ export function ImageCard({ image, alt, title, text, tag, className = '' }) {
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         {tag && (
-          <span className="absolute start-3 top-3 rounded-full bg-secondary px-3 py-1 font-label text-[11px] font-bold text-on-secondary">
+          <span className="absolute inset-s-3 top-3 rounded-full bg-secondary px-3 py-1 font-label text-[11px] font-bold text-on-secondary">
             {tag}
           </span>
         )}

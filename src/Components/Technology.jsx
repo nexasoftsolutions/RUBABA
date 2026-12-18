@@ -1,4 +1,4 @@
-import { Satellite, Camera, ScanEye, CloudRain, Globe, Smartphone, LayoutDashboard, Map, MessageCircle, Ruler, FileBarChart, BadgeCheck, FileText, Mic, BookOpen, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { Camera, ScanEye, CloudRain, Globe, Smartphone, FileText, LayoutDashboard, Map, MessageCircle, Ruler, FileBarChart, BadgeCheck, Mic, BookOpen, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';

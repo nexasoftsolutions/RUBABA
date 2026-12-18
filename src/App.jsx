@@ -1,5 +1,7 @@
-import SelectDetailsPage from "./Components/SelectDetailsPage"
 import { Navigate, Route, Routes, useLocation } from "react-router"
+import SelectDetailsPage from "./Components/SelectDetailsPage"
+import PrivacyPolicyPage from "./Components/PrivacyPolicyPage"
+import RefundPolicyPage from "./Components/RefundPolicyPage"
 import SelectAreaPage from "./Components/SelectAreaPage"
 import { useAuthSession } from "./hooks/useAuthSession"
 import TreesProducts from "./Components/TreesProducts"
@@ -8,21 +10,18 @@ import ThankYouPage from "./Components/ThankyouPage"
 import { useEffect, useLayoutEffect } from "react"
 import ForgotPassword from "./Auth/ForgotPassword"
 import PaymentPage from "./Components/PaymentPage"
+import Technology from "./Components/Technology"
 import { supabase } from "./lib/supaBaseClient"
+import Solutions from "./Components/Solutions"
 import Dashboard from "./Components/Dashboard"
+import TermsPage from "./Components/TermsPage"
 import LandingPage from "./pages/LandingPage"
 import CartPage from "./Components/CartPage"
+import Engage from "./Components/Engage"
 import { toast } from "react-toastify"
+import About from "./Components/About"
 import SignUp from "./Auth/Signup"
 import Login from "./Auth/Login"
-import About from "./Components/About"
-import TermsPage from "./Components/TermsPage"
-import PrivacyPolicyPage from "./Components/PrivacyPolicyPage"
-import RefundPolicyPage from "./Components/RefundPolicyPage"
-import AboutMore, { ABOUT_MORE_PATHS } from "./Components/AboutMore"
-import EngageMore, { ENGAGE_MORE_PATHS } from "./Components/Engage"
-import Solutions from "./Components/Solutions"
-import Technology from "./Components/Technology"
 
 const App = () => {
 
@@ -58,23 +57,21 @@ const App = () => {
     <>
       <Routes>
         <Route index path="/" element={<LandingPage/>} />
+
         <Route path="/volunteer" element={<VolunteerPage/>} />
-        <Route path="/about/our-apporch" element={<Navigate replace to="/about/our-approach" />} />
+        
+        <Route path="/about" element={<Navigate replace to="/about/our-mission" />} />
         <Route path="/about/:slug" element={<About/>} />
-
-        <Route path="/engage/:slug" element={<EngageMore />} />
-        <Route path="/terms" element={<TermsPage />} />
-        <Route path="/privacy" element={<PrivacyPolicyPage />} />
-        <Route path="/refund-policy" element={<RefundPolicyPage />} />
-
-        {/* New menu pages. Static paths outrank /about/:slug and /engage/:slug. */}
-        {ABOUT_MORE_PATHS.map((path) => <Route key={path} path={path} element={<AboutMore/>} />)}
-        {ENGAGE_MORE_PATHS.map((path) => <Route key={path} path={path} element={<EngageMore/>} />)}
+        <Route path="/engage" element={<Navigate replace to="/engage/contact-us" />} />
+        <Route path="/engage/:slug" element={<Engage />} />
         <Route path="/solutions" element={<Navigate replace to="/solutions/our-pillars" />} />
         <Route path="/solutions/:slug" element={<Solutions/>} />
         <Route path="/technology" element={<Navigate replace to="/technology/our-technology" />} />
         <Route path="/technology/:slug" element={<Technology/>} />
 
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/refund-policy" element={<RefundPolicyPage />} />
 
         <Route path="/auth/login/:id" element={<Login/>} />
         <Route path="/auth/signup/:id" element={<SignUp/>} />

@@ -1,100 +1,41 @@
-import { Link, useParams } from 'react-router';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { useLocation, Link } from 'react-router';
+import {
+  Award, BadgeCheck, Bird, Droplets, HandCoins, Leaf, Newspaper, Sprout, Star,
+  Trophy, Medal, Wind,
+} from 'lucide-react';
 import LandingPage from '../pages/LandingPage';
-import { useLayoutEffect } from 'react';
 import Footer from './Footer';
+import { routePaths } from '../data/navMenu';
+import { PK, pkImg } from '../data/pakistanImages';
+import { useRouteId } from '../hooks/useRouteId';
+import { useScrollToSlug } from '../hooks/useScrollToSlug';
+
+const GROUP = {
+  title: 'About',
+  base: 'about',
+  items: [
+    { label: 'Our Approach', slug: 'our-approach' },
+    { label: 'Mission & Vision', slug: 'our-mission' },
+    { label: 'Our Impact', slug: 'our-impact' },
+    { label: 'Our Journey', slug: 'our-journey' },
+    { label: 'Our Team', slug: 'our-team' },
+    { label: 'Awards & Recognitions', slug: 'awards' },
+    { label: 'Media Spotlight', slug: 'media' },
+    { label: 'Gallery', slug: 'gallery' },
+  ],
+};
+
+export const ABOUT_MORE_PATHS = routePaths(GROUP);
 
 const pillars = [
-  {
-    title: 'Plant',
-    image:
-      'https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=600&q=80',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#233D32]" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 18v-7" />
-        <path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5z" />
-        <path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z" />
-        <path d="M7 18h10l-1 3H8l-1-3z" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Water',
-    image:
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#233D32]" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 4.5C12 4.5 7.5 9.8 7.5 13a4.5 4.5 0 0 0 9 0c0-3.2-4.5-8.5-4.5-8.5z" />
-        <circle cx="12" cy="13.5" r="1.5" />
-        <path d="M4.5 16.5c-1.2.7-2 1.6-2 2.5 0 1.9 4.3 3.5 9.5 3.5s9.5-1.6 9.5-3.5c0-.9-.8-1.8-2-2.5" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Soil',
-    image:
-      'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#233D32]" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M15.5 5.5l3 3" />
-        <path d="M17 4l3 3-2 2-3-3 2-2z" />
-        <path d="M16 8l-5.5 5.5" />
-        <path d="M7.5 12.5l4 4-2.5 2.5a2.8 2.8 0 0 1-4-4l2.5-2.5z" />
-        <path d="M4 20h16" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Biodiversity',
-    image:
-      'https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=600&q=80',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#233D32]" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 6v13" />
-        <path d="M12 8c-2.5-3-7-2.5-7 1.5 0 2.2 1.8 3.2 3.5 3.2-1.5.5-2.5 2-2 3.8.6 2 3.5 2.2 5.5-.5" />
-        <path d="M12 8c2.5-3 7-2.5 7 1.5 0 2.2-1.8 3.2-3.5 3.2 1.5.5 2.5 2 2 3.8-.6 2-3.5 2.2-5.5-.5" />
-        <path d="M10.5 4.5L12 6l1.5-1.5" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Livelihoods',
-    image:
-      'https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#233D32]" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 10v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8" />
-        <path d="M6 10l6 4 6-4" />
-        <path d="M9 10V5h6v5" />
-        <path d="M12 6.5v3" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Clean Energy\n& Climate',
-    image:
-      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=600&q=80',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#233D32]" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="8" cy="7.5" r="2.5" />
-        <path d="M8 3v1M8 11v1M3.5 7.5h1M11.5 7.5h1M4.8 4.3l.7.7M10.5 10l.7.7M11.2 4.3l-.7.7M5.5 10l-.7.7" />
-        <path d="M10 13h9l1.5 6h-12L10 13z" />
-        <path d="M14.5 13v6M9.3 16h10.4" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Monitor &\nMeasure',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 stroke-[#233D32]" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="5" width="16" height="11" rx="1.5" />
-        <path d="M9 19h6M12 16v3" />
-        <path d="M7 12V9M9.5 12v-2M12 12V8" />
-        <circle cx="15.5" cy="10.5" r="1.8" />
-      </svg>
-    ),
-  },
+  { title: 'Plant', image: '1592150621744-aca64f48394a', icon: Sprout },
+  { title: 'Water', image: '1506744038136-46273834b3fb', icon: Droplets },
+  { title: 'Soil', image: '1464226184884-fa280b87c399', icon: Leaf },
+  { title: 'Biodiversity', image: '1444464666168-49d633b86797', icon: Bird },
+  { title: 'Livelihoods', image: '1595855759920-86582396756a', icon: HandCoins },
+  { title: 'Clean Energy\n& Climate', image: '1466611653911-95081537e5b7', icon: Wind },
+  { title: 'Monitor &\nMeasure', image: '1551288049-bebda4e38f71', icon: BadgeCheck },
 ];
 
 const futureGoals = [
@@ -112,377 +53,278 @@ const impactStats = [
   { value: '100%', label: 'transparency\nfocus' },
 ];
 
-export default function About() {
-  const { slug } = useParams();
-  const isApproachPage = slug === 'our-approach';
-  const isMissionPage = slug === 'our-mission';
-  const isOurImpact = slug === 'our-impact';
+// TODO(content): sample content — replace with verified RUBABA details before launch.
+const journey = [
+  { year: '2019', title: 'A street, a shovel, a Sunday', text: 'Twelve neighbours plant 150 Neem saplings along one road in Lahore.' },
+  { year: '2020', title: 'First Union Council partnership', text: 'Local councillors join in and give us space for a small community nursery.' },
+  { year: '2021', title: 'Schools come on board', text: '40 schools adopt a "one class, one tree" programme across three districts.' },
+  { year: '2022', title: 'Flood recovery drive', text: 'After the floods, volunteers replant riverbank belts in South Punjab.' },
+  { year: '2024', title: 'Going digital', text: 'Online pledges, digital certificates and photo updates launch.' },
+  { year: '2026', title: 'Monsoon Drive 2026', text: 'Our largest season yet, reaching Union Councils across all of Punjab.' },
+];
 
-  useLayoutEffect(() => {
-    if (!isApproachPage && !isMissionPage && !isOurImpact) return;
+const team = [
+  { name: 'Tariq Mehmood', role: 'Campaign Convenor' },
+  { name: 'Ayesha Siddiqui', role: 'Head of Plantation' },
+  { name: 'Bilal Chaudhry', role: 'Technology Lead' },
+  { name: 'Sana Riaz', role: 'Community Partnerships' },
+  { name: 'Usman Ghani', role: 'Field Operations, South Punjab' },
+  { name: 'Mahnoor Iqbal', role: 'Volunteer Network' },
+  { name: 'Dr. Kamran Akhtar', role: 'Forestry Advisor' },
+  { name: 'Hira Javed', role: 'Communications' },
+];
 
-    const section = document.getElementById(
-      isMissionPage ? 'mission-vision' : isOurImpact ? 'our-impact' : 'our-approach',
-    );
-    if (!section) return;
+const awards = [
+  { icon: Trophy, year: '2025', title: 'Community Climate Action Award', by: 'National Youth Environment Forum' },
+  { icon: Medal, year: '2025', title: 'Best Civic Tech Initiative', by: 'Pakistan Digital Impact Summit' },
+  { icon: Star, year: '2024', title: 'Green Schools Partner of the Year', by: 'Punjab Schools Network' },
+  { icon: Award, year: '2023', title: 'Flood Recovery Recognition', by: 'District Relief Committee, Rajanpur' },
+];
 
-    const root = document.documentElement;
-    const previousScrollBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
-    const sectionTop =
-      section.getBoundingClientRect().top + window.scrollY - headerHeight;
-    window.scrollTo(0, Math.max(0, sectionTop));
-    root.style.scrollBehavior = previousScrollBehavior;
-  }, [isApproachPage, isMissionPage, isOurImpact]);
+const media = [
+  { outlet: 'National Daily', date: 'Aug 2026', title: 'How one app is turning tree pledges into real forests', image: PK.lahoreParkPath, alt: 'A brick path through a park in Lahore at sunset' },
+  { outlet: 'Business Weekly', date: 'Jun 2026', title: 'Companies in Lahore are counting trees, not just profits', image: PK.lahoreGreenBuilding, alt: 'Green trees around a white building in Lahore' },
+  { outlet: 'Regional News TV', date: 'Mar 2026', title: 'Students plant 10,000 trees in a single weekend', image: PK.peopleInPark, alt: 'People walking through a green park' },
+];
 
-  if (!isApproachPage && !isMissionPage && !isOurImpact) {
-    return (
-      <LandingPage headerOnly>
-        <section className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center font-sans">
-          <h1 className="text-3xl font-bold text-[#1F3A2E]">This About page is coming soon.</h1>
-          <Link to="/" className="font-semibold text-[#196E47] hover:underline">
-            Return to home
-          </Link>
-        </section>
-      </LandingPage>
-    );
-  }
+const gallery = [
+  { image: PK.northernTreesMountain, alt: 'Pine trees below mountains in the northern areas', caption: 'Northern areas' },
+  { image: PK.punjabRiverTrees, alt: 'Trees beside a river in Punjab', caption: 'Riverbank belt, Punjab' },
+  { image: PK.badshahiMosque, alt: 'Badshahi Mosque in Lahore', caption: 'Lahore' },
+  { image: PK.villageFields, alt: 'Green fields with village houses', caption: 'Village boundary planting' },
+  { image: PK.datePalms, alt: 'Date palm trees', caption: 'Date palms, South Punjab' },
+  { image: PK.faisalMosque, alt: 'Faisal Mosque with the Margalla Hills behind', caption: 'Islamabad' },
+  { image: PK.peopleOnHill, alt: 'A group of people on a hillside', caption: 'Volunteer hike & plant' },
+  { image: PK.treesSunset, alt: 'Silhouettes of trees at sunset', caption: 'Evening watering round' },
+  { image: PK.greenValleyRiver, alt: 'Green valley with a river', caption: 'Watershed restoration' },
+];
+
+const initials = (name) =>
+  name.replace('Dr. ', '').split(' ').map((w) => w[0]).slice(0, 2).join('');
+
+export default function AboutMore() {
+  // Mounted on static routes (/about/our-journey …), so read the slug from the path.
+  const slug = useLocation().pathname.split('/')[2];
+  const routeId = useRouteId();
+  useScrollToSlug(slug);
 
   return (
-
     <LandingPage headerOnly>
-
-    <section className="relative w-full overflow-hidden font-sans bg-linear-to-br from-[#F7F8F7] via-[#EFEFEE] to-[#E6E5E3] border-t-[3px] border-[#0E4A30]">
-      <div className="relative w-full min-h-115 sm:min-h-130 md:min-h-140 lg:min-h-155 flex items-center">
-        <img
-          src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85"
-          alt="Young green plant sprout growing from dark soil"
-          className="
-            pointer-events-none select-none
-            absolute inset-0 w-full h-full
-            object-cover object-[72%_bottom] sm:object-[75%_bottom] lg:object-bottom-right
-          "
-        />
-
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none absolute inset-0
-            bg-linear-to-b from-[#F5F6F5]/95 via-[#F3F4F3]/80 to-transparent
-            md:bg-linear-to-r md:from-[#F6F7F6] md:via-[#F3F4F3]/90 md:to-transparent
-          "
-        />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-16 pt-12 pb-44 sm:pt-16 sm:pb-52 md:py-20 lg:py-24">
-          <div className="max-w-xl">
-            <h1 className="text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.13] text-[#113C2B]">
-              Restoration Begins
-              <br />
-              with a <span className="text-[#147A4C]">Belief.</span>
-            </h1>
-
-            <p className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-[15px] text-[#5C6661] leading-[1.65] max-w-md">
-              We combine people, purpose, and technology to make restoration
-              visible, measurable, and lasting.
-            </p>
-
-            <div className="mt-7 sm:mt-8 flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-3 sm:gap-4">
-              <a
-                href="#journey"
-                className="inline-flex items-center justify-center rounded-full border border-[#3E6B56] bg-white/40 backdrop-blur-[2px] px-7 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-[13.5px] font-semibold text-[#113C2B] transition-all duration-200 hover:bg-[#147A4C] hover:border-[#147A4C] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#147A4C]/40"
-              >
-                Explore Our Journey
-              </a>
-
-              <a
-                href="#impact"
-                className="inline-flex items-center justify-center rounded-full border border-[#3E6B56] bg-white/40 backdrop-blur-[2px] px-8 sm:px-9 py-2.5 sm:py-3 text-xs sm:text-[13.5px] font-semibold text-[#113C2B] transition-all duration-200 hover:bg-[#147A4C] hover:border-[#147A4C] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#147A4C]/40"
-              >
-                See Our Impact
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="our-approach" className="w-full bg-white py-10 sm:py-14 md:py-16 lg:py-20 px-4 sm:px-6 md:px-10 lg:px-16 font-sans overflow-hidden">
-      <div className="max-w-345 mx-auto">
-        <div className="flex flex-col items-center text-center md:items-end md:text-right mb-10 sm:mb-12 lg:mb-14">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.15] lg:leading-[1.12] text-[#1F3A2E]">
-            Because Planting is
-            <br className="hidden xs:inline sm:inline" /> Only the{' '}
-            <span className="text-[#196E47]">Beginning</span>
-          </h2>
-          <p className="mt-3 sm:mt-4 max-w-md md:max-w-none text-xs sm:text-sm lg:text-[15px] text-[#6E7773] font-normal tracking-wide leading-relaxed">
-            Restoration is a journey that connects NATURE, PEOPLE and PLANET.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-x-3.5 sm:gap-x-4 gap-y-6 sm:gap-y-7 pt-2">
-          {pillars.map((item, idx) => (
-            <div
-              key={idx}
-              className={`group relative flex flex-col items-center cursor-pointer ${
-                /* Center the 7th orphan card cleanly on 2-col and 3-col breakpoints */
-                idx === 6
-                  ? 'min-[380px]:col-span-2 min-[380px]:max-w-[calc(50%-0.4375rem)] min-[380px]:w-full min-[380px]:mx-auto sm:col-span-1 sm:col-start-2 sm:max-w-none md:col-start-auto'
-                  : ''
-              }`}
-            >
-              <div className="z-20 -mb-5 sm:-mb-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-transform duration-300 group-hover:-translate-y-1">
-                {item.icon}
-              </div>
-
-              <div className="relative w-full h-60 min-[380px]:h-62.5 sm:h-72.5 lg:h-80 xl:h-82.5 rounded-xl overflow-hidden bg-[#132629] shadow-sm">
-                <img
-                  src={item.image}
-                  alt={item.title.replace('\n', ' ')}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
-
-                <div className="absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-linear-to-t from-[#122629] via-[#122629]/85 to-transparent flex items-end justify-center pb-4 sm:pb-5 px-2.5 sm:px-3 text-center">
-                  <span className="text-white font-semibold text-xs sm:text-sm lg:text-[15px] leading-snug whitespace-pre-line">
-                    {item.title}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="mission-vision"
-      className="relative w-full overflow-hidden font-sans bg-linear-to-br from-[#0B3219] via-[#13543E] to-[#1D6D58] py-14 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-10 lg:px-16"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#092814]/60 blur-3xl"
+      <PageHero
+        eyebrow="Our Story & Our Approach"
+        title="Restoration Begins"
+        highlight="with a Belief."
+        text="We combine people, purpose, and technology to make restoration visible, measurable, and lasting. Seven years and thousands of hands have shaped the people, milestones, and moments behind RUBABA's tree plantation drives across Pakistan."
+        image={PK.northernLakeForest}
+        imageAlt="A green forest beside a lake in Pakistan's northern areas"
+        actions={[
+          { label: 'Plant a Tree', to: `/donate-tree/${routeId}` },
+          { label: 'Explore Our Journey', to: '/about/our-journey' },
+          { label: 'See Our Impact', to: '/about/our-impact' },
+          { label: 'Meet the Team', to: '/about/our-team' },
+        ]}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 w-wd h-112 rounded-full bg-[#248066]/35 blur-3xl"
-      />
+      <SectionNav group={GROUP} activeSlug={slug} />
 
-      <div className="relative z-10 max-w-260 mx-auto flex flex-col items-center">
-        <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12 lg:mb-14">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.12] text-white">
-            What Drives us
-            <br />
-            <span className="text-[#F5F29E]">Forward.</span>
-          </h2>
-          <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-[15px] text-white/90 font-normal tracking-wide leading-relaxed">
-            Every movement needs a clear direction and a deeper belief.
-          </p>
-        </div>
-
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7">
-          <div className="rounded-2xl bg-[#0D3C27]/85 backdrop-blur-sm border border-white/10 px-6 py-8 sm:px-9 sm:py-10 lg:px-11 lg:py-11 flex flex-col items-center text-center shadow-[0_12px_32px_rgba(0,0,0,0.16)] transition-transform duration-300 hover:-translate-y-1">
-            <div className="mb-3.5 sm:mb-4">
-              <svg
-                viewBox="0 0 40 40"
-                className="w-9 h-9 sm:w-10 sm:h-10"
-                fill="none"
-              >
-                <circle cx="21" cy="21" r="12" fill="#D4F2B4" />
-                <path
-                  d="M17 11.5c2.2 0 4 1.3 4.3 3.2.2 1.3-.9 2.2-1.8 2.9-1.1.8-1.4 2.1-.6 3.2.9 1.2.4 3-.9 3.7-1.4.8-3.4.1-4.3-1.3-.9-1.4-1.2-3.4-.5-5.3.7-1.9 2.1-6.4 3.8-6.4z"
-                  fill="#134E34"
-                />
-                <path
-                  d="M26.5 14.5c1.8 1.4 3.1 3.7 3.1 6.3 0 2.5-1.2 4.7-3 6.2-.8-.9-1.1-2.2-.5-3.4.6-1.2.3-2.5-.6-3.4-.9-.9-.8-2.4.1-3.4.5-.6.7-1.4.9-2.3z"
-                  fill="#134E34"
-                />
-                <path
-                  d="M14.5 16.5C10.5 16.5 8 13.5 8 9.5c4 0 6.5 2.5 6.5 7z"
-                  fill="#7BC96F"
-                />
-                <path
-                  d="M14.5 16.5c1.5-2.5 4-4 7-4-1 3.5-3.5 5-7 4z"
-                  fill="#A3E07B"
-                />
-              </svg>
-            </div>
-
-            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-              Mission
-            </h3>
-            <p className="text-xs sm:text-[13.5px] md:text-sm text-white/85 leading-[1.65] max-w-sm">
-              At SankalpTaru, we use technological and ecological expertise to
-              fight climate change, creating a greener planet by the people, for
-              the people.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[#DCE5EB] px-6 py-8 sm:px-9 sm:py-10 lg:px-11 lg:py-11 flex flex-col items-center text-center shadow-[0_12px_32px_rgba(0,0,0,0.14)] transition-transform duration-300 hover:-translate-y-1">
-            <div className="mb-3.5 sm:mb-4">
-              <svg
-                viewBox="0 0 40 40"
-                className="w-9 h-9 sm:w-10 sm:h-10"
-                fill="none"
-              >
-                <path
-                  d="M20 7c-5.5 0-10 4.2-10 9.5 0 3.4 1.8 6.3 4.6 8 .7.4 1.2 1.1 1.4 1.9h8c.2-.8.7-1.5 1.4-1.9 2.8-1.7 4.6-4.6 4.6-8C30 11.2 25.5 7 20 7z"
-                  fill="#DDF4C6"
-                  stroke="#374B43"
-                  strokeWidth="1.5"
-                />
-                <rect
-                  x="16.2"
-                  y="26.5"
-                  width="7.6"
-                  height="2.4"
-                  rx="1"
-                  fill="#9EB2A8"
-                  stroke="#374B43"
-                  strokeWidth="1.2"
-                />
-                <path
-                  d="M17.5 30.5h5"
-                  stroke="#374B43"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M20 25v-6.5"
-                  stroke="#2B6E44"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M20 19.5c-3 0-4.8-1.8-4.8-4.5 2.8 0 4.8 1.8 4.8 4.5z"
-                  fill="#5DB868"
-                />
-                <path
-                  d="M20 18c3 0 4.8-1.8 4.8-4.5-2.8 0-4.8 1.8-4.8 4.5z"
-                  fill="#7ED179"
-                />
-              </svg>
-            </div>
-
-            <h3 className="text-xl sm:text-2xl font-bold text-[#1B332A] tracking-tight mb-3">
-              Vision
-            </h3>
-            <p className="text-xs sm:text-[13.5px] md:text-sm text-[#43554E] leading-[1.65] max-w-sm">
-              SankalpTaru envisions a sustainable future through a
-              people-powered, tech-driven approach to environmental conservation.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-12 sm:mt-14 md:mt-16 max-w-2xl w-full mx-auto flex flex-col items-center text-center px-2">
-          <svg
-            viewBox="0 0 36 28"
-            className="w-7 h-6 sm:w-8 sm:h-7 fill-white mb-4 sm:mb-5 opacity-95"
-            aria-hidden="true"
-          >
-            <path d="M14.8 14.6c0 4.8-3.3 9.6-9.5 12.6l-2.3-3.6c3.4-1.7 5.4-4.2 5.9-7.1H3.4C1.5 16.5 0 15 0 13.1V4.4C0 2.5 1.5 1 3.4 1h8c1.9 0 3.4 1.5 3.4 3.4v10.2zm20.8 0c0 4.8-3.3 9.6-9.5 12.6l-2.3-3.6c3.4-1.7 5.4-4.2 5.9-7.1h-5.5c-1.9 0-3.4-1.5-3.4-3.4V4.4c0-1.9 1.5-3.4 3.4-3.4h8c1.9 0 3.4 1.5 3.4 3.4v10.2z" />
-          </svg>
-
-          <blockquote className="text-lg sm:text-xl md:text-2xl lg:text-[26px] font-semibold text-white leading-[1.38] tracking-tight">
-            We never saw tree plantation as an activity.
-            <br className="hidden sm:inline" /> We saw it as the beginning of a
-            relationship
-            <br className="hidden sm:inline" /> — between people, planet, and
-            proof.”
-          </blockquote>
-
-          <div className="mt-5 sm:mt-6 flex flex-col items-center sm:items-end sm:self-end sm:pr-4">
-            <cite className="not-italic text-sm sm:text-base font-semibold text-[#0B291B]">
-              — Apurva Bhandari, Founder
-            </cite>
-            <span className="text-xs sm:text-[13px] font-medium text-[#0B291B]/85 mt-0.5">
-              SankalpTaru
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="w-full overflow-hidden font-sans bg-[#F4F6F5]">
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-135 lg:min-h-150">
-        <div className="flex items-center justify-center lg:justify-end bg-[#F4F6F5] px-5 py-14 sm:px-10 sm:py-16 md:px-14 lg:py-20 lg:pl-16 lg:pr-14 xl:pr-20">
-          <div className="w-full max-w-135">
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] xl:text-[46px] font-bold tracking-tight leading-[1.15] text-[#1D352B]">
-              The Future We Are{' '}
-              <span className="text-[#186E47]">Growing</span>
-              <br />
-              Together
-            </h2>
-
-            <p className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-[14.5px] text-[#5B6560] leading-[1.65] max-w-md">
-              We are building a world where restoration is measurable,
-              communities are thriving, and nature is resilient.
-            </p>
-
-            <div className="mt-6 sm:mt-7">
-              <h3 className="text-xs sm:text-[13.5px] font-bold text-[#1D352B] mb-3">
-                Future Goals:
+      {/* Our Approach */}
+      <Section id="our-approach" tone="soft">
+        <SectionHeading
+          eyebrow="Our Approach"
+          title="Because Planting is"
+          highlight="Only the Beginning."
+          text="Restoration is a journey that connects NATURE, PEOPLE and PLANET."
+        />
+        <RevealGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7">
+          {pillars.map(({ title, image, icon: Icon }) => (
+            <RevealItem key={title} className="group relative overflow-hidden rounded-xl shadow-sm">
+              <img
+                src={pkImg(image, 600)}
+                alt={title.replace('\n', ' ')}
+                loading="lazy"
+                className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64"
+              />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-[#122629] to-transparent" />
+              <span className="absolute left-1/2 top-4 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="absolute inset-x-2 bottom-4 text-center font-headline text-sm font-semibold text-white sm:text-base">
+                {title}
               </h3>
-              <ul className="space-y-2 sm:space-y-2.5">
-                {futureGoals.map((goal, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-[13.5px] md:text-sm text-[#5B6560]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#68736E] shrink-0"
-                    />
-                    <span>{goal}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
 
-            <div className="mt-8 sm:mt-9">
-              <a
-                href="#approach"
-                className="inline-flex items-center justify-center rounded-full border border-[#2C5E46] px-7 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-[13.5px] font-semibold text-[#1D4E38] transition-colors duration-200 hover:bg-[#186E47] hover:border-[#186E47] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#186E47]/40"
-              >
-                See Our Approach
-              </a>
-            </div>
-          </div>
-        </div>
+      {/* Mission & Vision */}
+      <Section id="our-mission" tone="dark">
+        <SectionHeading
+          dark
+          eyebrow="Mission & Vision"
+          title="What Drives Us"
+          highlight="Forward."
+          text="Every movement needs a clear direction and a deeper belief."
+        />
+        <RevealGroup className="grid gap-5 md:grid-cols-2">
+          <RevealItem className="rounded-2xl border border-white/10 bg-white/8 p-7 text-center backdrop-blur-sm sm:p-10">
+            <Sprout className="mx-auto mb-4 h-10 w-10 text-secondary" aria-hidden="true" />
+            <h3 className="mb-3 font-headline text-xl font-bold text-white sm:text-2xl">Mission</h3>
+            <p className="mx-auto max-w-sm font-body text-sm leading-relaxed text-white/85">
+              At RUBABA, we use technological and ecological expertise to fight climate change,
+              creating a greener planet by the people, for the people.
+            </p>
+          </RevealItem>
+          <RevealItem className="rounded-2xl bg-[#DCE5EB] p-7 text-center sm:p-10">
+            <Leaf className="mx-auto mb-4 h-10 w-10 text-primary" aria-hidden="true" />
+            <h3 className="mb-3 font-headline text-xl font-bold text-primary sm:text-2xl">Vision</h3>
+            <p className="mx-auto max-w-sm font-body text-sm leading-relaxed text-on-surface-variant">
+              RUBABA envisions a sustainable future through a people-powered, tech-driven approach
+              to environmental conservation.
+            </p>
+          </RevealItem>
+        </RevealGroup>
+        <Reveal className="mx-auto mt-12 max-w-3xl text-center">
+          <blockquote className="font-headline text-lg font-semibold leading-relaxed text-white sm:text-2xl">
+            We never saw tree plantation as an activity. We saw it as the beginning of a relationship
+            — between people, planet, and proof.
+          </blockquote>
+          <cite className="mt-5 block font-label text-sm font-semibold not-italic text-white/80">
+            — Apurva Bhandari, Founder
+          </cite>
+          <span className="mt-1 block font-label text-xs text-white/60">RUBABA</span>
+        </Reveal>
+      </Section>
 
-        <div className="relative flex items-center justify-center lg:justify-start bg-[#10261B] px-5 py-12 sm:px-10 sm:py-16 md:px-14 lg:py-20 lg:pl-14 lg:pr-16 xl:pl-16">
-          {/* Redwood / Forest Trunk Background Image */}
-          <img
-            src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80"
-            alt="Ancient forest trees"
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover object-left"
-          />
-
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-r from-black/55 via-black/35 to-black/50"
-          />
-
-          <div className="relative z-10 w-full max-w-140 divide-y divide-white/20">
-            {impactStats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between gap-4 py-4 sm:py-5 first:pt-0 last:pb-0"
-              >
-                <span className="text-2xl min-[380px]:text-3xl sm:text-4xl xl:text-[38px] font-bold text-white tracking-tight drop-shadow-sm">
-                  {stat.value}
-                </span>
-                <span className="text-xs sm:text-sm md:text-[15px] font-semibold text-white/95 text-right leading-snug whitespace-pre-line drop-shadow-sm">
-                  {stat.label}
-                </span>
-              </div>
+      {/* Future Goals & Impact */}
+      <Section id="our-impact" tone="soft">
+        <SectionHeading
+          eyebrow="Our Impact"
+          title="The Future We Are"
+          highlight="Growing Together."
+          text="We are building a world where restoration is measurable, communities are thriving, and nature is resilient."
+        />
+        <div className="grid gap-8 lg:grid-cols-2">
+          <Reveal className="flex flex-col justify-center rounded-2xl bg-surface-lowest p-6 shadow-sm sm:p-9">
+            <h3 className="font-headline text-lg font-bold text-primary">Future Goals</h3>
+            <ul className="mt-4 space-y-3">
+              {futureGoals.map((goal) => (
+                <li key={goal} className="flex items-start gap-3 font-body text-sm text-on-surface-variant">
+                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-secondary" />
+                  {goal}
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/about/our-approach"
+              className="mt-7 inline-flex min-h-11 w-fit items-center rounded-full border border-primary px-6 font-label text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary"
+            >
+              See Our Approach
+            </Link>
+          </Reveal>
+          <RevealGroup className="divide-y divide-white/20 overflow-hidden rounded-2xl bg-primary p-6 text-white shadow-sm sm:p-9">
+            {impactStats.map((stat) => (
+              <RevealItem key={stat.label} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
+                <span className="font-headline text-2xl font-bold tracking-tight sm:text-3xl">{stat.value}</span>
+                <span className="whitespace-pre-line text-right font-label text-sm font-semibold text-white/85">{stat.label}</span>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
-      </div>
-    </section>
-    <Footer/>
+      </Section>
+
+      {/* Our Journey */}
+      <Section id="our-journey" tone="soft">
+        <SectionHeading eyebrow="Our Journey" title="From One Street" highlight="to Every District." text="Small steps that added up." />
+        <RevealGroup as="ol" className="relative grid gap-6 border-s-2 border-primary/20 ps-6 md:grid-cols-3 md:border-s-0 md:ps-0">
+          {journey.map((step) => (
+            <RevealItem as="li" key={step.year} className="relative rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm">
+              <span aria-hidden="true" className="absolute -start-[2.05rem] top-7 h-3.5 w-3.5 rounded-full border-2 border-surface bg-secondary md:hidden" />
+              <span className="font-headline text-3xl font-bold text-secondary">{step.year}</span>
+              <h3 className="mt-2 font-headline text-base font-bold text-primary">{step.title}</h3>
+              <p className="mt-2 font-body text-sm leading-relaxed text-on-surface-variant">{step.text}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      {/* Our Team */}
+      <Section id="our-team">
+        <SectionHeading eyebrow="Our Team" title="The People" highlight="Behind the Saplings." text="Foresters, engineers, organisers and field teams working from Lahore, Multan and Islamabad." />
+        <RevealGroup className="grid grid-cols-2 gap-5 md:grid-cols-4">
+          {team.map((m) => (
+            <RevealItem key={m.name} className="flex flex-col items-center rounded-xl border border-outline-variant bg-surface-lowest p-6 text-center shadow-sm transition-transform hover:-translate-y-1">
+              <span className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-linear-to-br from-primary to-primary-hover font-headline text-xl font-bold text-on-primary">
+                {initials(m.name)}
+              </span>
+              <h3 className="font-headline text-sm font-bold text-primary sm:text-base">{m.name}</h3>
+              <p className="mt-1 font-body text-xs text-on-surface-variant sm:text-sm">{m.role}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      {/* Awards & Recognitions */}
+      <Section id="awards" tone="dark">
+        <SectionHeading dark eyebrow="Awards & Recognitions" title="Recognised for" highlight="Real Results." />
+        <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {awards.map((a) => (
+            <RevealItem key={a.title} className="flex h-full flex-col gap-3 rounded-xl border border-white/15 border-t-4 border-t-secondary bg-white/8 p-6 backdrop-blur-sm">
+              <a.icon className="h-8 w-8 text-secondary" aria-hidden="true" />
+              <span className="font-label text-xs font-bold text-white/60">{a.year}</span>
+              <h3 className="font-headline text-base font-bold text-white">{a.title}</h3>
+              <p className="font-body text-sm text-white/75">{a.by}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      {/* Media Spotlight */}
+      <Section id="media">
+        <SectionHeading eyebrow="Media Spotlight" title="In the" highlight="News." text="What journalists have said about our drives and volunteers." />
+        <RevealGroup className="grid gap-6 md:grid-cols-3">
+          {media.map((m) => (
+            <ImageCard key={m.title} image={m.image} alt={m.alt} tag={m.outlet} title={m.title} text={m.date} />
+          ))}
+        </RevealGroup>
+        <Reveal className="mt-8 flex flex-wrap items-center gap-2 font-body text-sm text-on-surface-variant">
+          <Newspaper className="h-4 w-4 text-primary" aria-hidden="true" />
+          Press enquiries:
+          <Link to="/engage/contact-us" className="font-semibold text-primary hover:underline">contact our team</Link>
+        </Reveal>
+      </Section>
+
+      {/* Gallery */}
+      <Section id="gallery" tone="soft">
+        <SectionHeading eyebrow="Gallery" title="Green Moments" highlight="Across Pakistan." />
+        <RevealGroup className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+          {gallery.map((g, i) => (
+            <RevealItem as="figure" key={g.caption} className="group relative break-inside-avoid overflow-hidden rounded-xl">
+              <img
+                src={pkImg(g.image, 900)}
+                alt={g.alt}
+                loading="lazy"
+                className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${i % 3 === 0 ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#062B20]/90 to-transparent p-4 pt-10 font-label text-sm font-semibold text-white">
+                {g.caption}
+              </figcaption>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      <Section tone="dark" className="text-center">
+        <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-5">
+          <Leaf className="h-10 w-10 text-secondary" aria-hidden="true" />
+          <h2 className="font-headline text-2xl font-bold sm:text-4xl">Be Part of the Next Chapter.</h2>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link to={`/donate-tree/${routeId}`} className="inline-flex min-h-11 items-center rounded-full bg-secondary px-6 font-label text-sm font-bold text-on-secondary">Plant a Tree</Link>
+            <Link to="/volunteer" className="inline-flex min-h-11 items-center rounded-full border border-white/50 px-6 font-label text-sm font-semibold text-white hover:bg-white hover:text-primary">Volunteer</Link>
+          </div>
+        </Reveal>
+      </Section>
+
+      <GoTopButton />
+      <Footer />
     </LandingPage>
   );
 }
