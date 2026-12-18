@@ -1,22 +1,27 @@
-import { useParams } from 'react-router';
-import {
-  Satellite, Camera, ScanEye, CloudRain, Globe, Smartphone, LayoutDashboard, Map, MessageCircle,
-  Ruler, FileBarChart, BadgeCheck, FileText, Mic, BookOpen, GraduationCap, CheckCircle2,
-} from 'lucide-react';
-import LandingPage from '../pages/LandingPage';
-import Footer from './Footer';
-import { TECHNOLOGY_GROUP as GROUP } from '../data/navMenu';
+import { Satellite, Camera, ScanEye, CloudRain, Globe, Smartphone, LayoutDashboard, Map, MessageCircle, Ruler, FileBarChart, BadgeCheck, FileText, Mic, BookOpen, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
 import { useRouteId } from '../hooks/useRouteId';
-import {
-  PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard,
-  RevealGroup, RevealItem, Reveal, GoTopButton,
-} from './sections/PageKit';
-import { useScrollToSlug } from '../hooks/useScrollToSlug';
+import LandingPage from '../pages/LandingPage';
+import { useParams } from 'react-router';
+import Footer from './Footer';
 
-// TODO(content): sample content — replace with verified RUBABA details before launch.
+export const TECHNOLOGY_GROUP = {
+  title: 'Technology & Research',
+  base: 'technology',
+  items: [
+    { label: 'Our Technology', slug: 'our-technology' },
+    { label: 'Tools & Platforms', slug: 'tools-platforms' },
+    { label: 'MRV Framework', slug: 'mrv-framework' },
+    { label: 'R&D and Training Hubs', slug: 'training-hubs' },
+    { label: 'Research, Publications & Conferences', slug: 'research' },
+  ],
+};
+
+const GROUP = TECHNOLOGY_GROUP;
+
 const tech = [
-  { icon: Satellite, title: 'Satellite & Drone Mapping', text: 'We study land cover, water and shade before choosing a planting site.' },
   { icon: Camera, title: 'Planting-day Photos', text: 'Every sapling is photographed and logged on the day it is planted.' },
   { icon: ScanEye, title: 'Photo Survival Checks', text: 'Image checks flag dry or damaged saplings so field teams can act quickly.' },
   { icon: CloudRain, title: 'Weather-aware Watering', text: 'Heatwave and rain forecasts decide when caretakers go out to water.' },
@@ -24,7 +29,6 @@ const tech = [
 
 const tools = [
   { icon: Globe, title: 'RUBABA Web App', text: 'Pledge, gift or sponsor a tree in under two minutes, in English or Urdu.' },
-  { icon: Smartphone, title: 'Field Team App', text: 'Works offline in villages with weak signal and syncs once back online.' },
   { icon: LayoutDashboard, title: 'Nursery Dashboard', text: 'Union Council nurseries track stock, orders and dispatch in one place.' },
   { icon: Map, title: 'Public Impact Map', text: 'See every planted tree by district, tehsil and Union Council.' },
   { icon: MessageCircle, title: 'WhatsApp Updates', text: 'Certificates, photos and reminders delivered where people already are.' },
@@ -67,6 +71,7 @@ const publications = [
 ];
 
 export default function Technology() {
+
   const { slug } = useParams();
   const routeId = useRouteId();
   useScrollToSlug(slug);
@@ -87,7 +92,6 @@ export default function Technology() {
       />
       <SectionNav group={GROUP} activeSlug={slug} />
 
-      {/* Our Technology */}
       <Section id="our-technology">
         <SectionHeading
           eyebrow="Our Technology"
@@ -100,7 +104,6 @@ export default function Technology() {
         </RevealGroup>
       </Section>
 
-      {/* Tools & Platforms */}
       <Section id="tools-platforms" tone="dark">
         <SectionHeading
           dark
@@ -114,11 +117,10 @@ export default function Technology() {
         </RevealGroup>
       </Section>
 
-      {/* MRV Framework */}
       <Section id="mrv-framework" tone="soft">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.4fr]">
           <Reveal className="relative overflow-hidden rounded-2xl shadow-xl">
-            <img src={pkImg(PK.farmerInField, 900)} alt="A man standing in the middle of a green field" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <img src={pkImg(PK.farmerInField, 900)} alt="A man standing in the middle of a green field" loading="lazy" className="aspect-4/5 w-full object-cover" />
             <div className="absolute inset-x-4 bottom-4 rounded-xl bg-surface-lowest/95 p-4 shadow-lg backdrop-blur">
               <p className="font-label text-xs font-bold uppercase tracking-wider text-outline">Survival check · Month 12</p>
               <p className="mt-1 font-headline text-2xl font-bold text-primary">86% alive</p>
@@ -155,7 +157,6 @@ export default function Technology() {
         </div>
       </Section>
 
-      {/* R&D and Training Hubs */}
       <Section id="training-hubs">
         <SectionHeading
           eyebrow="R&D and Training Hubs"
@@ -168,7 +169,6 @@ export default function Technology() {
         </RevealGroup>
       </Section>
 
-      {/* Research, Publications & Conferences */}
       <Section id="research" tone="soft">
         <SectionHeading
           eyebrow="Research, Publications & Conferences"

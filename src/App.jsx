@@ -16,15 +16,13 @@ import { toast } from "react-toastify"
 import SignUp from "./Auth/Signup"
 import Login from "./Auth/Login"
 import About from "./Components/About"
-import Engage from "./Components/Engage"
 import TermsPage from "./Components/TermsPage"
 import PrivacyPolicyPage from "./Components/PrivacyPolicyPage"
 import RefundPolicyPage from "./Components/RefundPolicyPage"
-import AboutMore from "./Components/AboutMore"
-import EngageMore from "./Components/EngageMore"
+import AboutMore, { ABOUT_MORE_PATHS } from "./Components/AboutMore"
+import EngageMore, { ENGAGE_MORE_PATHS } from "./Components/Engage"
 import Solutions from "./Components/Solutions"
 import Technology from "./Components/Technology"
-import { ABOUT_MORE_PATHS, ENGAGE_MORE_PATHS } from "./data/navMenu"
 
 const App = () => {
 
@@ -64,7 +62,7 @@ const App = () => {
         <Route path="/about/our-apporch" element={<Navigate replace to="/about/our-approach" />} />
         <Route path="/about/:slug" element={<About/>} />
 
-        <Route path="/engage/:slug" element={<Engage/>} />
+        <Route path="/engage/:slug" element={<EngageMore />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
         <Route path="/refund-policy" element={<RefundPolicyPage />} />

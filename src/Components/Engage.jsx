@@ -1,7 +1,63 @@
-import { useLayoutEffect, useState } from 'react';
+import { MapPin, Briefcase, Clock, ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { useScrollToSlug } from '../hooks/useScrollToSlug';
+import { PK, pkImg } from '../data/pakistanImages';
+import { useLocation, Link } from 'react-router';
+import { useRouteId } from '../hooks/useRouteId';
 import LandingPage from '../pages/LandingPage';
-import { useParams } from 'react-router';
+import { routePaths } from '../data/navMenu';
+import { useState } from 'react';
 import Footer from './Footer';
+
+const GROUP = {
+  title: 'Engage',
+  base: 'engage',
+  items: [
+    { label: 'Ways to Engage', slug: 'ways-to-engage' },
+    { label: 'Blog', slug: 'blog' },
+    { label: 'Careers', slug: 'careers' },
+    { label: 'Start Here', slug: 'start-here' },
+    { label: 'Contact Us', slug: 'contact-us' },
+    { label: 'Start a Campaign', slug: 'start-campaign' },
+    { label: 'Testimonials', slug: 'testimonials' },
+  ],
+};
+
+export const ENGAGE_MORE_PATHS = routePaths(GROUP);
+
+const ways = [
+  { icon: Gift, title: 'Plant or Gift a Tree', image: PK.punjabLoneTree, alt: 'A young tree standing in a Punjab field', text: 'Mark a birthday, Eid, a wedding or a loved one’s memory with a tree planted in their name — certificate included.', cta: 'Plant a Tree', to: 'donate' },
+  { icon: Users, title: 'Volunteer With Us', image: PK.peopleOnHill, alt: 'Volunteers standing together on a hillside', text: 'Join weekend planting drives, watering rounds, nursery days and awareness events in your own Union Council.', cta: 'Apply to Volunteer', to: '/volunteer' },
+  { icon: Briefcase, title: 'Build a Career', image: PK.lahoreGreenBuilding, alt: 'Green trees around a building in Lahore', text: 'Work full-time on climate action across field operations, technology, research and community work.', cta: 'See Open Roles', to: '/engage/careers' },
+  { icon: GraduationCap, title: 'Intern With Us', image: PK.twoVolunteers, alt: 'Two young people standing together outdoors', text: 'Students get real project experience in research, design, data and communications — with a certificate at the end.', cta: 'Ask About Internships', to: '/engage/contact-us' },
+  { icon: Wheat, title: 'Partner as a Farmer', image: PK.farmerKneeling, alt: 'A farmer kneeling among young green plants', text: 'Grow fruit and boundary trees on your land with free saplings and support — extra income without losing crop space.', cta: 'Register Your Land', to: '/engage/contact-us' },
+  { icon: Megaphone, title: 'Run a Campaign', image: PK.peopleInPark, alt: 'People walking through a green park', text: 'Bring your school, college, office or mohalla together for a green drive with a shared tree target.', cta: 'Start a Campaign', to: '/engage/start-campaign' },
+  { icon: HandCoins, title: 'Fundraise for Trees', image: PK.villageFields, alt: 'Village houses beside green fields', text: 'Set up your own green fundraiser and invite friends and family to help you reach a tree goal.', cta: 'Start Fundraising', to: '/engage/contact-us' },
+];
+
+// TODO(content): sample content — replace with real posts and openings before launch.
+const posts = [
+  { title: 'Why Neem is the Best Street Tree for Punjab Summers', image: PK.punjabLoneTree, alt: 'A lone tree in a Punjab field', tag: 'Guides', text: '12 Dec 2026 · 5 min read' },
+  { title: 'What Happens to Your Sapling After Pledge Day', image: PK.farmerKneeling, alt: 'A farmer kneeling among young plants', tag: 'Behind the scenes', text: '28 Nov 2026 · 4 min read' },
+  { title: 'Replanting the Riverbanks After the Floods', image: PK.floodedField, alt: 'Trees standing in a flooded field', tag: 'Field stories', text: '9 Nov 2026 · 6 min read' },
+  { title: 'Five Fruit Trees You Can Gift This Eid', image: PK.datePalms, alt: 'Date palm trees', tag: 'Gifting', text: '21 Oct 2026 · 3 min read' },
+  { title: 'How Students in Multan Planted a Mini-Forest', image: PK.boysCornField, alt: 'Two boys sitting beside crops', tag: 'Schools', text: '2 Oct 2026 · 4 min read' },
+  { title: 'Bees, Birds and Beri: Planting for Wildlife', image: PK.beekeeper, alt: 'A beekeeper inspecting a hive', tag: 'Biodiversity', text: '15 Sep 2026 · 5 min read' },
+];
+
+const jobs = [
+  { title: 'Field Coordinator', place: 'Multan', type: 'Full-time' },
+  { title: 'Nursery Supervisor', place: 'Bahawalpur', type: 'Full-time' },
+  { title: 'Frontend Developer (React)', place: 'Lahore / Remote', type: 'Full-time' },
+  { title: 'Community Outreach Officer', place: 'Faisalabad', type: 'Contract' },
+  { title: 'Communications Intern', place: 'Lahore', type: 'Internship · 3 months' },
+];
+
+const perks = [
+  { icon: Sprout, title: 'Work That Grows', text: 'See the results of your work standing in the ground every season.' },
+  { icon: HeartHandshake, title: 'Local Impact', text: 'Work with Union Councils and communities you can visit and meet.' },
+  { icon: GraduationCap, title: 'Learn in the Field', text: 'Training at our hubs in forestry, data and community work.' },
+];
 
 const testimonials = [
   {
@@ -28,26 +84,26 @@ function RaisedHandIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="w-6 h-6 stroke-[#0A2E22]"
+      className="h-6 w-6 stroke-[#0A2E22]"
       fill="none"
       strokeWidth="1.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {/* Palm & Fingers */}
       <path d="M18 11V6a1.5 1.5 0 0 0-3 0v4" />
       <path d="M15 10V4.5a1.5 1.5 0 0 0-3 0V10" />
       <path d="M12 10.5V5.5a1.5 1.5 0 0 0-3 0V12" />
       <path d="M9 12V8.5a1.5 1.5 0 0 0-3 0V14a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3a1.5 1.5 0 0 0-3 0" />
-      {/* Subtle Inner Palm / Heart Line Detail */}
       <path d="M10.5 14.5c1-.8 2.5-.8 3.5 0" />
     </svg>
   );
 }
 
-export default function Engage() {
-  const { slug } = useParams();
+export default function EngageMore() {
+  // Mounted on static routes (/engage/blog …), so read the slug from the path.
+  const slug = useLocation().pathname.split('/')[2];
+  const routeId = useRouteId();
   const [formData, setFormData] = useState({
     fullName: '',
     city: '',
@@ -58,14 +114,15 @@ export default function Engage() {
     message: '',
     isRobotChecked: false,
   });
+  useScrollToSlug(slug);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((previous) => ({ ...previous, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     if (!formData.isRobotChecked) {
       alert('Please verify that you are not a robot.');
       return;
@@ -77,542 +134,384 @@ export default function Engage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  useLayoutEffect(() => {
-    if (slug !== 'contact-us' && slug !== 'start-campaign' && slug !== 'testimonials') return;
+  const steps = [
+    { n: 1, title: 'Choose Your Area', text: 'Pick your tehsil and Union Council so the tree grows near you.' },
+    { n: 2, title: 'Pick a Tree', text: 'Free native shade trees, or sponsor a fruit-bearing sapling.' },
+    { n: 3, title: 'Get Your Certificate', text: 'Download it instantly and share it on WhatsApp.' },
+  ];
 
-    const section = document.getElementById(
-      slug === 'start-campaign' ? 'start-campaign' : slug === 'testimonials' ? 'testimonials' : 'contact-us'
-    );
-    if (!section) return;
-
-    const root = document.documentElement;
-    const previousScrollBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
-    const sectionTop =
-      section.getBoundingClientRect().top + window.scrollY - headerHeight;
-    window.scrollTo(0, Math.max(0, sectionTop));
-    root.style.scrollBehavior = previousScrollBehavior;
-  }, [slug]);
+  const otherWays = [
+    { icon: Users, label: 'Become a Volunteer', to: '/volunteer' },
+    { icon: Megaphone, label: 'Start a Campaign', to: '/engage/start-campaign' },
+    { icon: Mail, label: 'Talk to Our Team', to: '/engage/contact-us' },
+  ];
 
   return (
     <LandingPage headerOnly>
+      <PageHero
+        eyebrow="Engage"
+        title="Don’t just Watch Change."
+        highlight="Grow it."
+        text="Change begins when someone chooses to care. Explore stories from the field, ways to get involved, careers on our team, and the quickest way to plant your first tree."
+        image={PK.peopleOnHill}
+        imageAlt="A group of volunteers standing on a hillside"
+        actions={[
+          { label: 'Start Your Green Action', to: '/engage/start-here' },
+          { label: 'Explore Ways to Engage', to: '/engage/ways-to-engage' },
+        ]}
+      />
+      <SectionNav group={GROUP} activeSlug={slug} />
 
-    <section className="relative w-full overflow-hidden font-sans bg-[#141D14]">
-      <div className="relative w-full min-h-120 sm:min-h-135 md:min-h-145 lg:min-h-155 flex items-center">
-        <img
-          src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=85"
-          alt="Hands cradling dark soil with a growing green sapling"
-          className="
-            pointer-events-none select-none
-            absolute inset-0 w-full h-full
-            object-cover object-center
-          "
+      <Section id="ways-to-engage" tone="soft">
+        <SectionHeading
+          eyebrow="Ways to Engage"
+          title="Seven Ways to"
+          highlight="Grow With Us."
+          text="Whether you have five minutes, a free weekend or a piece of land — there’s a way for you to help green Pakistan."
         />
-
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none absolute inset-0
-            bg-linear-to-t from-black/80 via-black/60 to-black/45
-            md:bg-linear-to-r md:from-black/75 md:via-black/45 md:to-black/25
-          "
-        />
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-16 py-14 sm:py-16 md:py-20 lg:py-24">
-          <div className="max-w-lg">
-            <h1 className="text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.13] text-white drop-shadow-xs">
-              Don’t just
-              <br />
-              Watch Change.
-              <br />
-              <span className="text-[#96D13B]">Grow it.</span>
-            </h1>
-
-            <p className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-[15px] text-white/90 leading-[1.65] max-w-md font-normal drop-shadow-xs">
-              Change begins when someone chooses to care. Together, we can turn
-              small actions into lasting impact for people and the planet.
-            </p>
-
-            <div className="mt-7 sm:mt-8 flex flex-col min-[430px]:flex-row items-stretch min-[430px]:items-center gap-3 sm:gap-4">
-              <a
-                href="#start-action"
-                className="inline-flex items-center justify-center rounded-full border border-white/60 bg-black/25 backdrop-blur-xs px-6 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-[13.5px] font-semibold text-white transition-all duration-200 hover:bg-[#96D13B] hover:border-[#96D13B] hover:text-[#11240C] focus:outline-none focus:ring-2 focus:ring-[#96D13B]/60"
-              >
-                Start Your Green Action
-              </a>
-
-              <a
-                href="#engage"
-                className="inline-flex items-center justify-center rounded-full border border-white/60 bg-black/25 backdrop-blur-xs px-6 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-[13.5px] font-semibold text-white transition-all duration-200 hover:bg-white hover:border-white hover:text-[#141D14] focus:outline-none focus:ring-2 focus:ring-white/60"
-              >
-                Explore Ways to Engage
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact-us" className="w-full min-h-screen bg-[#0D663E] text-white font-sans py-12 sm:py-16 md:py-20 lg:py-24 px-5 sm:px-8 md:px-12 lg:px-16">
-      <div className="max-w-395 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 items-start">
-        <div className="lg:col-span-5 flex flex-col justify-between">
-          <div>
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.1] text-white">
-              Get in Touch
-            </h1>
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-white/95 leading-[1.6] max-w-md font-normal">
-              Have a question or an idea? Let’s talk about how we can grow a
-              greener planet together.
-            </p>
-          </div>
-
-          <hr className="my-8 sm:my-10 lg:my-11 border-t border-white/25 max-w-md" />
-
-          <div className="space-y-7 sm:space-y-8">
-            <div className="flex items-start gap-3.5 sm:gap-4">
-              <div className="mt-0.5 shrink-0 text-white/90">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
+        <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {ways.map((w, i) => (
+            <RevealItem
+              as="article"
+              key={w.title}
+              className={`group flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition-shadow hover:shadow-xl ${
+                i === 0 ? 'sm:col-span-2' : ''
+              }`}
+            >
+              <div className={`relative overflow-hidden bg-surface-container ${i === 0 ? 'aspect-4/3 sm:aspect-2/1 lg:aspect-16/7' : 'aspect-4/3'}`}>
+                <img
+                  src={pkImg(w.image, i === 0 ? 1200 : 700)}
+                  alt={w.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute inset-s-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-on-secondary shadow-md">
+                  <w.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span aria-hidden="true" className="absolute inset-e-3 top-3 font-headline text-2xl font-bold text-white drop-shadow">
+                  0{i + 1}
+                </span>
               </div>
+              <div className="flex flex-1 flex-col gap-2 p-5">
+                <h3 className={`font-headline font-bold text-primary ${i === 0 ? 'text-xl' : 'text-base'}`}>{w.title}</h3>
+                <p className="flex-1 font-body text-sm leading-relaxed text-on-surface-variant">{w.text}</p>
+                <Link
+                  to={w.to === 'donate' ? `/donate-tree/${routeId}` : w.to}
+                  className="mt-2 inline-flex items-center gap-1.5 self-start font-label text-sm font-bold text-primary hover:text-primary-hover hover:underline"
+                >
+                  {w.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      <Section id="blog">
+        <SectionHeading eyebrow="Blog" title="Stories From" highlight="the Field." text="Guides, updates and stories from our teams and volunteers." />
+        <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p) => <ImageCard key={p.title} {...p} />)}
+        </RevealGroup>
+      </Section>
+
+      <Section id="careers" tone="soft">
+        <SectionHeading eyebrow="Careers" title="Grow Your Career" highlight="With Us." text="Join a team that plants, protects and proves trees across Pakistan." />
+        <RevealGroup className="mb-10 grid gap-5 md:grid-cols-3">
+          {perks.map((p) => <IconCard key={p.title} {...p} />)}
+        </RevealGroup>
+        <RevealGroup as="ul" className="flex flex-col gap-3">
+          {jobs.map((j) => (
+            <RevealItem
+              as="li"
+              key={j.title}
+              className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-lowest p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+            >
               <div>
-                <p className="text-xs sm:text-[13px] font-semibold text-white tracking-wide">
+                <h3 className="flex items-center gap-2 font-headline text-base font-bold text-primary">
+                  <Briefcase className="h-4 w-4 text-secondary" aria-hidden="true" /> {j.title}
+                </h3>
+                <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-body text-sm text-on-surface-variant">
+                  <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{j.place}</span>
+                  <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{j.type}</span>
+                </p>
+              </div>
+              <a
+                href={`mailto:barakat006@yahoo.com?subject=${encodeURIComponent(`Application: ${j.title}`)}`}
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 font-label text-sm font-semibold text-on-primary hover:bg-primary-hover"
+              >
+                Apply <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      <Section id="start-here" tone="dark">
+        <SectionHeading dark align="center" eyebrow="Start Here" title="Your First Tree in" highlight="Three Steps." text="It takes less than two minutes." />
+        <RevealGroup className="grid gap-5 md:grid-cols-3">
+          {steps.map((s) => (
+            <RevealItem key={s.n} className="flex flex-col items-center gap-3 rounded-2xl border border-white/15 bg-white/8 p-8 text-center backdrop-blur-sm">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary font-headline text-2xl font-bold text-on-secondary">{s.n}</span>
+              <h3 className="font-headline text-lg font-bold text-white">{s.title}</h3>
+              <p className="font-body text-sm text-white/80">{s.text}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+        <Reveal className="mt-10 flex flex-col items-center gap-6">
+          <Link
+            to={`/donate-tree/${routeId}`}
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-secondary px-8 font-label text-base font-bold text-on-secondary shadow-lg transition-transform hover:-translate-y-0.5"
+          >
+            <Trees className="h-5 w-5" aria-hidden="true" /> Plant My First Tree
+          </Link>
+          <div className="flex flex-wrap justify-center gap-3">
+            {otherWays.map((w) => (
+              <Link key={w.label} to={w.to} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/40 px-5 font-label text-sm font-semibold text-white hover:bg-white hover:text-primary">
+                <w.icon className="h-4 w-4" aria-hidden="true" /> {w.label}
+              </Link>
+            ))}
+          </div>
+        </Reveal>
+      </Section>
+
+      <section
+        id="contact-us"
+        className="w-full bg-[#0D663E] px-5 py-12 font-sans text-white sm:px-8 sm:py-16 md:px-12 lg:px-16 lg:py-24"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-12">
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <h2 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[54px]">
+                Get in Touch
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-[1.6] text-white/95 sm:mt-5 sm:text-base lg:text-[17px]">
+                Have a question or an idea? Let’s talk about how we can grow a
+                greener planet together.
+              </p>
+            </div>
+            <hr className="my-8 max-w-md border-t border-white/25 sm:my-10 lg:my-11" />
+            <div className="space-y-7 sm:space-y-8">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-white">
                   Tree Helpline
                 </p>
                 <a
                   href="tel:+923004281043"
-                  className="block mt-1 text-2xl sm:text-[28px] lg:text-[31px] font-medium tracking-tight text-white hover:text-white/85 transition-colors"
+                  className="mt-1 block text-2xl font-medium tracking-tight text-white transition-colors hover:text-white/85 sm:text-[28px] lg:text-[31px]"
                 >
                   +92 300 4281043
                 </a>
-                <p className="mt-1 text-xs sm:text-[13px] text-white/85">
+                <p className="mt-1 text-xs text-white/85 sm:text-[13px]">
                   09.00 AM to 6.00 PM PKT (Monday to Saturday)
                 </p>
               </div>
-            </div>
-
-            <div className="flex items-start gap-3.5 sm:gap-4">
-              <div className="mt-1 shrink-0 text-white/90">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </div>
               <div>
-                <p className="text-xs sm:text-[13px] font-semibold text-white tracking-wide">
+                <p className="text-xs font-semibold tracking-wide text-white">
                   Email Us
                 </p>
                 <a
                   href="mailto:barakat006@yahoo.com"
-                  className="block mt-1 text-lg sm:text-xl lg:text-[22px] font-normal text-white hover:underline underline-offset-4"
+                  className="mt-1 block break-all text-lg font-normal text-white underline-offset-4 hover:underline sm:text-xl lg:text-[22px]"
                 >
                   barakat006@yahoo.com
                 </a>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="lg:col-span-7 w-full">
-          <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div>
-                <label
-                  htmlFor="fullName"
-                  className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2"
-                >
-                  FULL NAME <span className="text-white">*</span>
-                </label>
-                <input
-                  id="fullName"
-                  name="fullName"
-                  type="text"
-                  required
-                  value={formData.fullName}
-                  onChange={handleChange}
-                  className="w-full h-11 sm:h-12 rounded-md bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/60"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="city"
-                  className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2"
-                >
-                  CITY <span className="text-white">*</span>
-                </label>
-                <input
-                  id="city"
-                  name="city"
-                  type="text"
-                  required
-                  value={formData.city}
-                  onChange={handleChange}
-                  className="w-full h-11 sm:h-12 rounded-md bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/60"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2"
-                >
-                  EMAIL ID <span className="text-white">*</span>
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full h-11 sm:h-12 rounded-md bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/60"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="phone"
-                  className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2"
-                >
-                  PHONE NUMBER <span className="text-white">*</span>
-                </label>
-                <div className="flex w-full h-11 sm:h-12 rounded-md bg-white overflow-hidden focus-within:ring-2 focus-within:ring-white/60">
-                  <div className="flex items-center gap-1.5 bg-[#EAEAEA] px-3 text-xs sm:text-sm font-medium text-gray-800 select-none shrink-0 border-r border-gray-200">
-                    <svg
-                      viewBox="0 0 24 16"
-                      className="w-5 h-3.5 rounded-[1px] shrink-0"
-                      aria-hidden="true"
-                    >
-                      {/* Pakistan flag */}
-                      <rect width="6" height="16" fill="#FFFFFF" />
-                      <rect x="6" width="18" height="16" fill="#01411C" />
-                      <circle cx="15.2" cy="8.4" r="4.2" fill="#FFFFFF" />
-                      <circle cx="16.4" cy="7.6" r="3.6" fill="#01411C" />
-                      <polygon
-                        points="18.6,4.6 19,5.8 20.2,5.8 19.2,6.5 19.6,7.7 18.6,7 17.6,7.7 18,6.5 17,5.8 18.2,5.8"
-                        fill="#FFFFFF"
-                      />
-                    </svg>
-                    <span>+92</span>
-                  </div>
+          <div className="w-full lg:col-span-7">
+            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Full Name <span aria-hidden="true">*</span>
                   <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
+                    name="fullName"
+                    type="text"
+                    autoComplete="name"
                     required
-                    value={formData.phone}
+                    value={formData.fullName}
                     onChange={handleChange}
-                    className="w-full h-full bg-white px-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none"
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
                   />
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div>
-                <label
-                  htmlFor="organisation"
-                  className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2"
-                >
-                  ORGANISATION NAME
                 </label>
-                <input
-                  id="organisation"
-                  name="organisation"
-                  type="text"
-                  value={formData.organisation}
-                  onChange={handleChange}
-                  className="w-full h-11 sm:h-12 rounded-md bg-white px-3.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/60"
-                />
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  City <span aria-hidden="true">*</span>
+                  <input
+                    name="city"
+                    type="text"
+                    autoComplete="address-level2"
+                    required
+                    value={formData.city}
+                    onChange={handleChange}
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
+                  />
+                </label>
               </div>
 
-              <div>
-                <label
-                  htmlFor="reason"
-                  className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2"
-                >
-                  REASON TO CONTACT <span className="text-white">*</span>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Email ID <span aria-hidden="true">*</span>
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
+                  />
                 </label>
-                <div className="relative">
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Phone Number <span aria-hidden="true">*</span>
+                  <span className="mt-2 flex h-11 overflow-hidden rounded-md bg-white focus-within:ring-2 focus-within:ring-white/60 sm:h-12">
+                    <span className="flex shrink-0 items-center border-r border-gray-200 bg-[#EAEAEA] px-3 text-xs font-medium text-gray-800 sm:text-sm">
+                      +92
+                    </span>
+                    <input
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      required
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className="h-full w-full bg-white px-3 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none"
+                    />
+                  </span>
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Organisation Name
+                  <input
+                    name="organisation"
+                    type="text"
+                    value={formData.organisation}
+                    onChange={handleChange}
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
+                  />
+                </label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Reason to Contact <span aria-hidden="true">*</span>
                   <select
-                    id="reason"
                     name="reason"
                     required
                     value={formData.reason}
                     onChange={handleChange}
-                    className="w-full h-11 sm:h-12 appearance-none rounded-md bg-white pl-3.5 pr-9 text-xs sm:text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-white/60 cursor-pointer"
+                    className="mt-2 h-11 w-full cursor-pointer rounded-md bg-white px-3.5 text-xs font-normal normal-case tracking-normal text-gray-800 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12 sm:text-sm"
                   >
-                    <option value="I have a general enquiry">
-                      I have a general enquiry
-                    </option>
-                    <option value="CSR & Corporate Partnership">
-                      CSR & Corporate Partnership
-                    </option>
-                    <option value="Plant Trees / Individual Contribution">
-                      Plant Trees / Individual Contribution
-                    </option>
-                    <option value="Volunteering & Events">
-                      Volunteering & Events
-                    </option>
-                    <option value="Media & Press">Media & Press</option>
+                    <option>I have a general enquiry</option>
+                    <option>CSR &amp; Corporate Partnership</option>
+                    <option>Plant Trees / Individual Contribution</option>
+                    <option>Volunteering &amp; Events</option>
+                    <option>Media &amp; Press</option>
                   </select>
-                  <svg
-                    viewBox="0 0 20 20"
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
-                    <path
-                      d="M5 7.5L10 12.5L15 7.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="message"
-                className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2"
-              >
-                YOUR MESSAGE
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={4}
-                value={formData.message}
-                onChange={handleChange}
-                className="w-full rounded-md bg-white p-3.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/60 resize-y"
-              />
-            </div>
-
-            <div className="pt-0.5">
-              <div className="inline-flex items-center justify-between w-full max-w-75.5 h-18.5 rounded-[3px] border border-[#D3D3D3] bg-[#F9F9F9] px-3.5 shadow-sm">
-                <label className="flex items-center gap-3 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={formData.isRobotChecked}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        isRobotChecked: e.target.checked,
-                      }))
-                    }
-                    className="w-6 h-6 rounded-xs border-2 border-[#C1C1C1] bg-white accent-[#0D663E] cursor-pointer"
-                  />
-                  <span className="text-sm font-normal text-[#222222]">
-                    I'm not a robot
-                  </span>
                 </label>
-
-                <div className="flex flex-col items-center justify-center text-center leading-none">
-                  <svg viewBox="0 0 32 32" className="w-7 h-7 mb-1">
-                    <path
-                      d="M25.5 13.5A9.5 9.5 0 0 0 8.2 9.4l2.8 2A6 6 0 0 1 22 13.5h-3l4.8 4.8 4.7-4.8h-3z"
-                      fill="#1C3AA9"
-                    />
-                    <path
-                      d="M6.5 18.5a9.5 9.5 0 0 0 17.3 4.1l-2.8-2A6 6 0 0 1 10 18.5h3L8.2 13.7 3.5 18.5h3z"
-                      fill="#4285F4"
-                    />
-                  </svg>
-                  <span className="text-[9px] font-medium text-[#555555]">
-                    reCAPTCHA
-                  </span>
-                  <span className="text-[7px] text-[#777777] mt-0.5">
-                    Privacy - Terms
-                  </span>
-                </div>
               </div>
-            </div>
 
-            <div className="pt-1">
+              <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                Your Message
+                <textarea
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="mt-2 w-full resize-y rounded-md bg-white p-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60"
+                />
+              </label>
+
+              <label className="inline-flex min-h-11 items-center gap-3 rounded-md border border-white/40 bg-white px-4 text-sm text-gray-900">
+                <input
+                  type="checkbox"
+                  checked={formData.isRobotChecked}
+                  onChange={(event) =>
+                    setFormData((previous) => ({
+                      ...previous,
+                      isRobotChecked: event.target.checked,
+                    }))
+                  }
+                  className="h-5 w-5 accent-[#0D663E]"
+                />
+                I’m not a robot
+              </label>
+
               <button
                 type="submit"
-                className="w-full h-12 sm:h-12.5 rounded-full bg-[#09150E] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 hover:bg-[#050C08] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-white/50 cursor-pointer"
+                className="h-12 w-full rounded-full bg-[#09150E] text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#050C08] focus:outline-none focus:ring-2 focus:ring-white/50 sm:text-sm"
               >
-                SUBMIT
+                Submit
               </button>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="start-campaign" className="relative w-full overflow-hidden font-sans bg-[#EDF2F1] py-12 sm:py-16 md:py-20 lg:py-24 px-5 sm:px-8 md:px-12 lg:px-16">
-      <div className="max-w-315 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-12 items-center">
-        <div className="lg:col-span-6 flex flex-col items-start text-left max-w-xl">
-          <h1 className="text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.12] text-[#0E3A26]">
-            Make Climate
-            <br />
-            Action Feel
-            <br />
-            <span className="text-[#127247]">Shareable.</span>
-          </h1>
-
-          <p className="mt-5 sm:mt-6 text-sm sm:text-base md:text-[17px] text-[#5B6661] leading-[1.65] font-normal">
-            Campaigns should feel easy to join, exciting to share and meaningful
-            to complete — with visuals, community moments and visible outcomes.
-          </p>
-
-          <div className="mt-7 sm:mt-9">
-            <a
-              href="#start-campaign"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#32614B] bg-transparent px-7 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-[14px] font-semibold text-[#114830] transition-all duration-200 hover:bg-[#127247] hover:border-[#127247] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#127247]/40"
+      <Section id="start-campaign" tone="soft">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="max-w-xl">
+            <SectionHeading
+              eyebrow="Start a Campaign"
+              title="Make Climate Action"
+              highlight="Feel Shareable."
+              text="Campaigns should feel easy to join, exciting to share and meaningful to complete — with visuals, community moments and visible outcomes."
+            />
+            <Link
+              to="/engage/contact-us"
+              className="group mt-7 inline-flex items-center gap-2 rounded-full border border-[#32614B] px-7 py-3 text-sm font-semibold text-[#114830] transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span>Start a Campaign</span>
-              <span
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
                 aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </a>
+              />
+            </Link>
           </div>
+          <ImageCard
+            image={PK.peopleOnHill}
+            alt="Community members joining hands together in unity"
+            title="Bring Your Community Together"
+            text="Choose a shared goal and invite your school, workplace or neighbourhood to take part."
+          />
         </div>
+      </Section>
 
-        <div className="lg:col-span-6 w-full">
-          <div className="relative w-full aspect-[4/3.6] sm:aspect-4/3.5 lg:aspect-[1/0.94] rounded-2xl overflow-hidden bg-[#121615] shadow-[0_14px_34px_rgba(14,58,38,0.1)]">
-            <img
-              src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1200&q=85"
-              alt="Community members joining hands together in unity"
-              loading="lazy"
-              className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-10 sm:mt-12 lg:mt-6 flex justify-center">
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Go to Top"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#AEB7B4]/90 hover:bg-[#95A09C] text-white px-4 py-1.5 text-[11px] sm:text-xs font-medium shadow-sm backdrop-blur-xs transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#127247]/40"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            className="w-3.5 h-3.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M8 12.5V3.5" />
-            <path d="M4.5 7L8 3.5L11.5 7" />
-          </svg>
-          <span>Go to Top</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="testimonials" className="relative w-full min-h-screen overflow-hidden font-sans bg-linear-to-br from-[#23A482] via-[#137B67] to-[#0A2740] py-14 sm:py-16 md:py-20 lg:py-24 px-5 sm:px-8 md:px-12 lg:px-16 flex flex-col justify-between">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-28 w-120 h-120 rounded-full bg-[#2BC298]/35 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 inset-x-0 h-64 bg-linear-to-t from-[#091832]/85 to-transparent"
-      />
-
-      <div className="relative z-10 max-w-290 w-full mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-11 sm:mb-14 lg:mb-16">
-          <h2 className="text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.13] text-[#09291E]">
-            Real People.
-            <br />
-            Real <span className="text-white">Participation.</span>
-          </h2>
-          <p className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-[15.5px] text-white/95 font-normal leading-[1.65] max-w-xl mx-auto">
-            We create meaningful avenues for people to turn their intent into
-            action for a greener tomorrow. Hear from those who chose to make a
-            difference with us.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
-          {testimonials.map((item, idx) => (
-            <article
-              key={idx}
-              className={`group flex flex-col justify-between rounded-xl border border-white/25 bg-white/8 backdrop-blur-md px-6 py-7 sm:px-7 sm:py-8 lg:px-8 lg:py-9 min-h-72.5 sm:min-h-80 lg:min-h-86.25 transition-all duration-300 hover:bg-white/13 hover:border-white/40 hover:-translate-y-1 ${
-                idx === 2
-                  ? 'md:col-span-2 md:max-w-[calc(50%-0.75rem)] md:w-full md:mx-auto lg:col-span-1 lg:max-w-none'
-                  : ''
-              }`}
+      <Section id="testimonials" tone="dark">
+        <SectionHeading
+          dark
+          align="center"
+          eyebrow="Testimonials"
+          title="Real People."
+          highlight="Real Participation."
+          text="Hear from volunteers, donors and students who chose to make a difference with us."
+        />
+        <RevealGroup className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((item) => (
+            <RevealItem
+              as="article"
+              key={item.name}
+              className="group flex min-h-72 flex-col justify-between rounded-xl border border-white/25 bg-white/10 p-6 backdrop-blur-md transition-colors hover:bg-white/15 sm:p-8"
             >
               <div>
-                <div className="mb-6 sm:mb-7 transition-transform duration-300 group-hover:scale-105 origin-left">
+                <div className="mb-6 transition-transform duration-300 group-hover:scale-105">
                   <RaisedHandIcon />
                 </div>
-
-                <blockquote className="text-sm sm:text-[15px] lg:text-[15.5px] text-white/95 font-normal leading-[1.65]">
+                <blockquote className="text-sm leading-relaxed text-white/95 sm:text-base">
                   {item.quote}
                 </blockquote>
               </div>
-
-              <div className="mt-7 sm:mt-8 pt-2">
-                <p className="text-xs sm:text-[13.5px] font-bold text-[#09291E]">
-                  {item.name}
-                </p>
-                <p className="mt-1 text-[11px] sm:text-xs text-white/75 leading-snug">
+              <div className="mt-7">
+                <p className="text-sm font-bold text-white">{item.name}</p>
+                <p className="mt-1 text-xs leading-snug text-white/75">
                   {item.role}
                 </p>
               </div>
-            </article>
+            </RevealItem>
           ))}
-        </div>
-      </div>
+        </RevealGroup>
+      </Section>
 
-      <div className="relative z-10 mt-10 sm:mt-12 lg:mt-14 flex justify-center">
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Go to Top"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 text-[11px] sm:text-xs font-medium shadow-sm backdrop-blur-md transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/50"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            className="w-3.5 h-3.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M8 12.5V3.5" />
-            <path d="M4.5 7L8 3.5L11.5 7" />
-          </svg>
-          <span>Go to Top</span>
-        </button>
-      </div>
-    </section>
-    <Footer/>
+      <GoTopButton />
+      <Footer />
     </LandingPage>
-
   );
 }

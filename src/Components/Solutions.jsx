@@ -1,24 +1,30 @@
-import { useParams, Link } from 'react-router';
-import {
-  Sprout, ShieldCheck, BadgeCheck, HandCoins, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves,
-  Camera, Bell, Link2, Fingerprint, Lock, CheckCircle2, Heart, MessageCircle,
-} from 'lucide-react';
-import LandingPage from '../pages/LandingPage';
-import Footer from './Footer';
-import { SOLUTIONS_GROUP as GROUP } from '../data/navMenu';
+import { Sprout, ShieldCheck, BadgeCheck, HandCoins, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves, Camera, Bell, Link2, Fingerprint, Lock, CheckCircle2, Heart, MessageCircle} from 'lucide-react';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
 import { useRouteId } from '../hooks/useRouteId';
-import {
-  PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard,
-  RevealGroup, RevealItem, Reveal, GoTopButton,
-} from './sections/PageKit';
-import { useScrollToSlug } from '../hooks/useScrollToSlug';
+import LandingPage from '../pages/LandingPage';
+import { useParams, Link } from 'react-router';
+import Footer from './Footer';
+
+export const SOLUTIONS_GROUP = {
+  title: 'Solutions',
+  base: 'solutions',
+  items: [
+    { label: 'Our Pillars', slug: 'our-pillars' },
+    { label: 'Across Landscapes', slug: 'across-landscapes' },
+    { label: 'Green Gram', slug: 'green-gram' },
+    { label: 'Impact Areas', slug: 'impact-areas' },
+    { label: 'Blockchain', slug: 'blockchain' },
+  ],
+};
+
+const GROUP = SOLUTIONS_GROUP;
 
 const pillars = [
   { icon: Sprout, title: 'Plant', text: 'Native, climate-ready saplings from local Union Council nurseries, planted at the right time of year.' },
   { icon: ShieldCheck, title: 'Protect', text: 'Tree guards, watering rounds and caretakers through the hardest first two summers.' },
   { icon: BadgeCheck, title: 'Prove', text: 'Photo updates and survival checks so every donor can see their tree is alive.' },
-  { icon: HandCoins, title: 'Prosper', text: 'Fruit, fodder and shade that add value for the families living beside the trees.' },
 ];
 
 const landscapes = [
@@ -73,7 +79,6 @@ export default function Solutions() {
       />
       <SectionNav group={GROUP} activeSlug={slug} />
 
-      {/* Our Pillars */}
       <Section id="our-pillars">
         <SectionHeading
           eyebrow="Our Pillars"
@@ -84,7 +89,7 @@ export default function Solutions() {
         <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p, i) => (
             <div key={p.title} className="relative">
-              <span aria-hidden="true" className="absolute -top-4 end-4 z-10 font-headline text-5xl font-bold text-secondary/25">
+              <span aria-hidden="true" className="absolute -top-4 inset-e-4 z-10 font-headline text-5xl font-bold text-secondary/25">
                 0{i + 1}
               </span>
               <IconCard {...p} />
@@ -93,7 +98,6 @@ export default function Solutions() {
         </RevealGroup>
       </Section>
 
-      {/* Across Landscapes */}
       <Section id="across-landscapes" tone="soft">
         <SectionHeading
           eyebrow="Across Landscapes"
@@ -106,7 +110,6 @@ export default function Solutions() {
         </RevealGroup>
       </Section>
 
-      {/* Green Gram */}
       <Section id="green-gram">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
@@ -137,7 +140,7 @@ export default function Solutions() {
           </div>
 
           <Reveal className="mx-auto w-full max-w-sm">
-            <div className="rounded-[2rem] border-8 border-[#062B20] bg-surface shadow-2xl">
+            <div className="rounded-4xl border-8 border-[#062B20] bg-surface shadow-2xl">
               <div className="flex items-center gap-3 border-b border-outline-variant px-4 py-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-on-primary">
                   <Sprout className="h-4 w-4" aria-hidden="true" />
@@ -149,7 +152,7 @@ export default function Solutions() {
               </div>
               {feed.map((post) => (
                 <article key={post.when} className="border-b border-outline-variant last:border-b-0">
-                  <img src={pkImg(post.image, 600)} alt={post.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img src={pkImg(post.image, 600)} alt={post.alt} loading="lazy" className="aspect-4/3 w-full object-cover" />
                   <div className="flex flex-col gap-1.5 p-4">
                     <div className="flex items-center gap-3 text-primary">
                       <Heart className="h-4 w-4" aria-hidden="true" />
@@ -165,7 +168,6 @@ export default function Solutions() {
         </div>
       </Section>
 
-      {/* Impact Areas */}
       <Section id="impact-areas" tone="dark">
         <SectionHeading
           dark
@@ -179,7 +181,6 @@ export default function Solutions() {
         </RevealGroup>
       </Section>
 
-      {/* Blockchain */}
       <Section id="blockchain" tone="soft">
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
@@ -210,7 +211,6 @@ export default function Solutions() {
             <div className="mb-5 flex items-center gap-2 font-label text-xs font-bold uppercase tracking-wider text-secondary">
               <Link2 className="h-4 w-4" aria-hidden="true" /> Ledger record
             </div>
-            {/* TODO(content): example record for illustration only. */}
             <dl className="flex flex-col gap-3">
               {[
                 ['Tree ID', 'TREE-2026-00451'],

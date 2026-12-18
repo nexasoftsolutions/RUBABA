@@ -1,15 +1,26 @@
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
 import { useLocation, Link } from 'react-router';
 import { Award, Leaf, Newspaper, Trophy, Medal, Star } from 'lucide-react';
 import LandingPage from '../pages/LandingPage';
 import Footer from './Footer';
-import { ABOUT_MORE_GROUP as GROUP } from '../data/navMenu';
+import { routePaths } from '../data/navMenu';
 import { PK, pkImg } from '../data/pakistanImages';
 import { useRouteId } from '../hooks/useRouteId';
-import {
-  PageHero, SectionNav, Section, SectionHeading, ImageCard,
-  RevealGroup, RevealItem, Reveal, GoTopButton,
-} from './sections/PageKit';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
+
+const GROUP = {
+  title: 'About',
+  base: 'about',
+  items: [
+    { label: 'Our Journey', slug: 'our-journey' },
+    { label: 'Our Team', slug: 'our-team' },
+    { label: 'Awards & Recognitions', slug: 'awards' },
+    { label: 'Media Spotlight', slug: 'media' },
+    { label: 'Gallery', slug: 'gallery' },
+  ],
+};
+
+export const ABOUT_MORE_PATHS = routePaths(GROUP);
 
 // TODO(content): sample content — replace with verified RUBABA details before launch.
 const journey = [

@@ -5,7 +5,9 @@ import { useRouteId } from '../hooks/useRouteId';
 import Footer from '../Components/Footer';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router';
-import { SOLUTIONS_GROUP, TECHNOLOGY_GROUP, navPath } from '../data/navMenu';
+import { navPath } from '../data/navMenu';
+import { SOLUTIONS_GROUP } from '../Components/Solutions';
+import { TECHNOLOGY_GROUP } from '../Components/Technology';
 
 const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };
 const fadeIn   = { hidden: { opacity: 0 },           show: { opacity: 1,       transition: { duration: 0.5,  ease: 'easeOut' } } };

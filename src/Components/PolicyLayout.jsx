@@ -1,5 +1,5 @@
-import Footer from './Footer';
 import LandingPage from '../pages/LandingPage';
+import Footer from './Footer';
 
 export default function PolicyLayout({ title, intro, sections }) {
   return (
