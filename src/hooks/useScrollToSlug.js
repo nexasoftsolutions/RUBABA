@@ -1,9 +1,5 @@
 import { useLayoutEffect } from 'react';
 
-// Scrolls to the section whose id equals `slug`, below the sticky header and section nav.
-// App.jsx resets scroll to the top in its own layout effect, which runs after this
-// one. Queuing a microtask lets us scroll after that reset but before the browser
-// paints, so App.jsx does not need to know about these pages.
 export function useScrollToSlug(slug) {
   useLayoutEffect(() => {
     let cancelled = false;

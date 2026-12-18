@@ -1,12 +1,14 @@
-import { MapPin, Briefcase, Clock, ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
-import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
 import { useLocation, Link } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
 import LandingPage from '../pages/LandingPage';
 import { routePaths } from '../data/navMenu';
-import { useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { useForm } from 'react-hook-form';
+import { supabase } from '../lib/supaBaseClient';
 import Footer from './Footer';
 
 const GROUP = {
@@ -15,11 +17,10 @@ const GROUP = {
   items: [
     { label: 'Ways to Engage', slug: 'ways-to-engage' },
     { label: 'Blog', slug: 'blog' },
-    { label: 'Careers', slug: 'careers' },
     { label: 'Start Here', slug: 'start-here' },
-    { label: 'Contact Us', slug: 'contact-us' },
     { label: 'Start a Campaign', slug: 'start-campaign' },
     { label: 'Testimonials', slug: 'testimonials' },
+    { label: 'Contact Us', slug: 'contact-us' },
   ],
 };
 
@@ -28,20 +29,16 @@ export const ENGAGE_MORE_PATHS = routePaths(GROUP);
 const ways = [
   { icon: Gift, title: 'Plant or Gift a Tree', image: PK.punjabLoneTree, alt: 'A young tree standing in a Punjab field', text: 'Mark a birthday, Eid, a wedding or a loved one’s memory with a tree planted in their name — certificate included.', cta: 'Plant a Tree', to: 'donate' },
   { icon: Users, title: 'Volunteer With Us', image: PK.peopleOnHill, alt: 'Volunteers standing together on a hillside', text: 'Join weekend planting drives, watering rounds, nursery days and awareness events in your own Union Council.', cta: 'Apply to Volunteer', to: '/volunteer' },
-  { icon: Briefcase, title: 'Build a Career', image: PK.lahoreGreenBuilding, alt: 'Green trees around a building in Lahore', text: 'Work full-time on climate action across field operations, technology, research and community work.', cta: 'See Open Roles', to: '/engage/careers' },
-  { icon: GraduationCap, title: 'Intern With Us', image: PK.twoVolunteers, alt: 'Two young people standing together outdoors', text: 'Students get real project experience in research, design, data and communications — with a certificate at the end.', cta: 'Ask About Internships', to: '/engage/contact-us' },
   { icon: Wheat, title: 'Partner as a Farmer', image: PK.farmerKneeling, alt: 'A farmer kneeling among young green plants', text: 'Grow fruit and boundary trees on your land with free saplings and support — extra income without losing crop space.', cta: 'Register Your Land', to: '/engage/contact-us' },
   { icon: Megaphone, title: 'Run a Campaign', image: PK.peopleInPark, alt: 'People walking through a green park', text: 'Bring your school, college, office or mohalla together for a green drive with a shared tree target.', cta: 'Start a Campaign', to: '/engage/start-campaign' },
   { icon: HandCoins, title: 'Fundraise for Trees', image: PK.villageFields, alt: 'Village houses beside green fields', text: 'Set up your own green fundraiser and invite friends and family to help you reach a tree goal.', cta: 'Start Fundraising', to: '/engage/contact-us' },
 ];
 
-// TODO(content): sample content — replace with real posts and openings before launch.
 const posts = [
   { title: 'Why Neem is the Best Street Tree for Punjab Summers', image: PK.punjabLoneTree, alt: 'A lone tree in a Punjab field', tag: 'Guides', text: '12 Dec 2026 · 5 min read' },
   { title: 'What Happens to Your Sapling After Pledge Day', image: PK.farmerKneeling, alt: 'A farmer kneeling among young plants', tag: 'Behind the scenes', text: '28 Nov 2026 · 4 min read' },
   { title: 'Replanting the Riverbanks After the Floods', image: PK.floodedField, alt: 'Trees standing in a flooded field', tag: 'Field stories', text: '9 Nov 2026 · 6 min read' },
   { title: 'Five Fruit Trees You Can Gift This Eid', image: PK.datePalms, alt: 'Date palm trees', tag: 'Gifting', text: '21 Oct 2026 · 3 min read' },
-  { title: 'How Students in Multan Planted a Mini-Forest', image: PK.boysCornField, alt: 'Two boys sitting beside crops', tag: 'Schools', text: '2 Oct 2026 · 4 min read' },
   { title: 'Bees, Birds and Beri: Planting for Wildlife', image: PK.beekeeper, alt: 'A beekeeper inspecting a hive', tag: 'Biodiversity', text: '15 Sep 2026 · 5 min read' },
 ];
 
@@ -80,6 +77,14 @@ const testimonials = [
   },
 ];
 
+const contactReasons = [
+  'I have a general enquiry',
+  'CSR & Corporate Partnership',
+  'Plant Trees / Individual Contribution',
+  'Volunteering & Events',
+  'Media & Press',
+];
+
 function RaisedHandIcon() {
   return (
     <svg
@@ -104,30 +109,47 @@ export default function EngageMore() {
   // Mounted on static routes (/engage/blog …), so read the slug from the path.
   const slug = useLocation().pathname.split('/')[2];
   const routeId = useRouteId();
-  const [formData, setFormData] = useState({
-    fullName: '',
-    city: '',
-    email: '',
-    phone: '',
-    organisation: '',
-    reason: 'I have a general enquiry',
-    message: '',
-    isRobotChecked: false,
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    mode: 'onBlur',
+    defaultValues: {
+      full_name: '',
+      city: '',
+      email: '',
+      phone: '',
+      organization: '',
+      reason: contactReasons[0],
+      message: '',
+      humanVerification: false,
+    },
   });
   useScrollToSlug(slug);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((previous) => ({ ...previous, [name]: value }));
-  };
+  const contactMutation = useMutation({
+    mutationFn: async (submission) => {
+      const { error } = await supabase
+        .from('contact_submissions')
+        .insert(submission);
+      if (error) throw error;
+    },
+    onSuccess: () => reset(),
+    onError: (error) => console.error('Contact form submission failed:', error),
+  });
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    if (!formData.isRobotChecked) {
-      alert('Please verify that you are not a robot.');
-      return;
-    }
-    console.log('Submitted Contact Form:', formData);
+  const onContactSubmit = (values) => {
+    contactMutation.mutate({
+      full_name: values.full_name.trim(),
+      city: values.city.trim(),
+      email: values.email.trim().toLowerCase(),
+      phone: `+92 ${values.phone.trim()}`,
+      organization: values.organization.trim() || null,
+      reason: values.reason,
+      message: values.message.trim() || null,
+    });
   };
 
   const scrollToTop = () => {
@@ -214,38 +236,6 @@ export default function EngageMore() {
         </RevealGroup>
       </Section>
 
-      <Section id="careers" tone="soft">
-        <SectionHeading eyebrow="Careers" title="Grow Your Career" highlight="With Us." text="Join a team that plants, protects and proves trees across Pakistan." />
-        <RevealGroup className="mb-10 grid gap-5 md:grid-cols-3">
-          {perks.map((p) => <IconCard key={p.title} {...p} />)}
-        </RevealGroup>
-        <RevealGroup as="ul" className="flex flex-col gap-3">
-          {jobs.map((j) => (
-            <RevealItem
-              as="li"
-              key={j.title}
-              className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-lowest p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div>
-                <h3 className="flex items-center gap-2 font-headline text-base font-bold text-primary">
-                  <Briefcase className="h-4 w-4 text-secondary" aria-hidden="true" /> {j.title}
-                </h3>
-                <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-body text-sm text-on-surface-variant">
-                  <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{j.place}</span>
-                  <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{j.type}</span>
-                </p>
-              </div>
-              <a
-                href={`mailto:barakat006@yahoo.com?subject=${encodeURIComponent(`Application: ${j.title}`)}`}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 font-label text-sm font-semibold text-on-primary hover:bg-primary-hover"
-              >
-                Apply <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </Section>
-
       <Section id="start-here" tone="dark">
         <SectionHeading dark align="center" eyebrow="Start Here" title="Your First Tree in" highlight="Three Steps." text="It takes less than two minutes." />
         <RevealGroup className="grid gap-5 md:grid-cols-3">
@@ -273,178 +263,6 @@ export default function EngageMore() {
           </div>
         </Reveal>
       </Section>
-
-      <section
-        id="contact-us"
-        className="w-full bg-[#0D663E] px-5 py-12 font-sans text-white sm:px-8 sm:py-16 md:px-12 lg:px-16 lg:py-24"
-      >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-12">
-          <div className="flex flex-col justify-between lg:col-span-5">
-            <div>
-              <h2 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[54px]">
-                Get in Touch
-              </h2>
-              <p className="mt-4 max-w-md text-sm leading-[1.6] text-white/95 sm:mt-5 sm:text-base lg:text-[17px]">
-                Have a question or an idea? Let’s talk about how we can grow a
-                greener planet together.
-              </p>
-            </div>
-            <hr className="my-8 max-w-md border-t border-white/25 sm:my-10 lg:my-11" />
-            <div className="space-y-7 sm:space-y-8">
-              <div>
-                <p className="text-xs font-semibold tracking-wide text-white">
-                  Tree Helpline
-                </p>
-                <a
-                  href="tel:+923004281043"
-                  className="mt-1 block text-2xl font-medium tracking-tight text-white transition-colors hover:text-white/85 sm:text-[28px] lg:text-[31px]"
-                >
-                  +92 300 4281043
-                </a>
-                <p className="mt-1 text-xs text-white/85 sm:text-[13px]">
-                  09.00 AM to 6.00 PM PKT (Monday to Saturday)
-                </p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold tracking-wide text-white">
-                  Email Us
-                </p>
-                <a
-                  href="mailto:barakat006@yahoo.com"
-                  className="mt-1 block break-all text-lg font-normal text-white underline-offset-4 hover:underline sm:text-xl lg:text-[22px]"
-                >
-                  barakat006@yahoo.com
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="w-full lg:col-span-7">
-            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
-                  Full Name <span aria-hidden="true">*</span>
-                  <input
-                    name="fullName"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    value={formData.fullName}
-                    onChange={handleChange}
-                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
-                  />
-                </label>
-                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
-                  City <span aria-hidden="true">*</span>
-                  <input
-                    name="city"
-                    type="text"
-                    autoComplete="address-level2"
-                    required
-                    value={formData.city}
-                    onChange={handleChange}
-                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
-                  />
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
-                  Email ID <span aria-hidden="true">*</span>
-                  <input
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
-                  />
-                </label>
-                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
-                  Phone Number <span aria-hidden="true">*</span>
-                  <span className="mt-2 flex h-11 overflow-hidden rounded-md bg-white focus-within:ring-2 focus-within:ring-white/60 sm:h-12">
-                    <span className="flex shrink-0 items-center border-r border-gray-200 bg-[#EAEAEA] px-3 text-xs font-medium text-gray-800 sm:text-sm">
-                      +92
-                    </span>
-                    <input
-                      name="phone"
-                      type="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="h-full w-full bg-white px-3 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none"
-                    />
-                  </span>
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
-                  Organisation Name
-                  <input
-                    name="organisation"
-                    type="text"
-                    value={formData.organisation}
-                    onChange={handleChange}
-                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
-                  />
-                </label>
-                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
-                  Reason to Contact <span aria-hidden="true">*</span>
-                  <select
-                    name="reason"
-                    required
-                    value={formData.reason}
-                    onChange={handleChange}
-                    className="mt-2 h-11 w-full cursor-pointer rounded-md bg-white px-3.5 text-xs font-normal normal-case tracking-normal text-gray-800 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12 sm:text-sm"
-                  >
-                    <option>I have a general enquiry</option>
-                    <option>CSR &amp; Corporate Partnership</option>
-                    <option>Plant Trees / Individual Contribution</option>
-                    <option>Volunteering &amp; Events</option>
-                    <option>Media &amp; Press</option>
-                  </select>
-                </label>
-              </div>
-
-              <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
-                Your Message
-                <textarea
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="mt-2 w-full resize-y rounded-md bg-white p-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60"
-                />
-              </label>
-
-              <label className="inline-flex min-h-11 items-center gap-3 rounded-md border border-white/40 bg-white px-4 text-sm text-gray-900">
-                <input
-                  type="checkbox"
-                  checked={formData.isRobotChecked}
-                  onChange={(event) =>
-                    setFormData((previous) => ({
-                      ...previous,
-                      isRobotChecked: event.target.checked,
-                    }))
-                  }
-                  className="h-5 w-5 accent-[#0D663E]"
-                />
-                I’m not a robot
-              </label>
-
-              <button
-                type="submit"
-                className="h-12 w-full rounded-full bg-[#09150E] text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#050C08] focus:outline-none focus:ring-2 focus:ring-white/50 sm:text-sm"
-              >
-                Submit
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
 
       <Section id="start-campaign" tone="soft">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
@@ -509,6 +327,200 @@ export default function EngageMore() {
           ))}
         </RevealGroup>
       </Section>
+
+      <section
+        id="contact-us"
+        className="w-full bg-[#0D663E] px-5 py-12 font-sans text-white sm:px-8 sm:py-16 md:px-12 lg:px-16 lg:py-24"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-12">
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <h2 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[54px]">
+                Get in Touch
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-[1.6] text-white/95 sm:mt-5 sm:text-base lg:text-[17px]">
+                Have a question or an idea? Let’s talk about how we can grow a
+                greener planet together.
+              </p>
+            </div>
+            <hr className="my-8 max-w-md border-t border-white/25 sm:my-10 lg:my-11" />
+            <div className="space-y-7 sm:space-y-8">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-white">
+                  Tree Helpline
+                </p>
+                <a
+                  href="tel:+923004281043"
+                  className="mt-1 block text-2xl font-medium tracking-tight text-white transition-colors hover:text-white/85 sm:text-[28px] lg:text-[31px]"
+                >
+                  +92 300 4281043
+                </a>
+                <p className="mt-1 text-xs text-white/85 sm:text-[13px]">
+                  09.00 AM to 6.00 PM PKT (Monday to Saturday)
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-white">
+                  Email Us
+                </p>
+                <a
+                  href="mailto:barakat006@yahoo.com"
+                  className="mt-1 block break-all text-lg font-normal text-white underline-offset-4 hover:underline sm:text-xl lg:text-[22px]"
+                >
+                  barakat006@yahoo.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="w-full lg:col-span-7">
+            <form onSubmit={handleSubmit(onContactSubmit)} className="space-y-5 sm:space-y-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Full Name <span aria-hidden="true">*</span>
+                  <input
+                    {...register('full_name', {
+                      required: 'Enter your full name.',
+                      minLength: { value: 2, message: 'Name must be at least 2 characters.' },
+                      maxLength: { value: 120, message: 'Name must be 120 characters or fewer.' },
+                    })}
+                    type="text"
+                    autoComplete="name"
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
+                    aria-invalid={Boolean(errors.full_name)}
+                  />
+                  {errors.full_name && <span className="mt-1 block text-xs font-medium normal-case text-red-100" role="alert">{errors.full_name.message}</span>}
+                </label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  City <span aria-hidden="true">*</span>
+                  <input
+                    {...register('city', {
+                      required: 'Enter your city.',
+                      minLength: { value: 2, message: 'City must be at least 2 characters.' },
+                      maxLength: { value: 120, message: 'City must be 120 characters or fewer.' },
+                    })}
+                    type="text"
+                    autoComplete="address-level2"
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
+                    aria-invalid={Boolean(errors.city)}
+                  />
+                  {errors.city && <span className="mt-1 block text-xs font-medium normal-case text-red-100" role="alert">{errors.city.message}</span>}
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Email ID <span aria-hidden="true">*</span>
+                  <input
+                    {...register('email', {
+                      required: 'Enter your email address.',
+                      maxLength: { value: 254, message: 'Email must be 254 characters or fewer.' },
+                      pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Enter a valid email address.' },
+                    })}
+                    type="email"
+                    autoComplete="email"
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
+                    aria-invalid={Boolean(errors.email)}
+                  />
+                  {errors.email && <span className="mt-1 block text-xs font-medium normal-case text-red-100" role="alert">{errors.email.message}</span>}
+                </label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Phone Number <span aria-hidden="true">*</span>
+                  <span className="mt-2 flex h-11 overflow-hidden rounded-md bg-white focus-within:ring-2 focus-within:ring-white/60 sm:h-12">
+                    <span className="flex shrink-0 items-center border-r border-gray-200 bg-[#EAEAEA] px-3 text-xs font-medium text-gray-800 sm:text-sm">
+                      +92
+                    </span>
+                    <input
+                      {...register('phone', {
+                        required: 'Enter your phone number.',
+                        pattern: {
+                            value: /^(?=(?:.*\d){7,})[0-9\s()-]{7,20}$/,
+                          message: 'Enter a valid phone number.',
+                        },
+                      })}
+                      type="tel"
+                      autoComplete="tel"
+                      className="h-full w-full bg-white px-3 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none"
+                      aria-invalid={Boolean(errors.phone)}
+                    />
+                  </span>
+                  {errors.phone && <span className="mt-1 block text-xs font-medium normal-case text-red-100" role="alert">{errors.phone.message}</span>}
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Organisation Name
+                  <input
+                    {...register('organization', {
+                      maxLength: { value: 160, message: 'Organisation must be 160 characters or fewer.' },
+                    })}
+                    type="text"
+                    className="mt-2 h-11 w-full rounded-md bg-white px-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12"
+                    aria-invalid={Boolean(errors.organization)}
+                  />
+                  {errors.organization && <span className="mt-1 block text-xs font-medium normal-case text-red-100" role="alert">{errors.organization.message}</span>}
+                </label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                  Reason to Contact <span aria-hidden="true">*</span>
+                  <select
+                    {...register('reason', { required: 'Select a reason for contacting us.' })}
+                    className="mt-2 h-11 w-full cursor-pointer rounded-md bg-white px-3.5 text-xs font-normal normal-case tracking-normal text-gray-800 focus:outline-none focus:ring-2 focus:ring-white/60 sm:h-12 sm:text-sm"
+                    aria-invalid={Boolean(errors.reason)}
+                  >
+                    {contactReasons.map((reason) => <option key={reason} value={reason}>{reason}</option>)}
+                  </select>
+                  {errors.reason && <span className="mt-1 block text-xs font-medium normal-case text-red-100" role="alert">{errors.reason.message}</span>}
+                </label>
+              </div>
+
+              <label className="block text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+                Your Message
+                <textarea
+                  {...register('message', {
+                    maxLength: { value: 2000, message: 'Message must be 2,000 characters or fewer.' },
+                  })}
+                  rows={4}
+                  className="mt-2 w-full resize-y rounded-md bg-white p-3.5 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/60"
+                  aria-invalid={Boolean(errors.message)}
+                />
+                {errors.message && <span className="mt-1 block text-xs font-medium normal-case text-red-100" role="alert">{errors.message.message}</span>}
+              </label>
+
+              <label className="inline-flex min-h-11 items-center gap-3 rounded-md border border-white/40 bg-white px-4 text-sm text-gray-900">
+                <input
+                  {...register('humanVerification', {
+                    validate: (checked) => checked || 'Please confirm this checkbox before submitting.',
+                  })}
+                  type="checkbox"
+                  className="h-5 w-5 accent-[#0D663E]"
+                />
+                I’m not a robot
+              </label>
+              {errors.humanVerification && <p className="-mt-3 text-xs font-medium text-red-100" role="alert">{errors.humanVerification.message}</p>}
+
+              {contactMutation.isError && (
+                <p className="text-sm font-medium text-red-100" role="alert">
+                  We couldn’t send your message. Please try again.
+                </p>
+              )}
+              {contactMutation.isSuccess && (
+                <p className="rounded-md bg-white/10 p-3 text-sm font-medium text-white" role="status">
+                  Thank you for contacting us. Your message has been received.
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={contactMutation.isPending}
+                className="h-12 w-full rounded-full bg-[#09150E] text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#050C08] focus:outline-none focus:ring-2 focus:ring-white/50 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+              >
+                {contactMutation.isPending ? 'Submitting…' : 'Submit'}
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
 
       <GoTopButton />
       <Footer />

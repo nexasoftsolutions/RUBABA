@@ -1,5 +1,5 @@
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
-import { Award, BadgeCheck, Bird, Droplets, HandCoins, Leaf, Newspaper, Sprout, Star, Trophy, Wind} from 'lucide-react';
+import { Award, BadgeCheck, Bird, Droplets, HandCoins, Leaf, Newspaper, Sprout, Star, Trophy, Wind } from 'lucide-react';
 import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
@@ -27,13 +27,13 @@ const GROUP = {
 export const ABOUT_MORE_PATHS = routePaths(GROUP);
 
 const pillars = [
-  { title: 'Plant', image: 'photo-1592150621744-aca64f48394a', icon: Sprout },
-  { title: 'Water', image: 'photo-1506744038136-46273834b3fb', icon: Droplets },
-  { title: 'Soil', image: 'photo-1464226184884-fa280b87c399', icon: Leaf },
-  { title: 'Biodiversity', image: 'photo-1444464666168-49d633b86797', icon: Bird },
-  { title: 'Livelihoods', image: 'photo-1595855759920-86582396756a', icon: HandCoins },
-  { title: 'Clean Energy\n& Climate', image: 'photo-1466611653911-95081537e5b7', icon: Wind },
-  { title: 'Monitor &\nMeasure', image: 'photo-1551288049-bebda4e38f71', icon: BadgeCheck },
+  { title: 'Plant', image: '1592150621744-aca64f48394a', icon: Sprout },
+  { title: 'Water', image: '1506744038136-46273834b3fb', icon: Droplets },
+  { title: 'Soil', image: '1464226184884-fa280b87c399', icon: Leaf },
+  { title: 'Biodiversity', image: '1444464666168-49d633b86797', icon: Bird },
+  { title: 'Livelihoods', image: '1595855759920-86582396756a', icon: HandCoins },
+  { title: 'Clean Energy\n& Climate', image: '1466611653911-95081537e5b7', icon: Wind },
+  { title: 'Monitor &\nMeasure', image: '1551288049-bebda4e38f71', icon: BadgeCheck },
 ];
 
 const futureGoals = [
@@ -51,10 +51,8 @@ const impactStats = [
 
 const journey = [
   { year: '2020', title: 'First Union Council partnership', text: 'Local councillors join in and give us space for a small community nursery.' },
-  { year: '2021', title: 'Schools come on board', text: '40 schools adopt a "one class, one tree" programme across three districts.' },
   { year: '2022', title: 'Flood recovery drive', text: 'After the floods, volunteers replant riverbank belts in South Punjab.' },
-  { year: '2024', title: 'Going digital', text: 'Online pledges, digital certificates and photo updates launch.' },
-  { year: '2026', title: 'Monsoon Drive 2026', text: 'Our largest season yet, reaching Union Councils across all of Punjab.' },
+  { year: '2026', title: 'Going digital', text: 'Online pledges, digital certificates and photo updates launch.' },
 ];
 
 const team = [
