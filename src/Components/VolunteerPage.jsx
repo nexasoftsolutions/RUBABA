@@ -31,7 +31,6 @@ const faqs = [
 
 const MIN_VOLUNTEER_AGE = 12;
 
-// Latest allowed date of birth (YYYY-MM-DD, local time) for the minimum age.
 const maxBirthDate = (() => {
   const d = new Date();
   d.setFullYear(d.getFullYear() - MIN_VOLUNTEER_AGE);
@@ -78,7 +77,7 @@ export default function VolunteerPage() {
     onSuccess: () => {
       reset();
       setSuccessMessage(
-        "Thank you for applying. The Sabz Civic team will be in touch.",
+        "Thank you for applying. The RUBABA team will be in touch.",
       );
     },
   });

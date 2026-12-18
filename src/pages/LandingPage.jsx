@@ -5,6 +5,7 @@ import { SOLUTIONS_GROUP } from '../Components/Solutions';
 import { supabase  } from '../lib/supaBaseClient';
 import { Link, useLocation } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
+import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
 import { navPath } from '../data/navMenu';
 import Footer from '../Components/Footer';
 import { motion } from 'framer-motion';
@@ -252,8 +253,7 @@ const TRANSLATIONS = {
 };
 
 export default function HomePage({ headerOnly = false, children }) {
-  const [donatedTreeCount, setDonatedTreeCount] = useState(null);
-  const [treeCountError, setTreeCountError] = useState('');
+  const { donatedTreeCount, treeCountError } = usePublicDonatedTreeCount(!headerOnly);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [ucCount, setUcCount] = useState(0);
   const [lang, setLang] = useState('en');
@@ -264,9 +264,6 @@ export default function HomePage({ headerOnly = false, children }) {
   const id = useRouteId();
   const location = useLocation();
 
-  // Menu links like "/#faq" land here from any page. App.jsx resets scroll to the
-  // top on route change, so scroll to the section after that (microtask, pre-paint).
-  // Keyed on location.key so clicking the same link again scrolls again.
   useLayoutEffect(() => {
     if (headerOnly || !location.hash) return undefined;
     let cancelled = false;
@@ -305,32 +302,12 @@ export default function HomePage({ headerOnly = false, children }) {
     let isMounted = true;
 
     async function fetchImpactStats() {
-      const [treeCountResult, ucResult] = await Promise.all([
-        supabase.rpc('get_public_donated_tree_count'),
-        supabase
-          .from('union_councils')
-          .select('*', { count: 'exact', head: true })
-          .eq('province', 'Punjab'),
-      ]);
+      const ucResult = await supabase
+        .from('union_councils')
+        .select('id', { count: 'exact', head: true })
+        .eq('province', 'Punjab');
 
       if (!isMounted) return;
-
-      if (treeCountResult.error) {
-        console.error(
-          'Error fetching donated tree total:',
-          treeCountResult.error.message,
-        );
-        setTreeCountError('Tree total is temporarily unavailable.');
-      } else {
-        const total = Number(treeCountResult.data);
-        if (!Number.isSafeInteger(total) || total < 0) {
-          console.error('Supabase returned an invalid donated tree total.');
-          setTreeCountError('Tree total is temporarily unavailable.');
-        } else {
-          setDonatedTreeCount(total);
-          setTreeCountError('');
-        }
-      }
 
       if (ucResult.error) {
         console.error('Error fetching union councils:', ucResult.error.message);
@@ -430,7 +407,7 @@ export default function HomePage({ headerOnly = false, children }) {
             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-on-primary transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary shrink-0"
+            className="inline-flex h-10 w-10 items-center cursor-pointer justify-center rounded-lg border border-white/20 bg-white/10 text-on-primary transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary shrink-0"
           >
             {isMobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

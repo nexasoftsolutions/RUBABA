@@ -1,15 +1,13 @@
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
-import { useLocation, Link } from 'react-router';
-import {
-  Award, BadgeCheck, Bird, Droplets, HandCoins, Leaf, Newspaper, Sprout, Star,
-  Trophy, Medal, Wind,
-} from 'lucide-react';
-import LandingPage from '../pages/LandingPage';
-import Footer from './Footer';
-import { routePaths } from '../data/navMenu';
-import { PK, pkImg } from '../data/pakistanImages';
-import { useRouteId } from '../hooks/useRouteId';
+import { Award, BadgeCheck, Bird, Droplets, HandCoins, Leaf, Newspaper, Sprout, Star, Trophy, Wind} from 'lucide-react';
+import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
+import { PK, pkImg } from '../data/pakistanImages';
+import { useLocation, Link } from 'react-router';
+import { useRouteId } from '../hooks/useRouteId';
+import LandingPage from '../pages/LandingPage';
+import { routePaths } from '../data/navMenu';
+import Footer from './Footer';
 
 const GROUP = {
   title: 'About',
@@ -29,13 +27,13 @@ const GROUP = {
 export const ABOUT_MORE_PATHS = routePaths(GROUP);
 
 const pillars = [
-  { title: 'Plant', image: '1592150621744-aca64f48394a', icon: Sprout },
-  { title: 'Water', image: '1506744038136-46273834b3fb', icon: Droplets },
-  { title: 'Soil', image: '1464226184884-fa280b87c399', icon: Leaf },
-  { title: 'Biodiversity', image: '1444464666168-49d633b86797', icon: Bird },
-  { title: 'Livelihoods', image: '1595855759920-86582396756a', icon: HandCoins },
-  { title: 'Clean Energy\n& Climate', image: '1466611653911-95081537e5b7', icon: Wind },
-  { title: 'Monitor &\nMeasure', image: '1551288049-bebda4e38f71', icon: BadgeCheck },
+  { title: 'Plant', image: 'photo-1592150621744-aca64f48394a', icon: Sprout },
+  { title: 'Water', image: 'photo-1506744038136-46273834b3fb', icon: Droplets },
+  { title: 'Soil', image: 'photo-1464226184884-fa280b87c399', icon: Leaf },
+  { title: 'Biodiversity', image: 'photo-1444464666168-49d633b86797', icon: Bird },
+  { title: 'Livelihoods', image: 'photo-1595855759920-86582396756a', icon: HandCoins },
+  { title: 'Clean Energy\n& Climate', image: 'photo-1466611653911-95081537e5b7', icon: Wind },
+  { title: 'Monitor &\nMeasure', image: 'photo-1551288049-bebda4e38f71', icon: BadgeCheck },
 ];
 
 const futureGoals = [
@@ -46,16 +44,12 @@ const futureGoals = [
 ];
 
 const impactStats = [
-  { value: '14M+', label: 'trees planted' },
-  { value: '100,000+', label: 'people\ninvolved' },
-  { value: '27+', label: 'states & UTs' },
-  { value: '3,000+', label: 'programs\ndelivered' },
+  { value: null, label: 'trees planted', isTreeCount: true },
+  { value: '1', label: 'states & UTs' },
   { value: '100%', label: 'transparency\nfocus' },
 ];
 
-// TODO(content): sample content — replace with verified RUBABA details before launch.
 const journey = [
-  { year: '2019', title: 'A street, a shovel, a Sunday', text: 'Twelve neighbours plant 150 Neem saplings along one road in Lahore.' },
   { year: '2020', title: 'First Union Council partnership', text: 'Local councillors join in and give us space for a small community nursery.' },
   { year: '2021', title: 'Schools come on board', text: '40 schools adopt a "one class, one tree" programme across three districts.' },
   { year: '2022', title: 'Flood recovery drive', text: 'After the floods, volunteers replant riverbank belts in South Punjab.' },
@@ -76,7 +70,6 @@ const team = [
 
 const awards = [
   { icon: Trophy, year: '2025', title: 'Community Climate Action Award', by: 'National Youth Environment Forum' },
-  { icon: Medal, year: '2025', title: 'Best Civic Tech Initiative', by: 'Pakistan Digital Impact Summit' },
   { icon: Star, year: '2024', title: 'Green Schools Partner of the Year', by: 'Punjab Schools Network' },
   { icon: Award, year: '2023', title: 'Flood Recovery Recognition', by: 'District Relief Committee, Rajanpur' },
 ];
@@ -103,9 +96,9 @@ const initials = (name) =>
   name.replace('Dr. ', '').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
 export default function AboutMore() {
-  // Mounted on static routes (/about/our-journey …), so read the slug from the path.
   const slug = useLocation().pathname.split('/')[2];
   const routeId = useRouteId();
+  const { donatedTreeCount, treeCountError } = usePublicDonatedTreeCount();
   useScrollToSlug(slug);
 
   return (
@@ -126,7 +119,6 @@ export default function AboutMore() {
       />
       <SectionNav group={GROUP} activeSlug={slug} />
 
-      {/* Our Approach */}
       <Section id="our-approach" tone="soft">
         <SectionHeading
           eyebrow="Our Approach"
@@ -155,7 +147,6 @@ export default function AboutMore() {
         </RevealGroup>
       </Section>
 
-      {/* Mission & Vision */}
       <Section id="our-mission" tone="dark">
         <SectionHeading
           dark
@@ -194,7 +185,6 @@ export default function AboutMore() {
         </Reveal>
       </Section>
 
-      {/* Future Goals & Impact */}
       <Section id="our-impact" tone="soft">
         <SectionHeading
           eyebrow="Our Impact"
@@ -221,23 +211,35 @@ export default function AboutMore() {
             </Link>
           </Reveal>
           <RevealGroup className="divide-y divide-white/20 overflow-hidden rounded-2xl bg-primary p-6 text-white shadow-sm sm:p-9">
-            {impactStats.map((stat) => (
-              <RevealItem key={stat.label} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
-                <span className="font-headline text-2xl font-bold tracking-tight sm:text-3xl">{stat.value}</span>
-                <span className="whitespace-pre-line text-right font-label text-sm font-semibold text-white/85">{stat.label}</span>
-              </RevealItem>
-            ))}
+            {impactStats.map((stat) => {
+              const value = stat.isTreeCount
+                ? donatedTreeCount === null
+                  ? '—'
+                  : `${donatedTreeCount.toLocaleString()}+`
+                : stat.value;
+
+              return (
+                <RevealItem key={stat.label} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-headline text-2xl font-bold tracking-tight sm:text-3xl">{value}</span>
+                    <span className="whitespace-pre-line text-right font-label text-sm font-semibold text-white/85">{stat.label}</span>
+                  </div>
+                  {stat.isTreeCount && treeCountError && (
+                    <p role="status" className="text-right font-label text-xs text-white/75">{treeCountError}</p>
+                  )}
+                </RevealItem>
+              );
+            })}
           </RevealGroup>
         </div>
       </Section>
 
-      {/* Our Journey */}
       <Section id="our-journey" tone="soft">
         <SectionHeading eyebrow="Our Journey" title="From One Street" highlight="to Every District." text="Small steps that added up." />
         <RevealGroup as="ol" className="relative grid gap-6 border-s-2 border-primary/20 ps-6 md:grid-cols-3 md:border-s-0 md:ps-0">
           {journey.map((step) => (
             <RevealItem as="li" key={step.year} className="relative rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm">
-              <span aria-hidden="true" className="absolute -start-[2.05rem] top-7 h-3.5 w-3.5 rounded-full border-2 border-surface bg-secondary md:hidden" />
+              <span aria-hidden="true" className="absolute inset-s-[-2.05rem] top-7 h-3.5 w-3.5 rounded-full border-2 border-surface bg-secondary md:hidden" />
               <span className="font-headline text-3xl font-bold text-secondary">{step.year}</span>
               <h3 className="mt-2 font-headline text-base font-bold text-primary">{step.title}</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-on-surface-variant">{step.text}</p>
@@ -246,7 +248,6 @@ export default function AboutMore() {
         </RevealGroup>
       </Section>
 
-      {/* Our Team */}
       <Section id="our-team">
         <SectionHeading eyebrow="Our Team" title="The People" highlight="Behind the Saplings." text="Foresters, engineers, organisers and field teams working from Lahore, Multan and Islamabad." />
         <RevealGroup className="grid grid-cols-2 gap-5 md:grid-cols-4">
@@ -262,7 +263,6 @@ export default function AboutMore() {
         </RevealGroup>
       </Section>
 
-      {/* Awards & Recognitions */}
       <Section id="awards" tone="dark">
         <SectionHeading dark eyebrow="Awards & Recognitions" title="Recognised for" highlight="Real Results." />
         <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -277,7 +277,6 @@ export default function AboutMore() {
         </RevealGroup>
       </Section>
 
-      {/* Media Spotlight */}
       <Section id="media">
         <SectionHeading eyebrow="Media Spotlight" title="In the" highlight="News." text="What journalists have said about our drives and volunteers." />
         <RevealGroup className="grid gap-6 md:grid-cols-3">
@@ -292,17 +291,16 @@ export default function AboutMore() {
         </Reveal>
       </Section>
 
-      {/* Gallery */}
       <Section id="gallery" tone="soft">
         <SectionHeading eyebrow="Gallery" title="Green Moments" highlight="Across Pakistan." />
-        <RevealGroup className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+        <RevealGroup className="columns-1 gap-4 sm:columns-2 lg:columns-3 *:mb-4">
           {gallery.map((g, i) => (
             <RevealItem as="figure" key={g.caption} className="group relative break-inside-avoid overflow-hidden rounded-xl">
               <img
                 src={pkImg(g.image, 900)}
                 alt={g.alt}
                 loading="lazy"
-                className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${i % 3 === 0 ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}
+                className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${i % 3 === 0 ? 'aspect-3/4' : 'aspect-4/3'}`}
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#062B20]/90 to-transparent p-4 pt-10 font-label text-sm font-semibold text-white">
                 {g.caption}

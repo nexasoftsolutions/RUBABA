@@ -1,4 +1,4 @@
-import { Camera, ScanEye, CloudRain, Globe, Smartphone, FileText, LayoutDashboard, Map, MessageCircle, Ruler, FileBarChart, BadgeCheck, Mic, BookOpen, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { Camera, ScanEye, CloudRain, Globe, LayoutDashboard, Map, MessageCircle, Ruler, FileBarChart, BadgeCheck, CheckCircle2 } from 'lucide-react';
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
@@ -15,7 +15,6 @@ export const TECHNOLOGY_GROUP = {
     { label: 'Tools & Platforms', slug: 'tools-platforms' },
     { label: 'MRV Framework', slug: 'mrv-framework' },
     { label: 'R&D and Training Hubs', slug: 'training-hubs' },
-    { label: 'Research, Publications & Conferences', slug: 'research' },
   ],
 };
 
@@ -61,13 +60,6 @@ const hubs = [
   { title: 'Multan Hub', image: PK.farmerCrops, alt: 'A farmer among green crops', text: 'Agroforestry trials with farmers on boundary and fruit trees.' },
   { title: 'Bahawalpur Hub', image: PK.datePalms, alt: 'Date palms in a dry landscape', text: 'Drought-tolerant species and water-saving planting for dry lands.' },
   { title: 'Islamabad Hub', image: PK.islamabadAerial, alt: 'Aerial view of Islamabad with hills behind', text: 'Data, mapping and research partnerships with universities.' },
-];
-
-const publications = [
-  { type: 'Report', icon: FileText, year: '2026', title: 'Sapling Survival in Punjab Heatwaves: Two Years of Field Data' },
-  { type: 'Paper', icon: BookOpen, year: '2025', title: 'Native vs Exotic Species for Urban Shade in Lahore' },
-  { type: 'Guide', icon: GraduationCap, year: '2025', title: 'A Union Council Handbook for Community Nurseries' },
-  { type: 'Talk', icon: Mic, year: '2024', title: 'Counting Trees Honestly — Digital MRV for Small Plantations' },
 ];
 
 export default function Technology() {
@@ -166,34 +158,6 @@ export default function Technology() {
         />
         <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {hubs.map((h) => <ImageCard key={h.title} {...h} />)}
-        </RevealGroup>
-      </Section>
-
-      <Section id="research" tone="soft">
-        <SectionHeading
-          eyebrow="Research, Publications & Conferences"
-          title="Sharing What"
-          highlight="We Learn."
-          text="Field reports, papers and talks from our teams and university partners."
-        />
-        <RevealGroup className="grid gap-4 md:grid-cols-2">
-          {publications.map((p) => (
-            <RevealItem
-              as="article"
-              key={p.title}
-              className="group flex gap-4 rounded-xl border border-outline-variant bg-surface-lowest p-5 shadow-sm transition-shadow hover:shadow-lg"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-secondary-container text-on-secondary-container">
-                <p.icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-label text-xs font-bold uppercase tracking-wider text-outline">
-                  {p.type} · {p.year}
-                </p>
-                <h3 className="mt-1 font-headline text-sm font-bold text-primary group-hover:underline sm:text-base">{p.title}</h3>
-              </div>
-            </RevealItem>
-          ))}
         </RevealGroup>
       </Section>
 

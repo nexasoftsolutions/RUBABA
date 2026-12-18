@@ -1,4 +1,4 @@
-import { Sprout, ShieldCheck, BadgeCheck, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves, Camera, Bell, Link2, Fingerprint, Lock, CheckCircle2, Heart, MessageCircle} from 'lucide-react';
+import { Sprout, ShieldCheck, BadgeCheck, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves, Camera, Bell, Link2, CheckCircle2, Heart, MessageCircle} from 'lucide-react';
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
