@@ -2,13 +2,14 @@ import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, 
 import { ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
+import { useMutation } from '@tanstack/react-query';
 import { useLocation, Link } from 'react-router';
+import { supabase } from '../lib/supaBaseClient';
 import { useRouteId } from '../hooks/useRouteId';
 import LandingPage from '../pages/LandingPage';
 import { routePaths } from '../data/navMenu';
-import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { supabase } from '../lib/supaBaseClient';
+import PageSeo from './PageSeo';
 import Footer from './Footer';
 
 const GROUP = {
@@ -25,6 +26,15 @@ const GROUP = {
 };
 
 export const ENGAGE_MORE_PATHS = routePaths(GROUP);
+
+const ENGAGE_SEO = {
+  'ways-to-engage': ['Ways to Engage | RUBABA', 'Discover ways to support tree planting through volunteering, partnerships, campaigns, and donations.'],
+  blog: ['Blog | RUBABA', 'Read updates, guides, and stories about community tree planting and environmental restoration.'],
+  'start-here': ['Start Here | RUBABA', 'Find out how to choose an area, pledge a tree, and follow its planting journey with RUBABA.'],
+  'start-campaign': ['Start a Campaign | RUBABA', 'Bring your school, workplace, or neighbourhood together to support a RUBABA tree planting campaign.'],
+  testimonials: ['Testimonials | RUBABA', 'Hear from donors, volunteers, and students involved in RUBABA tree planting initiatives.'],
+  'contact-us': ['Contact RUBABA', 'Contact RUBABA with questions about tree planting, partnerships, volunteering, or media.'],
+};
 
 const ways = [
   { icon: Gift, title: 'Plant or Gift a Tree', image: PK.punjabLoneTree, alt: 'A young tree standing in a Punjab field', text: 'Mark a birthday, Eid, a wedding or a loved one’s memory with a tree planted in their name — certificate included.', cta: 'Plant a Tree', to: 'donate' },
@@ -109,6 +119,10 @@ export default function EngageMore() {
   // Mounted on static routes (/engage/blog …), so read the slug from the path.
   const slug = useLocation().pathname.split('/')[2];
   const routeId = useRouteId();
+  const [title, description] = ENGAGE_SEO[slug] || [
+    'Engage with RUBABA',
+    'Find ways to participate in RUBABA community tree planting initiatives.',
+  ];
   const {
     register,
     handleSubmit,
@@ -170,6 +184,7 @@ export default function EngageMore() {
 
   return (
     <LandingPage headerOnly>
+      <PageSeo title={title} description={description} noindex={!ENGAGE_SEO[slug]} />
       <PageHero
         eyebrow="Engage"
         title="Don’t just Watch Change."

@@ -1,9 +1,14 @@
 import LandingPage from '../pages/LandingPage';
+import PageSeo from './PageSeo';
 import Footer from './Footer';
 
 export default function PolicyLayout({ title, intro, sections }) {
   return (
     <LandingPage headerOnly>
+      <PageSeo
+        title={`${title} | RUBABA`}
+        description={intro}
+      />
       <main className="w-full flex-1 bg-[#F5F8F5] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <article className="mx-auto max-w-4xl rounded-2xl bg-white px-5 py-8 shadow-sm ring-1 ring-[#DDE8DF] sm:px-8 sm:py-10 lg:px-12 lg:py-14">
           <div className="mb-8 border-b border-[#E1EAE3] pb-7 sm:mb-10 sm:pb-9">

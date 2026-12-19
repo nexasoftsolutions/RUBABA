@@ -1,10 +1,11 @@
 import { Home, CheckCircle2, Copy, Check, Trees, Download, Share2, Loader2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '../lib/supaBaseClient';
-import { useEffect, useRef, useState } from 'react';
 import { toBlob } from 'html-to-image';
+import PageSeo from './PageSeo';
 
 const formatCertificateDate = (value) => {
   if (!value) return 'Unavailable';
@@ -19,8 +20,6 @@ const formatCertificateDate = (value) => {
   });
 };
 
-// After SafePay redirects back, the webhook marks the order "Paid" within a
-// few seconds. Keep checking for this long before showing a "not confirmed" notice.
 const PAYMENT_CONFIRM_WINDOW_MS = 60_000;
 const COMPLETED_STATUSES = ['Paid', 'Confirmed'];
 
@@ -28,13 +27,15 @@ export default function ThankYouPage() {
 
   const location = useLocation();
   const routeId = useRouteId();
-  const stateData = location.state || {};
+
   const certificateRef = useRef(null);
+  const stateData = location.state || {};
   const requestedOrderId = new URLSearchParams(location.search).get('order');
-  const [isDownloading, setIsDownloading] = useState(false);
+  
+  const [copied, setCopied] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
   const [actionError, setActionError] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
   const [confirmWindowOpen, setConfirmWindowOpen] = useState(true);
   const hasRouteOrder = Boolean(stateData.orderId || stateData.dbRecord);
 
@@ -51,7 +52,6 @@ export default function ThankYouPage() {
     enabled: Boolean(requestedOrderId && !hasRouteOrder),
     retry: false,
     gcTime: 0,
-    // Keep checking while the payment is still being confirmed.
     refetchInterval: (query) =>
       query.state.data?.status === 'Pending Payment' && confirmWindowOpen
         ? 3000
@@ -88,12 +88,10 @@ export default function ThankYouPage() {
   });
 
   const certificateOrder = stateData.dbRecord || orderQuery.data;
-  // isLoading (first load only) so the page does not flash on every refresh.
   const orderLoading = orderQuery.isLoading;
   const orderLoadError = orderQuery.error?.message || '';
   const orderStatus = certificateOrder?.status || '';
   const isPendingPayment = orderStatus === 'Pending Payment';
-  // Orders without a status field (free orders passed in route state) count as done.
   const isOrderCompleted =
     !orderStatus || COMPLETED_STATUSES.includes(orderStatus);
   const orderId =
@@ -128,7 +126,6 @@ export default function ThankYouPage() {
   const certificateReady =
     orderId !== 'Unavailable' && !orderLoading && isOrderCompleted;
 
-  // What to show instead of the certificate when it is not available yet.
   let statusPanel = null;
   if (!requestedOrderId && !hasRouteOrder) {
     statusPanel = {
@@ -295,6 +292,11 @@ export default function ThankYouPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Thank You | RUBABA"
+        description="Your RUBABA tree planting order confirmation and certificate."
+        noindex
+      />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">
@@ -403,7 +405,7 @@ export default function ThankYouPage() {
                         <Trees className="w-5 h-5" aria-hidden="true" />
                       </span>
                       <span className="font-headline text-lg sm:text-xl font-bold text-primary">
-                        Sabz Civic
+                        RUBABA
                       </span>
                     </div>
 

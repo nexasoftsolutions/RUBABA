@@ -5,6 +5,7 @@ import { PK, pkImg } from '../data/pakistanImages';
 import { useRouteId } from '../hooks/useRouteId';
 import LandingPage from '../pages/LandingPage';
 import { useParams, Link } from 'react-router';
+import PageSeo from './PageSeo';
 import Footer from './Footer';
 
 export const SOLUTIONS_GROUP = {
@@ -20,6 +21,14 @@ export const SOLUTIONS_GROUP = {
 };
 
 const GROUP = SOLUTIONS_GROUP;
+
+const SOLUTIONS_SEO = {
+  'our-pillars': ['Our Environmental Solutions | RUBABA', 'Learn how RUBABA plants, protects, and verifies trees for lasting environmental benefits.'],
+  'across-landscapes': ['Tree Planting Across Landscapes | RUBABA', 'Explore RUBABA planting approaches for city streets, farms, riverbanks, hills, and dry lands.'],
+  'green-gram': ['Green Gram | RUBABA', 'Learn about RUBABA’s Green Gram initiative and community participation in tree planting.'],
+  'impact-areas': ['Environmental Impact Areas | RUBABA', 'Discover how tree planting can support cleaner air, cooler cities, water security, and biodiversity.'],
+  blockchain: ['Transparent Tree Records | RUBABA', 'Learn how RUBABA records and verifies tree planting for transparent impact tracking.'],
+};
 
 const pillars = [
   { icon: Sprout, title: 'Plant', text: 'Native, climate-ready saplings from local Union Council nurseries, planted at the right time of year.' },
@@ -59,10 +68,15 @@ const chainSteps = [
 export default function Solutions() {
   const { slug } = useParams();
   const routeId = useRouteId();
+  const [title, description] = SOLUTIONS_SEO[slug] || [
+    'RUBABA Environmental Solutions',
+    'Explore RUBABA tree planting and environmental restoration solutions.',
+  ];
   useScrollToSlug(slug);
 
   return (
     <LandingPage headerOnly>
+      <PageSeo title={title} description={description} noindex={!SOLUTIONS_SEO[slug]} />
       <PageHero
         eyebrow="Solutions"
         title="Right Tree. Right Place."

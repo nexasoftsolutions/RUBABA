@@ -4,6 +4,7 @@ import { useRouteId } from '../hooks/useRouteId';
 import { supabase } from '../lib/supaBaseClient';
 import { useQuery } from '@tanstack/react-query';
 import { useState, useMemo } from 'react';
+import PageSeo from './PageSeo';
 import Footer from './Footer';
 
 export default function SelectAreaPage() {
@@ -130,6 +131,11 @@ export default function SelectAreaPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Select Planting Area | RUBABA"
+        description="Choose a district and Union Council for your RUBABA tree planting order."
+        noindex
+      />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">

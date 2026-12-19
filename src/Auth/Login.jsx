@@ -5,6 +5,7 @@ import { supabase } from "../lib/supaBaseClient";
 import { useRouteId } from "../hooks/useRouteId";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import PageSeo from "../Components/PageSeo";
 
 export default function Login() {
 
@@ -71,6 +72,10 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Log in | RUBABA"
+        description="Log in to your RUBABA account to manage your tree donations and planting updates."
+      />
       <header className="lg:hidden sticky top-0 z-20 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
           <Link

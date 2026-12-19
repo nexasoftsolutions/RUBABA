@@ -6,6 +6,7 @@ import { supabase } from "../lib/supaBaseClient";
 import { useEffect, useState } from "react";
 import ProfileMenu from "./ProfileMenu";
 import Footer from "./Footer";
+import PageSeo from "./PageSeo";
 
 const formatOrderTrees = (trees) => {
   if (!Array.isArray(trees) || trees.length === 0) return "Tree donation";
@@ -248,6 +249,11 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="My Dashboard | RUBABA"
+        description="Manage your RUBABA account, tree donations, and planting updates."
+        noindex
+      />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
           <Link

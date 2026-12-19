@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { changeCartItem } from "../store/cartSlice";
 import { useRouteId } from "../hooks/useRouteId";
+import PageSeo from "./PageSeo";
 import Footer from "./Footer";
 
 export default function CartPage() {
@@ -45,6 +46,11 @@ export default function CartPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Your Cart | RUBABA"
+        description="Review your selected trees before choosing a planting area."
+        noindex
+      />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">

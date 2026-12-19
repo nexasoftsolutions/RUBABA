@@ -6,6 +6,7 @@ import { createOrder } from "../lib/createOrder";
 import { clearCart } from "../store/cartSlice";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import PageSeo from "./PageSeo";
 
 export default function SelectDetailsPage() {
 
@@ -102,6 +103,11 @@ export default function SelectDetailsPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Your Details | RUBABA"
+        description="Enter your details to complete your RUBABA tree planting order."
+        noindex
+      />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">

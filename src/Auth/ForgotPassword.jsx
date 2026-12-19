@@ -5,6 +5,7 @@ import { useMutation } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router';
 import { supabase } from '../lib/supaBaseClient';
 import { useRouteId } from '../hooks/useRouteId';
+import PageSeo from '../Components/PageSeo';
 
 
 export default function ForgotPassword() {
@@ -196,6 +197,11 @@ export default function ForgotPassword() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Reset Password | RUBABA"
+        description="Securely reset the password for your RUBABA account."
+        noindex
+      />
       <header className="lg:hidden sticky top-0 z-20 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
           <Link

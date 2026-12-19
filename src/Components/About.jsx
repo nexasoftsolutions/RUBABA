@@ -7,6 +7,7 @@ import { useLocation, Link } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
 import LandingPage from '../pages/LandingPage';
 import { routePaths } from '../data/navMenu';
+import PageSeo from './PageSeo';
 import Footer from './Footer';
 
 const GROUP = {
@@ -25,6 +26,17 @@ const GROUP = {
 };
 
 export const ABOUT_MORE_PATHS = routePaths(GROUP);
+
+const ABOUT_SEO = {
+  'our-approach': ['Our Approach | RUBABA', 'Explore RUBABA’s approach to tree planting, care, verification, and lasting environmental restoration.'],
+  'our-mission': ['Mission & Vision | RUBABA', 'Learn about RUBABA’s mission and vision for community-led, technology-enabled environmental conservation.'],
+  'our-impact': ['Our Impact | RUBABA', 'See RUBABA’s tree planting impact, community goals, and progress toward resilient landscapes.'],
+  'our-journey': ['Our Journey | RUBABA', 'Discover the milestones behind RUBABA’s community tree planting work across Pakistan.'],
+  'our-team': ['Our Team | RUBABA', 'Meet the people coordinating RUBABA’s tree planting, technology, and community partnerships.'],
+  awards: ['Awards & Recognition | RUBABA', 'See the awards and recognition celebrating RUBABA’s community climate action.'],
+  media: ['Media Spotlight | RUBABA', 'Read about RUBABA’s tree planting drives and community work in the media.'],
+  gallery: ['Gallery | RUBABA', 'Explore photos of tree planting, volunteers, and green landscapes across Pakistan.'],
+};
 
 const pillars = [
   { title: 'Plant', image: '1592150621744-aca64f48394a', icon: Sprout },
@@ -97,10 +109,19 @@ export default function AboutMore() {
   const slug = useLocation().pathname.split('/')[2];
   const routeId = useRouteId();
   const { donatedTreeCount, treeCountError } = usePublicDonatedTreeCount();
+  const [title, description] = ABOUT_SEO[slug] || [
+    'About RUBABA',
+    'Learn about RUBABA and its community tree planting work.',
+  ];
   useScrollToSlug(slug);
 
   return (
     <LandingPage headerOnly>
+      <PageSeo
+        title={title}
+        description={description}
+        noindex={!ABOUT_SEO[slug]}
+      />
       <PageHero
         eyebrow="Our Story & Our Approach"
         title="Restoration Begins"

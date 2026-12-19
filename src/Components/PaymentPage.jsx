@@ -9,6 +9,7 @@ import { useRouteId } from "../hooks/useRouteId";
 import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import Footer from "./Footer";
+import PageSeo from "./PageSeo";
 
 const CHECKOUT_HOST =
   import.meta.env.VITE_SAFEPAY_CHECKOUT_HOST || "sandbox.api.getsafepay.com";
@@ -170,6 +171,11 @@ export default function PaymentPage() {
 
   return (
     <div className="min-h-screen w-full min-w-0 overflow-x-clip flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Secure Payment | RUBABA"
+        description="Complete your RUBABA tree planting order through secure checkout."
+        noindex
+      />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">

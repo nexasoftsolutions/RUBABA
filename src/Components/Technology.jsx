@@ -5,6 +5,7 @@ import { PK, pkImg } from '../data/pakistanImages';
 import { useRouteId } from '../hooks/useRouteId';
 import LandingPage from '../pages/LandingPage';
 import { useParams } from 'react-router';
+import PageSeo from './PageSeo';
 import Footer from './Footer';
 
 export const TECHNOLOGY_GROUP = {
@@ -19,6 +20,13 @@ export const TECHNOLOGY_GROUP = {
 };
 
 const GROUP = TECHNOLOGY_GROUP;
+
+const TECHNOLOGY_SEO = {
+  'our-technology': ['Our Technology | RUBABA', 'See how RUBABA uses practical technology to plan planting, track trees, and share verified updates.'],
+  'tools-platforms': ['Tree Planting Tools & Platforms | RUBABA', 'Explore RUBABA’s web app, field tools, public impact map, and digital tree certificates.'],
+  'mrv-framework': ['Monitoring, Reporting & Verification | RUBABA', 'Learn how RUBABA measures, reports, and verifies tree planting and survival.'],
+  'training-hubs': ['Research & Training Hubs | RUBABA', 'Discover RUBABA training hubs supporting urban forestry, agroforestry, and environmental research.'],
+};
 
 const tech = [
   { icon: Camera, title: 'Planting-day Photos', text: 'Every sapling is photographed and logged on the day it is planted.' },
@@ -66,10 +74,15 @@ export default function Technology() {
 
   const { slug } = useParams();
   const routeId = useRouteId();
+  const [title, description] = TECHNOLOGY_SEO[slug] || [
+    'Technology & Research | RUBABA',
+    'Explore RUBABA technology and research supporting tree planting and environmental restoration.',
+  ];
   useScrollToSlug(slug);
 
   return (
     <LandingPage headerOnly>
+      <PageSeo title={title} description={description} noindex={!TECHNOLOGY_SEO[slug]} />
       <PageHero
         eyebrow="Technology & Research"
         title="Science in the Soil,"

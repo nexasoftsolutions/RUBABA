@@ -6,6 +6,7 @@ import { useRouteId } from "../hooks/useRouteId";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useState } from "react";
+import PageSeo from "../Components/PageSeo";
 
 export default function SignUp() {
 
@@ -78,6 +79,10 @@ export default function SignUp() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Sign up | RUBABA"
+        description="Create a RUBABA account to plant trees, manage donations, and follow your impact."
+      />
       <header className="lg:hidden sticky top-0 z-20 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
           <Link

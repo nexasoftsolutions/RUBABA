@@ -1,11 +1,12 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
+import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { TECHNOLOGY_GROUP } from '../Components/Technology';
 import { SOLUTIONS_GROUP } from '../Components/Solutions';
 import { supabase  } from '../lib/supaBaseClient';
 import { Link, useLocation } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
-import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
+import PageSeo from '../Components/PageSeo';
 import { navPath } from '../data/navMenu';
 import Footer from '../Components/Footer';
 import { motion } from 'framer-motion';
@@ -41,7 +42,6 @@ const ENGAGE_MENU_ITEMS = [
   { label: 'Start Here', path: '/engage/start-here' },
 ];
 
-// New menu columns (Solutions, Technology & Research).
 const NEW_MENU_GROUPS = [SOLUTIONS_GROUP, TECHNOLOGY_GROUP];
 
 function NewMenuGroups({ variant, onNavigate }) {
@@ -382,6 +382,11 @@ export default function HomePage({ headerOnly = false, children }) {
         isUrdu ? 'font-urdu' : ''
       }`}
     >
+      {!headerOnly && (
+        <PageSeo
+          description="Plant or sponsor a tree with RUBABA in Rahim Yar Khan. Choose your area, support local planting, and follow your tree’s impact."
+        />
+      )}
       <header className="sticky top-0 z-30 bg-linear-to-r from-[#062B20] via-[#0D3D25] to-[#1B5E20] text-on-primary shadow-md backdrop-blur-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center gap-3 sm:gap-4">
           <Link

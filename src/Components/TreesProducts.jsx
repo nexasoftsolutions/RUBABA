@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import ProfileMenu from "./ProfileMenu";
 import { Link } from "react-router";
 import Footer from "./Footer";
+import PageSeo from "./PageSeo";
 
 const CATEGORIES = [
   { id: "all", label: "All Trees" },
@@ -98,6 +99,10 @@ export default function TreesProducts() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Choose Your Tree | RUBABA"
+        description="Browse available trees and choose one to plant or gift through RUBABA’s community planting program."
+      />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-7xl mx-auto max-[359px]:px-2.5 px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3 max-[359px]:gap-2">
           <Link

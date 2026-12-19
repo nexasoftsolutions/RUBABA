@@ -4,6 +4,7 @@ import { supabase } from "../lib/supaBaseClient";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 import { useState } from "react";
+import PageSeo from "./PageSeo";
 import Footer from "./Footer";
 
 const faqs = [
@@ -97,6 +98,10 @@ export default function VolunteerPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+      <PageSeo
+        title="Volunteer with RUBABA"
+        description="Join RUBABA’s volunteer network and help plant and care for trees in your community."
+      />
       <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface-lowest/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
           <Link to="/" className="flex shrink-0 items-center gap-2.5">
@@ -136,13 +141,13 @@ export default function VolunteerPage() {
               your time, skills, and ideas to make greener neighbourhoods
               possible.
             </p>
-            <a
-              href="#volunteer-application"
+            <Link
+              to="#volunteer-application"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-surface-lowest px-6 py-3 font-semibold text-primary transition-colors hover:bg-primary-container"
             >
               Apply to volunteer
               <ArrowLeft className="h-4 w-4 rotate-180" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
