@@ -1,8 +1,8 @@
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
 import { ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
-import { PK, pkImg } from '../data/pakistanImages';
 import { useMutation } from '@tanstack/react-query';
+import { PK, pkImg } from '../data/pakistanImages';
 import { useLocation, Link } from 'react-router';
 import { supabase } from '../lib/supaBaseClient';
 import { useRouteId } from '../hooks/useRouteId';
@@ -116,7 +116,6 @@ function RaisedHandIcon() {
 }
 
 export default function EngageMore() {
-  // Mounted on static routes (/engage/blog …), so read the slug from the path.
   const slug = useLocation().pathname.split('/')[2];
   const routeId = useRouteId();
   const [title, description] = ENGAGE_SEO[slug] || [

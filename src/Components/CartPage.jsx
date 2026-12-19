@@ -65,7 +65,7 @@ export default function CartPage() {
             <div className="flex items-center gap-2">
               <span className="hidden sm:inline-flex items-center gap-1.5 text-primary font-headline text-sm font-bold">
                 <Trees className="w-4 h-4" aria-hidden="true" />
-                <span>Sabz Civic</span>
+                <span>RUBABA</span>
               </span>
               <span className="hidden sm:inline text-outline-variant">•</span>
               <span className="font-label text-xs sm:text-sm font-semibold text-primary tabular-nums">

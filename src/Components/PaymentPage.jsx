@@ -8,8 +8,8 @@ import { supabase } from "../lib/supaBaseClient";
 import { useRouteId } from "../hooks/useRouteId";
 import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
-import Footer from "./Footer";
 import PageSeo from "./PageSeo";
+import Footer from "./Footer";
 
 const CHECKOUT_HOST =
   import.meta.env.VITE_SAFEPAY_CHECKOUT_HOST || "sandbox.api.getsafepay.com";
@@ -190,7 +190,7 @@ export default function PaymentPage() {
             <div className="min-w-0 flex items-center justify-center gap-2">
               <span className="hidden sm:inline-flex items-center gap-1.5 text-primary font-headline text-sm font-bold">
                 <Trees className="w-4 h-4" aria-hidden="true" />
-                <span>Sabz Civic</span>
+                <span>RUBABA</span>
               </span>
               <span className="hidden sm:inline text-outline-variant">•</span>
               <span className="min-w-0 font-label text-xs sm:text-sm font-semibold text-primary tabular-nums text-center">

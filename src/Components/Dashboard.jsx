@@ -5,8 +5,8 @@ import { useRouteId } from "../hooks/useRouteId";
 import { supabase } from "../lib/supaBaseClient";
 import { useEffect, useState } from "react";
 import ProfileMenu from "./ProfileMenu";
-import Footer from "./Footer";
 import PageSeo from "./PageSeo";
+import Footer from "./Footer";
 
 const formatOrderTrees = (trees) => {
   if (!Array.isArray(trees) || trees.length === 0) return "Tree donation";
@@ -490,7 +490,6 @@ export default function Dashboard() {
                 className="bg-surface-lowest rounded-2xl p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant/50 flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors"
               >
                 <div className="flex flex-col gap-3">
-                  {/* Order ID & Status Pill */}
                   <header className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs sm:text-[13px] font-medium text-primary tabular-nums">
                       {order.order_code}

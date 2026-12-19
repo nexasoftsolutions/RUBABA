@@ -7,13 +7,15 @@ import { useState, useMemo } from 'react';
 import PageSeo from './PageSeo';
 import Footer from './Footer';
 
+const EMPTY_AREAS = [];
+
 export default function SelectAreaPage() {
 
   const routeId = useRouteId();
   const location = useLocation();
 
   const [selectedUcId, setSelectedUcId] = useState('');
-  const [selectedDistrict, setSelectedDistrict] = useState('');
+  const [selectedCity, setSelectedCity] = useState('');
 
   const areasQuery = useQuery({
     queryKey: ['union-councils', 'Punjab'],
@@ -22,23 +24,22 @@ export default function SelectAreaPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('union_councils')
-        .select('id, uc_code, uc_name, tehsil, district, province')
+        .select('id, uc_code, uc_name, tehsil, province')
         .eq('province', 'Punjab');
 
       if (error) throw error;
 
       const rows = (data || [])
         .map((row) => {
-          const district = row.district?.trim();
           const tehsil = row.tehsil?.trim();
           const name = row.uc_name?.trim();
 
-          if (!district || !tehsil || !name) return null;
+          if (!tehsil || !name) return null;
 
           return {
             id: String(row.id),
             code: row.uc_code,
-            district,
+            city: tehsil,
             tehsil,
             name,
           };
@@ -46,14 +47,13 @@ export default function SelectAreaPage() {
         .filter(Boolean)
         .sort(
           (left, right) =>
-            left.district.localeCompare(right.district) ||
-            left.tehsil.localeCompare(right.tehsil) ||
+            left.city.localeCompare(right.city) ||
             left.name.localeCompare(right.name),
         );
 
       if (rows.length === 0) {
         throw new Error(
-          'No district, tehsil, and union council records were found.',
+          'No city and union council records were found.',
         );
       }
 
@@ -61,26 +61,26 @@ export default function SelectAreaPage() {
     },
   });
 
-  const areas = areasQuery.data || [];
-  const districts = useMemo(
-    () => [...new Set(areas.map((area) => area.district))],
+  const areas = areasQuery.data ?? EMPTY_AREAS;
+  const cities = useMemo(
+    () => [...new Set(areas.map((area) => area.city))],
     [areas],
   );
-  const activeDistrict = selectedDistrict || districts[0] || '';
-  const councilsInDistrict = useMemo(
-    () => areas.filter((area) => area.district === activeDistrict),
-    [activeDistrict, areas],
+  const activeCity = selectedCity || cities[0] || '';
+  const councilsInCity = useMemo(
+    () => areas.filter((area) => area.city === activeCity),
+    [activeCity, areas],
   );
   const currentUc =
-    councilsInDistrict.find((area) => area.id === selectedUcId) ||
-    councilsInDistrict[0] ||
+    councilsInCity.find((area) => area.id === selectedUcId) ||
+    councilsInCity[0] ||
     null;
 
   const treeCountQuery = useQuery({
     queryKey: [
       'union-council-tree-count',
       currentUc?.id,
-      currentUc?.district,
+      currentUc?.city,
       currentUc?.name,
       currentUc?.tehsil,
     ],
@@ -113,17 +113,16 @@ export default function SelectAreaPage() {
   const treeCountError = treeCountQuery.error?.message || '';
   const areasError = areasQuery.error?.message || '';
 
-  const handleDistrictChange = (event) => {
-    const district = event.target.value;
-    const firstCouncil = areas.find((area) => area.district === district);
-    setSelectedDistrict(district);
+  const handleCityChange = (event) => {
+    const city = event.target.value;
+    const firstCouncil = areas.find((area) => area.city === city);
+    setSelectedCity(city);
     setSelectedUcId(firstCouncil?.id || '');
   };
 
   const nextStepState = {
     ...location.state,
-    city: currentUc?.district || '',
-    district: currentUc?.district || '',
+    city: currentUc?.city || '',
     tehsil: currentUc?.tehsil || '',
     unionCouncil: currentUc?.name || '',
     unionCouncilCode: currentUc?.code || '',
@@ -133,7 +132,7 @@ export default function SelectAreaPage() {
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
       <PageSeo
         title="Select Planting Area | RUBABA"
-        description="Choose a district and Union Council for your RUBABA tree planting order."
+        description="Choose a city and Union Council for your RUBABA tree planting order."
         noindex
       />
       <header className="sticky top-0 z-30 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
@@ -150,7 +149,7 @@ export default function SelectAreaPage() {
             <div className="flex items-center gap-2">
               <span className="hidden sm:inline-flex items-center gap-1.5 text-primary font-headline text-sm font-bold">
                 <Trees className="w-4 h-4" aria-hidden="true" />
-                <span>Sabz Civic</span>
+                <span>RUBABA</span>
               </span>
               <span className="hidden sm:inline text-outline-variant">•</span>
               <span className="font-label text-xs sm:text-sm font-semibold text-primary tabular-nums">
@@ -189,21 +188,21 @@ export default function SelectAreaPage() {
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5">
             <div className="flex flex-col gap-2">
               <label
-                htmlFor="district-select"
+                htmlFor="city-select"
                 className="font-label text-xs sm:text-sm font-semibold text-on-surface"
               >
-                Select District
+                Select City
               </label>
               <select
-                id="district-select"
-                value={activeDistrict}
-                onChange={handleDistrictChange}
-                disabled={isLoadingAreas || districts.length === 0}
+                id="city-select"
+                value={activeCity}
+                onChange={handleCityChange}
+                disabled={isLoadingAreas || cities.length === 0}
                 className="w-full min-h-13 px-4 py-3 rounded-xl bg-surface border border-outline-variant text-on-surface font-body text-base focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
               >
-                {districts.map((district) => (
-                  <option key={district} value={district}>
-                    {district}
+                {cities.map((city) => (
+                  <option key={city} value={city}>
+                    {city}
                   </option>
                 ))}
               </select>
@@ -220,10 +219,10 @@ export default function SelectAreaPage() {
                 id="uc-select"
                 value={currentUc?.id || ''}
                 onChange={(event) => setSelectedUcId(event.target.value)}
-                disabled={isLoadingAreas || councilsInDistrict.length === 0}
+                disabled={isLoadingAreas || councilsInCity.length === 0}
                 className="w-full min-h-13 px-4 py-3 rounded-xl bg-surface border border-outline-variant text-on-surface font-body text-base focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
               >
-                {councilsInDistrict.map((uc) => (
+                {councilsInCity.map((uc) => (
                   <option key={uc.id} value={uc.id}>
                     {uc.code ? `${uc.code} — ${uc.name}` : uc.name}
                   </option>
@@ -237,7 +236,7 @@ export default function SelectAreaPage() {
                 className={`text-sm ${areasError ? 'text-red-700' : 'text-on-surface-variant'}`}
               >
                 {isLoadingAreas
-                  ? 'Loading districts and union councils...'
+                  ? 'Loading cities and union councils...'
                   : areasError}
               </p>
             )}
@@ -277,8 +276,8 @@ export default function SelectAreaPage() {
                 </p>
                 <p className="font-body text-sm text-on-primary-container text-pretty">
                   {currentUc
-                    ? <>in <span className="font-semibold">{currentUc.name}</span> ({currentUc.tehsil}, {currentUc.district}) this season.</>
-                    : 'Select a district and union council to see planting totals.'}
+                    ? <>in <span className="font-semibold">{currentUc.name}</span> ({currentUc.city}) this season.</>
+                    : 'Select a city and union council to see planting totals.'}
                 </p>
                 {treeCountError && (
                   <p role="alert" className="text-xs text-red-700">
