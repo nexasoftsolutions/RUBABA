@@ -1,4 +1,4 @@
-import { ROUTE_ID_STORAGE_KEY, setRouteId } from '../store/routeIdSlice';
+import { ROUTE_ID_STORAGE_KEY, setRouteId } from '@/store/routeIdSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router';
 import { useEffect } from 'react';

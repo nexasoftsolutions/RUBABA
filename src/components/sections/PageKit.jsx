@@ -1,5 +1,5 @@
-import { pkImg } from '../../data/pakistanImages';
-import { navPath } from '../../data/navMenu';
+import { pkImg } from '@/data/pakistanImages';
+import { navPath } from '@/data/navMenu';
 import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router';
