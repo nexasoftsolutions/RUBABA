@@ -38,3 +38,9 @@ src/lib/supaBaseClient.js,src/lib/supabaseClient.js,moved (case-only rename)
 src/Auth/ForgotPassword.jsx,src/features/auth/ForgotPassword.jsx,moved
 src/Auth/Login.jsx,src/features/auth/Login.jsx,moved
 src/Auth/Signup.jsx,src/features/auth/Signup.jsx,moved
+src/Components/TreesProducts.jsx,src/features/trees/TreesProducts.jsx,moved
+src/Components/CartPage.jsx,src/features/trees/CartPage.jsx,moved
+src/Components/SelectAreaPage.jsx,src/features/trees/SelectAreaPage.jsx,moved
+src/Components/SelectDetailsPage.jsx,src/features/trees/SelectDetailsPage.jsx,moved
+src/Components/PaymentPage.jsx,src/features/trees/PaymentPage.jsx,moved
+src/Components/ThankyouPage.jsx,src/features/trees/ThankyouPage.jsx,moved

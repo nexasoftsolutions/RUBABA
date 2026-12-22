@@ -1,11 +1,11 @@
 import { ArrowLeft, ArrowRight, Trees, MapPin, Sprout, ShieldCheck } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
-import { useRouteId } from '../hooks/useRouteId';
+import { useRouteId } from '@/hooks/useRouteId';
 import { supabase } from '@/lib/supabaseClient';
 import { useQuery } from '@tanstack/react-query';
 import { useState, useMemo } from 'react';
-import PageSeo from './PageSeo';
-import Footer from './Footer';
+import PageSeo from '@/Components/PageSeo';
+import Footer from '@/Components/Footer';
 
 const EMPTY_AREAS = [];
 

@@ -1,14 +1,14 @@
 import { Trees, User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight } from "lucide-react";
-import { changeCartItem, clearCart } from "../store/cartSlice";
+import { changeCartItem, clearCart } from "@/store/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect, useMemo } from "react";
-import { useRouteId } from "../hooks/useRouteId";
+import { useRouteId } from "@/hooks/useRouteId";
 import { supabase } from "@/lib/supabaseClient";
 import { useQuery } from "@tanstack/react-query";
-import ProfileMenu from "./ProfileMenu";
+import ProfileMenu from "@/Components/ProfileMenu";
 import { Link } from "react-router";
-import Footer from "./Footer";
-import PageSeo from "./PageSeo";
+import Footer from "@/Components/Footer";
+import PageSeo from "@/Components/PageSeo";
 
 const CATEGORIES = [
   { id: "all", label: "All Trees" },

@@ -1,12 +1,12 @@
 import { ArrowLeft, ArrowRight, Trees, User, Phone, Heart, MessageSquare, ShieldCheck } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { useRouteId } from "../hooks/useRouteId";
-import { createOrder } from "../lib/createOrder";
-import { clearCart } from "../store/cartSlice";
+import { useRouteId } from "@/hooks/useRouteId";
+import { createOrder } from "@/lib/createOrder";
+import { clearCart } from "@/store/cartSlice";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import PageSeo from "./PageSeo";
+import PageSeo from "@/Components/PageSeo";
 
 export default function SelectDetailsPage() {
 

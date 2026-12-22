@@ -1,10 +1,10 @@
 import { ArrowLeft, ArrowRight, Plus, Minus, Trees } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { changeCartItem } from "../store/cartSlice";
-import { useRouteId } from "../hooks/useRouteId";
-import PageSeo from "./PageSeo";
-import Footer from "./Footer";
+import { changeCartItem } from "@/store/cartSlice";
+import { useRouteId } from "@/hooks/useRouteId";
+import PageSeo from "@/Components/PageSeo";
+import Footer from "@/Components/Footer";
 
 export default function CartPage() {
 
