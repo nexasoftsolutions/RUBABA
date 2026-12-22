@@ -31,3 +31,5 @@ admin:vite.config.js,,removed-duplicate(same plugins as vite.config.js)
 ,src/admin/data/orders.js,new (moved unchanged from admin OrdersPage.jsx)
 ,src/admin/lib/exportOrdersCsv.js,new (moved unchanged from admin OrdersPage.jsx)
 ,.env.example,new (names only)
+server/orderConfirmationEmail.js,api/_lib/emails/orderConfirmationEmail.js,moved
+api/payment-match.js,api/_lib/payment-match.js,moved
