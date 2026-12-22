@@ -44,3 +44,4 @@ src/Components/SelectAreaPage.jsx,src/features/trees/SelectAreaPage.jsx,moved
 src/Components/SelectDetailsPage.jsx,src/features/trees/SelectDetailsPage.jsx,moved
 src/Components/PaymentPage.jsx,src/features/trees/PaymentPage.jsx,moved
 src/Components/ThankyouPage.jsx,src/features/trees/ThankyouPage.jsx,moved
+src/pages/LandingPage.jsx,src/features/home/LandingPage.jsx,moved

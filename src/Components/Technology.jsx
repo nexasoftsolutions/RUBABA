@@ -3,7 +3,7 @@ import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, Rev
 import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
 import { useRouteId } from '../hooks/useRouteId';
-import LandingPage from '../pages/LandingPage';
+import LandingPage from '@/features/home/LandingPage';
 import { useParams } from 'react-router';
 import PageSeo from './PageSeo';
 import Footer from './Footer';

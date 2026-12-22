@@ -6,7 +6,7 @@ import { PK, pkImg } from '../data/pakistanImages';
 import { useLocation, Link } from 'react-router';
 import { supabase } from '@/lib/supabaseClient';
 import { useRouteId } from '../hooks/useRouteId';
-import LandingPage from '../pages/LandingPage';
+import LandingPage from '@/features/home/LandingPage';
 import { routePaths } from '../data/navMenu';
 import { useForm } from 'react-hook-form';
 import PageSeo from './PageSeo';

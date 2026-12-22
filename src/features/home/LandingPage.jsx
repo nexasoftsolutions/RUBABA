@@ -1,14 +1,14 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
-import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
+import { usePublicDonatedTreeCount } from '@/hooks/usePublicDonatedTreeCount';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { TECHNOLOGY_GROUP } from '../Components/Technology';
-import { SOLUTIONS_GROUP } from '../Components/Solutions';
+import { TECHNOLOGY_GROUP } from '@/Components/Technology';
+import { SOLUTIONS_GROUP } from '@/Components/Solutions';
 import { supabase  } from '@/lib/supabaseClient';
 import { Link, useLocation } from 'react-router';
-import { useRouteId } from '../hooks/useRouteId';
-import PageSeo from '../Components/PageSeo';
-import { navPath } from '../data/navMenu';
-import Footer from '../Components/Footer';
+import { useRouteId } from '@/hooks/useRouteId';
+import PageSeo from '@/Components/PageSeo';
+import { navPath } from '@/data/navMenu';
+import Footer from '@/Components/Footer';
 import { motion } from 'framer-motion';
 
 const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };

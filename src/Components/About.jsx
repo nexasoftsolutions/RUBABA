@@ -5,7 +5,7 @@ import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { PK, pkImg } from '../data/pakistanImages';
 import { useLocation, Link } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
-import LandingPage from '../pages/LandingPage';
+import LandingPage from '@/features/home/LandingPage';
 import { routePaths } from '../data/navMenu';
 import PageSeo from './PageSeo';
 import Footer from './Footer';

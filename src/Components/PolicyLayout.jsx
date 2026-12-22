@@ -1,4 +1,4 @@
-import LandingPage from '../pages/LandingPage';
+import LandingPage from '@/features/home/LandingPage';
 import PageSeo from './PageSeo';
 import Footer from './Footer';
 
