@@ -1,4 +1,4 @@
-import { useRouteId } from "../hooks/useRouteId";
+import { useRouteId } from "@/hooks/useRouteId";
 import { Link } from "react-router";
 
 const Footer = () => {

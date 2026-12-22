@@ -4,8 +4,8 @@ import { useRouteId } from '@/hooks/useRouteId';
 import { supabase } from '@/lib/supabaseClient';
 import { useQuery } from '@tanstack/react-query';
 import { useState, useMemo } from 'react';
-import PageSeo from '@/Components/PageSeo';
-import Footer from '@/Components/Footer';
+import PageSeo from '@/Components/layout/PageSeo';
+import Footer from '@/Components/layout/Footer';
 
 const EMPTY_AREAS = [];
 

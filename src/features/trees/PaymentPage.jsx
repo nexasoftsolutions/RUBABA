@@ -8,8 +8,8 @@ import { supabase } from "@/lib/supabaseClient";
 import { useRouteId } from "@/hooks/useRouteId";
 import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
-import PageSeo from "@/Components/PageSeo";
-import Footer from "@/Components/Footer";
+import PageSeo from "@/Components/layout/PageSeo";
+import Footer from "@/Components/layout/Footer";
 
 const CHECKOUT_HOST =
   import.meta.env.VITE_SAFEPAY_CHECKOUT_HOST || "sandbox.api.getsafepay.com";

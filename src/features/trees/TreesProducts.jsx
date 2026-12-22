@@ -5,10 +5,10 @@ import { useState, useEffect, useMemo } from "react";
 import { useRouteId } from "@/hooks/useRouteId";
 import { supabase } from "@/lib/supabaseClient";
 import { useQuery } from "@tanstack/react-query";
-import ProfileMenu from "@/Components/ProfileMenu";
+import ProfileMenu from "@/Components/layout/ProfileMenu";
 import { Link } from "react-router";
-import Footer from "@/Components/Footer";
-import PageSeo from "@/Components/PageSeo";
+import Footer from "@/Components/layout/Footer";
+import PageSeo from "@/Components/layout/PageSeo";
 
 const CATEGORIES = [
   { id: "all", label: "All Trees" },

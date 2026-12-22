@@ -7,8 +7,8 @@ import { useLocation, Link } from 'react-router';
 import { useRouteId } from '@/hooks/useRouteId';
 import LandingPage from '@/features/home/LandingPage';
 import { routePaths } from '@/data/navMenu';
-import PageSeo from '@/Components/PageSeo';
-import Footer from '@/Components/Footer';
+import PageSeo from '@/Components/layout/PageSeo';
+import Footer from '@/Components/layout/Footer';
 
 const GROUP = {
   title: 'About',

@@ -55,3 +55,6 @@ src/Components/PrivacyPolicyPage.jsx,src/features/info/PrivacyPolicyPage.jsx,mov
 src/Components/RefundPolicyPage.jsx,src/features/info/RefundPolicyPage.jsx,moved
 src/Components/PolicyLayout.jsx,src/features/info/PolicyLayout.jsx,moved
 src/Components/VolunteerPage.jsx,src/features/info/VolunteerPage.jsx,moved
+src/Components/Footer.jsx,src/Components/layout/Footer.jsx,moved
+src/Components/PageSeo.jsx,src/Components/layout/PageSeo.jsx,moved
+src/Components/ProfileMenu.jsx,src/Components/layout/ProfileMenu.jsx,moved

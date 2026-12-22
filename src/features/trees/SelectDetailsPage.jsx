@@ -6,7 +6,7 @@ import { createOrder } from "@/lib/createOrder";
 import { clearCart } from "@/store/cartSlice";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import PageSeo from "@/Components/PageSeo";
+import PageSeo from "@/Components/layout/PageSeo";
 
 export default function SelectDetailsPage() {
 

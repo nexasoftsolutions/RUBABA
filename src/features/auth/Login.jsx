@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { useRouteId } from "@/hooks/useRouteId";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import PageSeo from "@/Components/PageSeo";
+import PageSeo from "@/Components/layout/PageSeo";
 
 export default function Login() {
 

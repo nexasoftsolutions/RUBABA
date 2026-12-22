@@ -5,7 +5,7 @@ import { useRouteId } from '@/hooks/useRouteId';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabaseClient';
 import { toBlob } from 'html-to-image';
-import PageSeo from '@/Components/PageSeo';
+import PageSeo from '@/Components/layout/PageSeo';
 
 const formatCertificateDate = (value) => {
   if (!value) return 'Unavailable';

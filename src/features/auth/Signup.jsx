@@ -6,7 +6,7 @@ import { useRouteId } from "@/hooks/useRouteId";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useState } from "react";
-import PageSeo from "@/Components/PageSeo";
+import PageSeo from "@/Components/layout/PageSeo";
 
 export default function SignUp() {
 

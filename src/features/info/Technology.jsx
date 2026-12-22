@@ -5,8 +5,8 @@ import { PK, pkImg } from '@/data/pakistanImages';
 import { useRouteId } from '@/hooks/useRouteId';
 import LandingPage from '@/features/home/LandingPage';
 import { useParams } from 'react-router';
-import PageSeo from '@/Components/PageSeo';
-import Footer from '@/Components/Footer';
+import PageSeo from '@/Components/layout/PageSeo';
+import Footer from '@/Components/layout/Footer';
 
 export const TECHNOLOGY_GROUP = {
   title: 'Technology & Research',
