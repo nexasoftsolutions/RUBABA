@@ -1,16 +1,16 @@
-import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/Components/sections/PageKit';
 import { ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
-import { useScrollToSlug } from '../hooks/useScrollToSlug';
+import { useScrollToSlug } from '@/hooks/useScrollToSlug';
 import { useMutation } from '@tanstack/react-query';
-import { PK, pkImg } from '../data/pakistanImages';
+import { PK, pkImg } from '@/data/pakistanImages';
 import { useLocation, Link } from 'react-router';
 import { supabase } from '@/lib/supabaseClient';
-import { useRouteId } from '../hooks/useRouteId';
+import { useRouteId } from '@/hooks/useRouteId';
 import LandingPage from '@/features/home/LandingPage';
-import { routePaths } from '../data/navMenu';
+import { routePaths } from '@/data/navMenu';
 import { useForm } from 'react-hook-form';
-import PageSeo from './PageSeo';
-import Footer from './Footer';
+import PageSeo from '@/Components/PageSeo';
+import Footer from '@/Components/Footer';
 
 const GROUP = {
   title: 'Engage',

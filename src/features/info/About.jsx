@@ -1,14 +1,14 @@
-import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/Components/sections/PageKit';
 import { Award, BadgeCheck, Bird, Droplets, HandCoins, Leaf, Newspaper, Sprout, Star, Trophy, Wind } from 'lucide-react';
-import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
-import { useScrollToSlug } from '../hooks/useScrollToSlug';
-import { PK, pkImg } from '../data/pakistanImages';
+import { usePublicDonatedTreeCount } from '@/hooks/usePublicDonatedTreeCount';
+import { useScrollToSlug } from '@/hooks/useScrollToSlug';
+import { PK, pkImg } from '@/data/pakistanImages';
 import { useLocation, Link } from 'react-router';
-import { useRouteId } from '../hooks/useRouteId';
+import { useRouteId } from '@/hooks/useRouteId';
 import LandingPage from '@/features/home/LandingPage';
-import { routePaths } from '../data/navMenu';
-import PageSeo from './PageSeo';
-import Footer from './Footer';
+import { routePaths } from '@/data/navMenu';
+import PageSeo from '@/Components/PageSeo';
+import Footer from '@/Components/Footer';
 
 const GROUP = {
   title: 'About',

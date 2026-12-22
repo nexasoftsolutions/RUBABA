@@ -1,8 +1,8 @@
 import { Trees, User, Sun, BadgeCheck, MapPin, Sprout, Award, Plus, Minus, ArrowRight, ArrowLeft, Menu, X } from 'lucide-react';
 import { usePublicDonatedTreeCount } from '@/hooks/usePublicDonatedTreeCount';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { TECHNOLOGY_GROUP } from '@/Components/Technology';
-import { SOLUTIONS_GROUP } from '@/Components/Solutions';
+import { TECHNOLOGY_GROUP } from '@/features/info/Technology';
+import { SOLUTIONS_GROUP } from '@/features/info/Solutions';
 import { supabase  } from '@/lib/supabaseClient';
 import { Link, useLocation } from 'react-router';
 import { useRouteId } from '@/hooks/useRouteId';

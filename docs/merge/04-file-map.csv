@@ -46,3 +46,12 @@ src/Components/PaymentPage.jsx,src/features/trees/PaymentPage.jsx,moved
 src/Components/ThankyouPage.jsx,src/features/trees/ThankyouPage.jsx,moved
 src/pages/LandingPage.jsx,src/features/home/LandingPage.jsx,moved
 src/Components/Dashboard.jsx,src/features/dashboard/Dashboard.jsx,moved
+src/Components/About.jsx,src/features/info/About.jsx,moved
+src/Components/Engage.jsx,src/features/info/Engage.jsx,moved
+src/Components/Solutions.jsx,src/features/info/Solutions.jsx,moved
+src/Components/Technology.jsx,src/features/info/Technology.jsx,moved
+src/Components/TermsPage.jsx,src/features/info/TermsPage.jsx,moved
+src/Components/PrivacyPolicyPage.jsx,src/features/info/PrivacyPolicyPage.jsx,moved
+src/Components/RefundPolicyPage.jsx,src/features/info/RefundPolicyPage.jsx,moved
+src/Components/PolicyLayout.jsx,src/features/info/PolicyLayout.jsx,moved
+src/Components/VolunteerPage.jsx,src/features/info/VolunteerPage.jsx,moved

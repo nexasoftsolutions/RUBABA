@@ -1,12 +1,12 @@
 import { Sprout, ShieldCheck, BadgeCheck, Wind, ThermometerSun, Droplets, Wheat, Bird, Waves, Camera, Bell, Link2, CheckCircle2, Heart, MessageCircle} from 'lucide-react';
-import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from './sections/PageKit';
-import { useScrollToSlug } from '../hooks/useScrollToSlug';
-import { PK, pkImg } from '../data/pakistanImages';
-import { useRouteId } from '../hooks/useRouteId';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/Components/sections/PageKit';
+import { useScrollToSlug } from '@/hooks/useScrollToSlug';
+import { PK, pkImg } from '@/data/pakistanImages';
+import { useRouteId } from '@/hooks/useRouteId';
 import LandingPage from '@/features/home/LandingPage';
 import { useParams, Link } from 'react-router';
-import PageSeo from './PageSeo';
-import Footer from './Footer';
+import PageSeo from '@/Components/PageSeo';
+import Footer from '@/Components/Footer';
 
 export const SOLUTIONS_GROUP = {
   title: 'Solutions',
