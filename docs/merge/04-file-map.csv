@@ -58,3 +58,7 @@ src/Components/VolunteerPage.jsx,src/features/info/VolunteerPage.jsx,moved
 src/Components/Footer.jsx,src/Components/layout/Footer.jsx,moved
 src/Components/PageSeo.jsx,src/Components/layout/PageSeo.jsx,moved
 src/Components/ProfileMenu.jsx,src/Components/layout/ProfileMenu.jsx,moved
+src/Components/layout/Footer.jsx,src/components/layout/Footer.jsx,moved (case-only folder rename)
+src/Components/layout/PageSeo.jsx,src/components/layout/PageSeo.jsx,moved (case-only folder rename)
+src/Components/layout/ProfileMenu.jsx,src/components/layout/ProfileMenu.jsx,moved (case-only folder rename)
+src/Components/sections/PageKit.jsx,src/components/sections/PageKit.jsx,moved (case-only folder rename)

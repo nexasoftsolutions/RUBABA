@@ -5,7 +5,7 @@ import { useMutation } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router';
 import { supabase } from '@/lib/supabaseClient';
 import { useRouteId } from '@/hooks/useRouteId';
-import PageSeo from '@/Components/layout/PageSeo';
+import PageSeo from '@/components/layout/PageSeo';
 
 
 export default function ForgotPassword() {

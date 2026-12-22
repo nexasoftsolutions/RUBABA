@@ -3,8 +3,8 @@ import { Link, useNavigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { changeCartItem } from "@/store/cartSlice";
 import { useRouteId } from "@/hooks/useRouteId";
-import PageSeo from "@/Components/layout/PageSeo";
-import Footer from "@/Components/layout/Footer";
+import PageSeo from "@/components/layout/PageSeo";
+import Footer from "@/components/layout/Footer";
 
 export default function CartPage() {
 

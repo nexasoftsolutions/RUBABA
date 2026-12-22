@@ -1,6 +1,6 @@
 import LandingPage from '@/features/home/LandingPage';
-import PageSeo from '@/Components/layout/PageSeo';
-import Footer from '@/Components/layout/Footer';
+import PageSeo from '@/components/layout/PageSeo';
+import Footer from '@/components/layout/Footer';
 
 export default function PolicyLayout({ title, intro, sections }) {
   return (

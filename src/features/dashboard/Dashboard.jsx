@@ -4,9 +4,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouteId } from "@/hooks/useRouteId";
 import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useState } from "react";
-import ProfileMenu from "@/Components/layout/ProfileMenu";
-import PageSeo from "@/Components/layout/PageSeo";
-import Footer from "@/Components/layout/Footer";
+import ProfileMenu from "@/components/layout/ProfileMenu";
+import PageSeo from "@/components/layout/PageSeo";
+import Footer from "@/components/layout/Footer";
 
 const formatOrderTrees = (trees) => {
   if (!Array.isArray(trees) || trees.length === 0) return "Tree donation";
