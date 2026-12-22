@@ -65,19 +65,19 @@ function Dashboard() {
                 <span className="shrink-0 rounded-full bg-[#fff0df] px-2 py-1 text-[10px] font-semibold leading-tight text-[#974d19]">Needs Review</span>
               </div>
               <div className="flex flex-col gap-2.5">
-                <div className="flex min-h-16 items-center justify-between gap-2 rounded-xl bg-[#f5f8f6] p-2.5 sm:p-3">
+                <div className="flex min-h-16 items-center justify-between gap-2 rounded-[12px] bg-[#f5f8f6] p-2.5 sm:p-3">
                   <div className="flex min-w-0 flex-col gap-1">
                     <strong className="text-[11px] font-semibold sm:text-xs">7 Pending SafePay Orders</strong>
                     <span className="text-[10px] text-[#587264] sm:text-[11px]">Re-verify gateway callbacks</span>
                   </div>
-                  <button className="shrink-0 rounded-lg bg-[#125623] px-2 py-2 text-[9px] font-semibold text-white sm:px-2.5 sm:text-[10px]">Verify Again</button>
+                  <button className="shrink-0 rounded-[8px] bg-[#125623] px-2 py-2 text-[9px] font-semibold text-white sm:px-2.5 sm:text-[10px]">Verify Again</button>
                 </div>
-                <div className="flex min-h-16 items-center justify-between gap-2 rounded-xl bg-[#f5f8f6] p-2.5 sm:p-3">
+                <div className="flex min-h-16 items-center justify-between gap-2 rounded-[12px] bg-[#f5f8f6] p-2.5 sm:p-3">
                   <div className="flex min-w-0 flex-col gap-1">
                     <strong className="text-[11px] font-semibold sm:text-xs">14 Volunteer Applications</strong>
                     <span className="text-[10px] text-[#587264] sm:text-[11px]">Pending approval across 6 UCs</span>
                   </div>
-                  <button className="shrink-0 rounded-lg bg-[#eaf4ec] px-2.5 py-2 text-[10px] font-semibold text-[#176b2d]">Review</button>
+                  <button className="shrink-0 rounded-[8px] bg-[#eaf4ec] px-2.5 py-2 text-[10px] font-semibold text-[#176b2d]">Review</button>
                 </div>
               </div>
             </article>
@@ -86,7 +86,7 @@ function Dashboard() {
           <section className="mt-3 min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:mt-[18px] sm:p-5">
             <div className="mb-2.5 flex min-h-[30px] items-center justify-between gap-3">
               <h2 className="m-0 text-[15px] font-semibold tracking-[-0.025em] text-[#12602a] sm:text-[17px]">Recent Orders &amp; Planting Status</h2>
-              <button className="inline-flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-lg bg-[#eaf4ec] px-2.5 text-[10px] font-semibold text-[#176b2d]" type="button"><ArrowDownToLine size={14} aria-hidden="true" /> Export CSV</button>
+              <button className="inline-flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-[8px] bg-[#eaf4ec] px-2.5 text-[10px] font-semibold text-[#176b2d]" type="button"><ArrowDownToLine size={14} aria-hidden="true" /> Export CSV</button>
             </div>
             <div className="w-full overflow-x-auto">
               <table className="w-full min-w-[690px] border-collapse text-left">

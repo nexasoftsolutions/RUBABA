@@ -7,7 +7,7 @@ import { useAuthSession } from "./hooks/useAuthSession"
 import TreesProducts from "./Components/TreesProducts"
 import VolunteerPage from "./Components/VolunteerPage"
 import ThankYouPage from "./Components/ThankyouPage"
-import { useEffect, useLayoutEffect } from "react"
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react"
 import ForgotPassword from "./Auth/ForgotPassword"
 import PaymentPage from "./Components/PaymentPage"
 import Technology from "./Components/Technology"
@@ -22,6 +22,8 @@ import { toast } from "react-toastify"
 import About from "./Components/About"
 import SignUp from "./Auth/Signup"
 import Login from "./Auth/Login"
+
+const AdminRoutes = lazy(() => import("./admin/routes.jsx"))
 
 const App = () => {
 
@@ -84,6 +86,8 @@ const App = () => {
         <Route path="/select-details/:id" element={<SelectDetailsPage/>} />
         <Route path="/process-payment/:id" element={<PaymentPage/>} />
         <Route path="/thankyou/:id" element={<ThankYouPage/>} />
+
+        <Route path="/admin/*" element={<Suspense fallback={null}><AdminRoutes/></Suspense>} />
       </Routes>
     </>
   )

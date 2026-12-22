@@ -61,14 +61,14 @@ function SafePayPage() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="m-0 text-xs text-[#587264]">Review payments pending for more than 10 minutes.</p>
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#fff0df] px-3 py-2 text-[10px] font-semibold text-[#974d19]">
+        <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#fff0df] px-3 py-2 text-[10px] font-semibold text-[#974d19]">
           <Clock3 size={13} aria-hidden="true" />
           {payments.length} Pending &gt; 10 mins
         </span>
       </div>
 
       {notice && (
-        <p className="m-0 rounded-lg border border-[#dce9df] bg-white px-3 py-2.5 text-xs text-[#365442]" role="status">
+        <p className="m-0 rounded-[8px] border border-[#dce9df] bg-white px-3 py-2.5 text-xs text-[#365442]" role="status">
           {notice}
         </p>
       )}
@@ -91,7 +91,7 @@ function SafePayPage() {
 
               <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-wrap">
                 <button
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#176b2d] px-3 text-[10px] font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[8px] bg-[#176b2d] px-3 text-[10px] font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]"
                   type="button"
                   onClick={() => verifyPayment(payment)}
                 >
@@ -99,7 +99,7 @@ function SafePayPage() {
                   Verify with SafePay
                 </button>
                 <button
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#e7f4e9] px-3 text-[10px] font-semibold text-[#17632c] transition-colors hover:bg-[#d9eedc]"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[8px] bg-[#e7f4e9] px-3 text-[10px] font-semibold text-[#17632c] transition-colors hover:bg-[#d9eedc]"
                   type="button"
                   onClick={() => resolvePayment(payment, 'paid manually')}
                 >
@@ -107,7 +107,7 @@ function SafePayPage() {
                   Mark as Paid Manually
                 </button>
                 <button
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#f6f9f7] px-3 text-[10px] font-semibold text-[#aa3f39] transition-colors hover:bg-[#fff0df]"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[8px] bg-[#f6f9f7] px-3 text-[10px] font-semibold text-[#aa3f39] transition-colors hover:bg-[#fff0df]"
                   type="button"
                   onClick={() => resolvePayment(payment, 'failed / cancelled')}
                 >

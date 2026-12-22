@@ -15,7 +15,7 @@ function LoginPage() {
       <section className="w-full max-w-[360px] rounded-2xl border border-dashed border-[#9a87ff] bg-white px-4 py-5 shadow-[0_6px_24px_rgb(22_57_37_/_4%)] sm:px-5 sm:py-6">
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center justify-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-lg bg-[#176b2d] text-white">
+            <span className="grid size-9 place-items-center rounded-[8px] bg-[#176b2d] text-white">
               <ShieldCheck size={19} aria-hidden="true" />
             </span>
             <span className="text-sm font-bold tracking-[-0.02em] text-[#12602a]">Sabz Civic Admin</span>
@@ -31,7 +31,7 @@ function LoginPage() {
           <label className="block text-[10px] font-semibold text-[#254534]">
             Admin Email
             <input
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+              className="mt-1.5 h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
               type="email"
               name="email"
               autoComplete="username"
@@ -44,7 +44,7 @@ function LoginPage() {
             Password
             <span className="relative mt-1.5 block">
               <input
-                className="h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 pr-10 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+                className="h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 pr-10 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
                 type={passwordVisible ? 'text' : 'password'}
                 name="password"
                 autoComplete="current-password"
@@ -52,7 +52,7 @@ function LoginPage() {
                 required
               />
               <button
-                className="absolute inset-y-0 right-0 grid w-10 place-items-center rounded-r-lg border-0 bg-transparent text-[#587264] hover:text-[#176b2d]"
+                className="absolute inset-y-0 right-0 grid w-10 place-items-center rounded-r-[8px] border-0 bg-transparent text-[#587264] hover:text-[#176b2d]"
                 type="button"
                 aria-label={passwordVisible ? 'Hide password' : 'Show password'}
                 aria-pressed={passwordVisible}
@@ -63,7 +63,7 @@ function LoginPage() {
             </span>
           </label>
 
-          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
+          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
             <LockKeyhole size={14} aria-hidden="true" />
             Sign In to Admin Panel
           </button>

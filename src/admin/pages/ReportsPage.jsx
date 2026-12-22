@@ -61,7 +61,7 @@ function toExcelXml(rows, breakdown) {
 
 function MetricCard({ label, value, detail, Icon, highlight = false }) {
   return (
-    <article className="min-w-0 rounded-xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
+    <article className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
       <div className="flex items-center justify-between gap-2 text-[10px] text-[#365442]">
         <span>{label}</span>
         <Icon className="shrink-0 text-[#176b2d]" size={15} aria-hidden="true" />
@@ -106,7 +106,7 @@ function ReportTable({ rows, breakdown }) {
 
       <div className="space-y-2 lg:hidden">
         {rows.map((row) => (
-          <article className="rounded-lg border border-[#e8eee9] bg-[#fbfcfb] p-3" key={row.area}>
+          <article className="rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] p-3" key={row.area}>
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h3 className="m-0 text-xs font-semibold text-[#123b27]">{row.area}</h3>
@@ -157,11 +157,11 @@ function ReportsPage() {
 
   return (
     <div className="space-y-3">
-      <section className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:grid-cols-2 xl:grid-cols-[minmax(160px,1fr)_minmax(180px,1fr)_auto_auto] xl:items-end">
+      <section className="grid grid-cols-1 gap-2.5 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:grid-cols-2 xl:grid-cols-[minmax(160px,1fr)_minmax(180px,1fr)_auto_auto] xl:items-end">
         <label className="block text-[10px] font-medium text-[#365442]">
           Select Month
           <select
-            className="mt-1.5 h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#365442] outline-none focus:border-[#176b2d]"
+            className="mt-1.5 h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#365442] outline-none focus:border-[#176b2d]"
             value={month}
             onChange={(event) => setMonth(event.target.value)}
           >
@@ -172,7 +172,7 @@ function ReportsPage() {
         <label className="block text-[10px] font-medium text-[#365442]">
           Breakdown By
           <select
-            className="mt-1.5 h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#365442] outline-none focus:border-[#176b2d]"
+            className="mt-1.5 h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#365442] outline-none focus:border-[#176b2d]"
             value={breakdown}
             onChange={(event) => setBreakdown(event.target.value)}
           >
@@ -181,11 +181,11 @@ function ReportsPage() {
           </select>
         </label>
 
-        <button className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#e7f4e9] px-3 text-[10px] font-semibold text-[#17632c] transition-colors hover:bg-[#d9eedc]" type="button" onClick={exportCsv}>
+        <button className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[8px] bg-[#e7f4e9] px-3 text-[10px] font-semibold text-[#17632c] transition-colors hover:bg-[#d9eedc]" type="button" onClick={exportCsv}>
           <ArrowDownToLine size={14} aria-hidden="true" />
           Export CSV
         </button>
-        <button className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#176b2d] px-3 text-[10px] font-semibold text-white transition-colors hover:bg-[#125623]" type="button" onClick={exportExcel}>
+        <button className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[8px] bg-[#176b2d] px-3 text-[10px] font-semibold text-white transition-colors hover:bg-[#125623]" type="button" onClick={exportExcel}>
           <FileSpreadsheet size={14} aria-hidden="true" />
           Export Excel (.xls)
         </button>
@@ -197,7 +197,7 @@ function ReportsPage() {
         <MetricCard label="Active Union Councils" value="18 UCs" detail="Top: UC-85 Model Town" Icon={MapPinned} highlight />
       </section>
 
-      <section className="min-w-0 rounded-xl border border-[#e8eee9]/70 bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4">
+      <section className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="m-0 text-sm font-semibold text-[#12602a] sm:text-base">{month} — By {breakdownLabel}</h2>
           <span className="text-[10px] text-[#587264]">Preview of export rows</span>

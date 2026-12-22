@@ -65,7 +65,7 @@ function AreasPage() {
           <label className="block text-[11px] font-medium text-[#254534]">
             Area / Union Council Name
             <input
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+              className="mt-1.5 h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
               placeholder="e.g. UC-14 Gulberg III"
               value={name}
               onChange={(event) => {
@@ -79,7 +79,7 @@ function AreasPage() {
           <label className="block text-[11px] font-medium text-[#254534]">
             City / Tehsil
             <input
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+              className="mt-1.5 h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
               placeholder="e.g. Lahore"
               value={city}
               onChange={(event) => {
@@ -93,7 +93,7 @@ function AreasPage() {
           <label className="block text-[11px] font-medium text-[#254534]">
             Availability Status
             <select
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#365442] outline-none focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+              className="mt-1.5 h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#365442] outline-none focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
               value={active ? 'active' : 'inactive'}
               onChange={(event) => setActive(event.target.value === 'active')}
             >
@@ -102,7 +102,7 @@ function AreasPage() {
             </select>
           </label>
 
-          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
+          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
             <ShieldCheck size={15} aria-hidden="true" />
             Add Area to List
           </button>
@@ -125,7 +125,7 @@ function AreasPage() {
         <ul className="m-0 list-none divide-y divide-[#e8eee9] p-0">
           {areas.map((area) => (
             <li className="flex min-w-0 items-center gap-2 py-2.5 first:pt-1.5 last:pb-0 sm:gap-2.5" key={area.id}>
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#e8f4eb] text-[#176b2d]">
+              <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-[#e8f4eb] text-[#176b2d]">
                 <MapPin size={15} aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -142,7 +142,7 @@ function AreasPage() {
                 {area.active ? 'Active' : 'Inactive'}
               </button>
               <button
-                className="grid size-8 shrink-0 place-items-center rounded-lg border-0 bg-[#f6f9f7] text-[#587264] transition-colors hover:bg-[#fff0df] hover:text-[#974d19]"
+                className="grid size-8 shrink-0 place-items-center rounded-[8px] border-0 bg-[#f6f9f7] text-[#587264] transition-colors hover:bg-[#fff0df] hover:text-[#974d19]"
                 type="button"
                 aria-label={`Remove ${area.name}`}
                 onClick={() => removeArea(area.id)}

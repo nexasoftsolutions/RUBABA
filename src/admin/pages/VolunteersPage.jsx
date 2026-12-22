@@ -67,7 +67,7 @@ function VolunteerCard({ applicant, onStatusChange, onDelete }) {
   const nextStatus = applicant.status === 'Approved' ? 'Pending' : 'Approved'
 
   return (
-    <article className="min-w-0 rounded-xl border border-[#e8eee9]/70 bg-white p-3.5 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4">
+    <article className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-3.5 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-2.5">
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#e7f4e9] text-[10px] font-semibold text-[#176b2d] sm:size-9">
@@ -93,7 +93,7 @@ function VolunteerCard({ applicant, onStatusChange, onDelete }) {
 
         <div className="flex shrink-0 gap-2 pl-[42px] sm:pl-0">
           <a
-            className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg bg-[#176b2d] px-2.5 text-[10px] font-semibold text-white no-underline transition-colors hover:bg-[#125623]"
+            className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[8px] bg-[#176b2d] px-2.5 text-[10px] font-semibold text-white no-underline transition-colors hover:bg-[#125623]"
             href={`https://wa.me/${phoneDigits}`}
             target="_blank"
             rel="noreferrer"
@@ -103,7 +103,7 @@ function VolunteerCard({ applicant, onStatusChange, onDelete }) {
             WhatsApp
           </a>
           <button
-            className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg bg-[#f6f9f7] px-2.5 text-[10px] font-semibold text-[#365442] transition-colors hover:bg-[#fff0df] hover:text-[#974d19]"
+            className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[8px] bg-[#f6f9f7] px-2.5 text-[10px] font-semibold text-[#365442] transition-colors hover:bg-[#fff0df] hover:text-[#974d19]"
             type="button"
             onClick={() => onDelete(applicant.id)}
             aria-label={`Delete ${applicant.name}'s application`}
@@ -133,7 +133,7 @@ function VolunteerCard({ applicant, onStatusChange, onDelete }) {
         </div>
       </dl>
 
-      <blockquote className="mb-0 mt-2.5 rounded-lg bg-[#f5f8f6] px-3 py-2 text-[10px] leading-relaxed text-[#476253]">
+      <blockquote className="mb-0 mt-2.5 rounded-[8px] bg-[#f5f8f6] px-3 py-2 text-[10px] leading-relaxed text-[#476253]">
         “{applicant.note}”
       </blockquote>
     </article>
@@ -175,12 +175,12 @@ function VolunteersPage() {
 
   return (
     <div className="space-y-3">
-      <section className="flex flex-col gap-2.5 rounded-xl border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-2.5 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:flex-row sm:items-center sm:justify-between">
         <label className="relative block min-w-0 flex-1 sm:max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#587264]" size={15} aria-hidden="true" />
           <span className="sr-only">Search volunteers by name, city, phone, or area</span>
           <input
-            className="h-10 w-full rounded-lg border border-[#e8eee9] bg-[#fbfcfb] pl-9 pr-3 text-xs text-[#123b27] outline-none placeholder:text-[#7b8d82] focus:border-[#176b2d]"
+            className="h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] pl-9 pr-3 text-xs text-[#123b27] outline-none placeholder:text-[#7b8d82] focus:border-[#176b2d]"
             placeholder="Search by name, city, phone, or area..."
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -194,7 +194,7 @@ function VolunteersPage() {
           <label className="flex items-center gap-2 text-[10px] font-medium text-[#476253]">
             Status:
             <select
-              className="h-9 min-w-[120px] rounded-lg border border-[#e8eee9] bg-[#fbfcfb] px-2.5 text-[11px] font-normal text-[#365442] outline-none focus:border-[#176b2d]"
+              className="h-9 min-w-[120px] rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] px-2.5 text-[11px] font-normal text-[#365442] outline-none focus:border-[#176b2d]"
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
             >
@@ -216,7 +216,7 @@ function VolunteersPage() {
           />
         ))}
         {filteredApplicants.length === 0 && (
-          <div className="rounded-xl border border-[#e8eee9] bg-white px-4 py-10 text-center text-sm text-[#587264]">
+          <div className="rounded-[12px] border border-[#e8eee9] bg-white px-4 py-10 text-center text-sm text-[#587264]">
             No volunteer applications match your search.
           </div>
         )}

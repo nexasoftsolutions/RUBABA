@@ -2,13 +2,13 @@ import { Building2, ChartNoAxesColumn, ClipboardList, FileText, LayoutDashboard,
 import { NavLink } from 'react-router'
 
 const navigation = [
-  { label: 'Dashboard', to: '/dashboard', Icon: LayoutDashboard },
-  { label: 'Orders & Planting', to: '/orders', Icon: ClipboardList, count: '38' },
-  { label: 'Trees', to: '/trees', Icon: Sprout },
-  { label: 'Areas (UCs)', to: '/areas', Icon: Building2 },
-  { label: 'Volunteers', to: '/volunteers', Icon: UsersRound },
-  { label: 'SafePay', to: '/safepay', Icon: WalletCards, count: '4', warning: true },
-  { label: 'Reports', to: '/reports', Icon: FileText },
+  { label: 'Dashboard', to: '/admin/dashboard', Icon: LayoutDashboard },
+  { label: 'Orders & Planting', to: '/admin/orders', Icon: ClipboardList, count: '38' },
+  { label: 'Trees', to: '/admin/trees', Icon: Sprout },
+  { label: 'Areas (UCs)', to: '/admin/areas', Icon: Building2 },
+  { label: 'Volunteers', to: '/admin/volunteers', Icon: UsersRound },
+  { label: 'SafePay', to: '/admin/safepay', Icon: WalletCards, count: '4', warning: true },
+  { label: 'Reports', to: '/admin/reports', Icon: FileText },
 ]
 
 function Sidebar({ isOpen, onClose }) {

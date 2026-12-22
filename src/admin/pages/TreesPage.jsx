@@ -46,7 +46,7 @@ const initialTrees = [
 
 function TreeThumbnail({ name, theme }) {
   return (
-    <div className={`grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-gradient-to-br ${theme} text-white shadow-inner sm:size-[52px]`} aria-label={`${name} tree illustration`} role="img">
+    <div className={`grid size-12 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-gradient-to-br ${theme} text-white shadow-inner sm:size-[52px]`} aria-label={`${name} tree illustration`} role="img">
       <Sprout size={24} strokeWidth={1.7} aria-hidden="true" />
     </div>
   )
@@ -106,7 +106,7 @@ function TreesPage() {
           <label className="block text-[11px] font-medium text-[#254534]">
             Tree Name
             <input
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+              className="mt-1.5 h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 text-xs font-normal text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
               placeholder="e.g. Neem (Azadirachta indica)"
               value={name}
               onChange={(event) => {
@@ -119,7 +119,7 @@ function TreesPage() {
 
           <label className="block text-[11px] font-medium text-[#254534]">
             Price (PKR)
-            <div className="mt-1.5 flex h-10 items-center overflow-hidden rounded-lg border border-[#e8eee9] bg-[#f7faf8] focus-within:border-[#176b2d] focus-within:ring-2 focus-within:ring-[#176b2d]/10">
+            <div className="mt-1.5 flex h-10 items-center overflow-hidden rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] focus-within:border-[#176b2d] focus-within:ring-2 focus-within:ring-[#176b2d]/10">
               <span className="pl-3 text-[10px] text-[#587264]">PKR</span>
               <input
                 className="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-xs text-[#123b27] outline-none"
@@ -141,7 +141,7 @@ function TreesPage() {
           <label className="block text-[11px] font-medium text-[#254534]">
             Small Description
             <textarea
-              className="mt-1.5 min-h-[82px] w-full resize-y rounded-lg border border-[#e8eee9] bg-[#f7faf8] px-3 py-2.5 text-xs font-normal leading-relaxed text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+              className="mt-1.5 min-h-[82px] w-full resize-y rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 py-2.5 text-xs font-normal leading-relaxed text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
               placeholder="Fast-growing native shade tree ideal for neighborhood streets and schoolyards."
               value={description}
               onChange={(event) => {
@@ -152,7 +152,7 @@ function TreesPage() {
             />
           </label>
 
-          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
+          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
             <PlusCircle size={15} aria-hidden="true" />
             Add Tree to Catalog
           </button>
@@ -181,7 +181,7 @@ function TreesPage() {
                 <p className="mb-0 mt-1 text-[10px] leading-relaxed text-[#587264] sm:text-[11px]">{tree.description}</p>
               </div>
               <button
-                className="grid size-8 shrink-0 place-items-center rounded-lg border-0 bg-[#f6f9f7] text-[#587264] transition-colors hover:bg-[#fff0df] hover:text-[#974d19]"
+                className="grid size-8 shrink-0 place-items-center rounded-[8px] border-0 bg-[#f6f9f7] text-[#587264] transition-colors hover:bg-[#fff0df] hover:text-[#974d19]"
                 type="button"
                 aria-label={`Remove ${tree.name} from catalog`}
                 onClick={() => removeTree(tree.id)}

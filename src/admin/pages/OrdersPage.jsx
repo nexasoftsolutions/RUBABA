@@ -1,40 +1,13 @@
 import { useMemo, useState } from 'react'
 import { ArrowDownToLine, CheckCircle2, ChevronDown, Search } from 'lucide-react'
-
-const initialOrders = [
-  { id: 'TREE-2026-00451', date: '21 Dec 2026', donor: 'Ayesha Khan', phone: '+92 300 5541209', council: 'UC-14 Gulberg III', trees: '1 Neem, 1 Mango', payment: 'PKR 600 • SafePay', method: 'SafePay', status: 'Paid', planted: '' },
-  { id: 'TREE-2026-00450', date: '20 Dec 2026', donor: 'Bilal Ahmed', phone: '+92 321 4401928', council: 'UC-85 Model Town', trees: '3 Shisham', payment: 'PKR 900 • SafePay', method: 'SafePay', status: 'Planted', planted: '21 Dec' },
-  { id: 'TREE-2026-00449', date: '20 Dec 2026', donor: 'Sana Tariq', phone: '+92 333 8912041', council: 'UC-51 Cavalry Ground', trees: '2 Mango', payment: 'PKR 700 • SafePay', method: 'SafePay', status: 'SafePay Pending', planted: '' },
-  { id: 'TREE-2026-00448', date: '19 Dec 2026', donor: 'Farhan Qureshi', phone: '+92 345 2190441', council: 'UC-22 Ichhra', trees: '2 Amaltas', payment: 'Free Pledge', method: 'Free Pledge', status: 'Confirmed', planted: '' },
-  { id: 'TREE-2026-00447', date: '18 Dec 2026', donor: 'Hira Siddiqui', phone: '+92 301 7741200', council: 'UC-14 Gulberg III', trees: '4 Neem', payment: 'PKR 1,000 • SafePay', method: 'SafePay', status: 'Planted', planted: '19 Dec' },
-  { id: 'TREE-2026-00446', date: '18 Dec 2026', donor: 'Kamran Ashraf', phone: '+92 312 9084512', council: 'UC-85 Model Town', trees: '1 Guava, 1 Shisham', payment: 'PKR 580 • SafePay', method: 'SafePay', status: 'Paid', planted: '' },
-]
+import { initialOrders } from '../data/orders.js'
+import { exportCsv } from '../lib/exportOrdersCsv.js'
 
 const statusStyles = {
   Paid: 'bg-[#e7f4e9] text-[#17632c]',
   Planted: 'bg-[#e7f4e9] text-[#17632c]',
   Confirmed: 'bg-[#e7f4e9] text-[#17632c]',
   'SafePay Pending': 'bg-[#fff0df] text-[#974d19]',
-}
-
-function exportCsv(orders) {
-  const headers = ['Order ID', 'Date', 'Donor', 'Phone', 'Union Council', 'Trees', 'Payment', 'Status']
-  const rows = orders.map(({ id, date, donor, phone, council, trees, payment, status }) => [
-    id, date, donor, phone, council, trees, payment, status,
-  ])
-  const csv = [headers, ...rows]
-    .map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(','))
-    .join('\r\n')
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'sabz-civic-tree-orders.csv'
-  link.click()
-  URL.revokeObjectURL(url)
-}
-
-export function exportAllOrdersCsv() {
-  exportCsv(initialOrders)
 }
 
 function StatusBadge({ status }) {
@@ -103,7 +76,7 @@ function OrderRow({ order, onStatusChange }) {
 
 function OrderCard({ order, onStatusChange }) {
   return (
-    <article className="rounded-xl border border-[#e8eee9] bg-white p-3">
+    <article className="rounded-[12px] border border-[#e8eee9] bg-white p-3">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="m-0 text-[11px] font-semibold text-[#176b2d]">{order.id}</p>
@@ -132,7 +105,7 @@ function OrderCard({ order, onStatusChange }) {
       </div>
       <label className="sr-only" htmlFor={`mobile-status-${order.id}`}>Update status for {order.id}</label>
       <select
-        className={`mt-3 w-full rounded-lg border border-[#e8eee9] px-2.5 py-2 text-xs font-medium ${statusStyles[order.status]}`}
+        className={`mt-3 w-full rounded-[8px] border border-[#e8eee9] px-2.5 py-2 text-xs font-medium ${statusStyles[order.status]}`}
         id={`mobile-status-${order.id}`}
         value={order.status}
         onChange={(event) => onStatusChange(order.id, event.target.value)}
@@ -174,12 +147,12 @@ function OrdersPage() {
 
   return (
     <div className="space-y-3">
-      <section className="grid gap-2 rounded-xl border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-2.5">
+      <section className="grid gap-2 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-2.5">
         <label className="relative block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#587264]" size={15} aria-hidden="true" />
           <span className="sr-only">Search orders by ID, donor, or phone</span>
           <input
-            className="h-10 w-full rounded-lg border border-[#e8eee9] bg-[#fbfcfb] pl-9 pr-3 text-xs text-[#123b27] outline-none placeholder:text-[#7b8d82] focus:border-[#176b2d]"
+            className="h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] pl-9 pr-3 text-xs text-[#123b27] outline-none placeholder:text-[#7b8d82] focus:border-[#176b2d]"
             placeholder="Search Order ID, donor, or phone..."
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -187,7 +160,7 @@ function OrdersPage() {
         </label>
         <label>
           <span className="sr-only">Filter by status</span>
-          <select className="h-10 w-full rounded-lg border border-[#e8eee9] bg-[#fbfcfb] px-3 text-xs text-[#365442] outline-none focus:border-[#176b2d]" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
+          <select className="h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] px-3 text-xs text-[#365442] outline-none focus:border-[#176b2d]" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
             <option>All Statuses</option>
             <option>Paid</option>
             <option>Planted</option>
@@ -197,14 +170,14 @@ function OrdersPage() {
         </label>
         <label>
           <span className="sr-only">Filter by Union Council</span>
-          <select className="h-10 w-full rounded-lg border border-[#e8eee9] bg-[#fbfcfb] px-3 text-xs text-[#365442] outline-none focus:border-[#176b2d]" value={councilFilter} onChange={(event) => setCouncilFilter(event.target.value)}>
+          <select className="h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] px-3 text-xs text-[#365442] outline-none focus:border-[#176b2d]" value={councilFilter} onChange={(event) => setCouncilFilter(event.target.value)}>
             <option>All Union Councils</option>
             {councils.map((council) => <option key={council}>{council}</option>)}
           </select>
         </label>
         <label>
           <span className="sr-only">Filter by payment method</span>
-          <select className="h-10 w-full rounded-lg border border-[#e8eee9] bg-[#fbfcfb] px-3 text-xs text-[#365442] outline-none focus:border-[#176b2d]" value={methodFilter} onChange={(event) => setMethodFilter(event.target.value)}>
+          <select className="h-10 w-full rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] px-3 text-xs text-[#365442] outline-none focus:border-[#176b2d]" value={methodFilter} onChange={(event) => setMethodFilter(event.target.value)}>
             <option>All Payment Methods</option>
             <option>SafePay</option>
             <option>Free Pledge</option>
@@ -217,7 +190,7 @@ function OrdersPage() {
           <h2 className="m-0 text-sm font-semibold text-[#12602a] sm:text-base">All Tree Orders</h2>
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-[#e7f4e9] px-2.5 py-1 text-[10px] font-semibold text-[#17632c]">{filteredOrders.length} orders shown</span>
-            <button className="inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-[#176b2d] px-2.5 text-[10px] font-semibold text-white sm:hidden" type="button" onClick={() => exportCsv(filteredOrders)}>
+            <button className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] bg-[#176b2d] px-2.5 text-[10px] font-semibold text-white sm:hidden" type="button" onClick={() => exportCsv(filteredOrders)}>
               <ArrowDownToLine size={13} aria-hidden="true" /> CSV
             </button>
           </div>
@@ -245,7 +218,7 @@ function OrdersPage() {
         <div className="space-y-2.5 md:hidden">
           {filteredOrders.map((order) => <OrderCard key={order.id} order={order} onStatusChange={updateStatus} />)}
           {filteredOrders.length === 0 && <p className="m-0 px-2 py-8 text-center text-sm text-[#587264]">No orders match these filters.</p>}
-          <button className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#eaf4ec] text-xs font-semibold text-[#176b2d]" type="button" onClick={() => exportCsv(filteredOrders)}>
+          <button className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-[8px] bg-[#eaf4ec] text-xs font-semibold text-[#176b2d]" type="button" onClick={() => exportCsv(filteredOrders)}>
             <ArrowDownToLine size={14} aria-hidden="true" /> Export CSV
           </button>
         </div>
