@@ -27,5 +27,6 @@ dist-ssr
 .vercel
 .env*
 
-# env template (names only, no values) must be committed
-!.env.example
+# kept locally only, not on GitHub
+docs/
+supabase/
