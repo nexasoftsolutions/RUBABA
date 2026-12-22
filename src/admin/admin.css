@@ -6,8 +6,9 @@
   build would override RUBABA's theme on the public site once the admin chunk has loaded.
 
   RUBABA sets html { font-family: "Roboto Mono" } and maps font-sans to Roboto Mono.
-  The admin design uses Tailwind's default sans stack, so it is restored inside .admin-root.
+  The admin design uses Tailwind's default --font-sans (the value in tailwindcss/theme.css),
+  so that exact stack is restored inside .admin-root.
 */
 .admin-root {
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
