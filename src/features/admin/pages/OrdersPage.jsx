@@ -147,7 +147,7 @@ function OrdersPage() {
 
   return (
     <div className="space-y-3">
-      <section className="grid gap-2 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-2.5">
+      <section className="grid gap-2 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-2.5">
         <label className="relative block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#587264]" size={15} aria-hidden="true" />
           <span className="sr-only">Search orders by ID, donor, or phone</span>
@@ -185,7 +185,7 @@ function OrdersPage() {
         </label>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#e8eee9]/70 bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4">
+      <section className="overflow-hidden rounded-2xl border border-[#e8eee9]/70 bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-4">
         <div className="mb-2 flex items-center justify-between gap-3">
           <h2 className="m-0 text-sm font-semibold text-[#12602a] sm:text-base">All Tree Orders</h2>
           <div className="flex items-center gap-2">
@@ -197,7 +197,7 @@ function OrdersPage() {
         </div>
 
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[790px] border-collapse text-left text-[10px] text-[#263f31]">
+          <table className="w-full min-w-197.5 border-collapse text-left text-[10px] text-[#263f31]">
             <thead className="text-[10px] font-semibold text-[#476253]">
               <tr className="border-b border-[#e8eee9]">
                 <th className="px-1.5 py-2">Order ID &amp; Date</th>

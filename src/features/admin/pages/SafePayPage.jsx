@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { BadgeCheck, CircleX, Clock3, ListChecks, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
 
 const initialPayments = [
   {
@@ -75,7 +75,7 @@ function SafePayPage() {
 
       <section className="space-y-2.5" aria-label="Pending SafePay payments">
         {payments.map((payment) => (
-          <article className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-3.5 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4" key={payment.id}>
+          <article className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-3.5 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-4" key={payment.id}>
             <div className="flex flex-col gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -84,14 +84,14 @@ function SafePayPage() {
                   <span className="rounded-full bg-[#f2f6f3] px-2 py-0.5 text-[9px] text-[#476253]">{payment.elapsed}</span>
                 </div>
                 <p className="mb-0 mt-1 text-xs font-medium text-[#123b27]">{payment.customer} • {payment.amount} ({payment.items})</p>
-                <p className="mb-0 mt-1 break-words text-[10px] leading-relaxed text-[#587264]">
+                <p className="mb-0 mt-1 wrap-break-words text-[10px] leading-relaxed text-[#587264]">
                   Tracker: {payment.tracker} • {payment.phone} • {payment.council}
                 </p>
               </div>
 
               <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-wrap">
                 <button
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[8px] bg-[#176b2d] px-3 text-[10px] font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[8px] bg-[#176b2d] px-3 text-[10px] font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]"
                   type="button"
                   onClick={() => verifyPayment(payment)}
                 >
@@ -119,7 +119,7 @@ function SafePayPage() {
           </article>
         ))}
         {payments.length === 0 && (
-          <div className="rounded-2xl border border-[#e8eee9] bg-white px-4 py-10 text-center shadow-[0_5px_18px_rgb(22_57_37_/_5%)]">
+          <div className="rounded-2xl border border-[#e8eee9] bg-white px-4 py-10 text-center shadow-[0_5px_18px_rgb(22_57_37/5%)]">
             <BadgeCheck className="mx-auto text-[#176b2d]" size={24} aria-hidden="true" />
             <p className="mb-0 mt-2 text-sm font-medium text-[#365442]">No pending SafePay payments.</p>
           </div>

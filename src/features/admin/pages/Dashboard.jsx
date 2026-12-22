@@ -15,7 +15,7 @@ const orders = [
 
 function MetricCard({ label, value, detail, Icon, tone }) {
   return (
-    <article className="min-w-0 rounded-2xl border border-[#e8eee9] bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:min-h-36 sm:p-5">
+    <article className="min-w-0 rounded-2xl border border-[#e8eee9] bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:min-h-36 sm:p-5">
       <div className="flex items-center justify-between gap-2 text-[10px] text-[#364d40] sm:text-xs">
         <span>{label}</span>
         <span className={`grid size-7 shrink-0 place-items-center rounded-full sm:size-8 ${tone === 'orange' ? 'bg-[#fff0df] text-[#ac642c]' : 'bg-[#e8f4eb] text-[#176b2d]'}`}>
@@ -38,10 +38,10 @@ function Dashboard() {
             <MetricCard label="Registered Users" value="3,280" detail="42 UCs • 118 Volunteers" Icon={UsersRound} tone="orange" />
           </section>
 
-          <section className="mt-3 grid grid-cols-1 gap-3 sm:mt-[18px] sm:gap-4 lg:grid-cols-[1.08fr_0.92fr]">
-            <article className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
-              <div className="mb-3 flex min-h-[30px] items-center justify-between gap-3">
-                <h2 className="m-0 text-[15px] font-semibold tracking-[-0.025em] text-[#12602a] sm:text-[17px]">Top Union Councils</h2>
+          <section className="mt-3 grid grid-cols-1 gap-3 sm:mt-4.5 sm:gap-4 lg:grid-cols-[1.08fr_0.92fr]">
+            <article className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
+              <div className="mb-3 flex min-h-7.5 items-center justify-between gap-3">
+                <h2 className="m-0 text-[15px] font-semibold tracking-tight text-[#12602a] sm:text-[17px]">Top Union Councils</h2>
                 <span className="text-[10px] text-[#435c4b] sm:text-[11px]">By trees pledged</span>
               </div>
               <div className="flex flex-col gap-3">
@@ -51,7 +51,7 @@ function Dashboard() {
                       <span className="truncate">{council.name}</span>
                       <span className="shrink-0 text-[#176b2d]">{council.trees} trees</span>
                     </div>
-                    <div className="h-[7px] overflow-hidden rounded-full bg-[#edf3ee]" role="progressbar" aria-label={`${council.name} trees pledged`} aria-valuenow={council.progress} aria-valuemin="0" aria-valuemax="100">
+                    <div className="h-1.75 overflow-hidden rounded-full bg-[#edf3ee]" role="progressbar" aria-label={`${council.name} trees pledged`} aria-valuenow={council.progress} aria-valuemin="0" aria-valuemax="100">
                       <span className="block h-full rounded-full bg-[#176b2d]" style={{ width: `${council.progress}%` }} />
                     </div>
                   </div>
@@ -59,9 +59,9 @@ function Dashboard() {
               </div>
             </article>
 
-            <article className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
-              <div className="mb-3 flex min-h-[30px] items-center justify-between gap-3">
-                <h2 className="m-0 text-[15px] font-semibold tracking-[-0.025em] text-[#12602a] sm:text-[17px]">Operations Queue</h2>
+            <article className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
+              <div className="mb-3 flex min-h-7.5 items-center justify-between gap-3">
+                <h2 className="m-0 text-[15px] font-semibold tracking-tight text-[#12602a] sm:text-[17px]">Operations Queue</h2>
                 <span className="shrink-0 rounded-full bg-[#fff0df] px-2 py-1 text-[10px] font-semibold leading-tight text-[#974d19]">Needs Review</span>
               </div>
               <div className="flex flex-col gap-2.5">
@@ -83,13 +83,13 @@ function Dashboard() {
             </article>
           </section>
 
-          <section className="mt-3 min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:mt-[18px] sm:p-5">
-            <div className="mb-2.5 flex min-h-[30px] items-center justify-between gap-3">
-              <h2 className="m-0 text-[15px] font-semibold tracking-[-0.025em] text-[#12602a] sm:text-[17px]">Recent Orders &amp; Planting Status</h2>
-              <button className="inline-flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-[8px] bg-[#eaf4ec] px-2.5 text-[10px] font-semibold text-[#176b2d]" type="button"><ArrowDownToLine size={14} aria-hidden="true" /> Export CSV</button>
+          <section className="mt-3 min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:mt-4.5 sm:p-5">
+            <div className="mb-2.5 flex min-h-7.5 items-center justify-between gap-3">
+              <h2 className="m-0 text-[15px] font-semibold tracking-tight text-[#12602a] sm:text-[17px]">Recent Orders &amp; Planting Status</h2>
+              <button className="inline-flex min-h-7.5 shrink-0 items-center gap-1.5 rounded-[8px] bg-[#eaf4ec] px-2.5 text-[10px] font-semibold text-[#176b2d]" type="button"><ArrowDownToLine size={14} aria-hidden="true" /> Export CSV</button>
             </div>
             <div className="w-full overflow-x-auto">
-              <table className="w-full min-w-[690px] border-collapse text-left">
+              <table className="w-full min-w-172.5 border-collapse text-left">
                 <thead className="text-[10px] font-semibold text-[#476253]">
                   <tr>
                     <th>Order ID</th>

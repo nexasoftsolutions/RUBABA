@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
 import { ArrowDownToLine, FileSpreadsheet, MapPinned, Trees } from 'lucide-react'
+import { useMemo, useState } from 'react'
 
 const reportRows = [
   { area: 'UC-85 Model Town', city: 'Lahore', orders: 198, pledged: 540, planted: 490, total: 138500 },
@@ -61,7 +61,7 @@ function toExcelXml(rows, breakdown) {
 
 function MetricCard({ label, value, detail, Icon, highlight = false }) {
   return (
-    <article className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
+    <article className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
       <div className="flex items-center justify-between gap-2 text-[10px] text-[#365442]">
         <span>{label}</span>
         <Icon className="shrink-0 text-[#176b2d]" size={15} aria-hidden="true" />
@@ -78,7 +78,7 @@ function ReportTable({ rows, breakdown }) {
   return (
     <>
       <div className="hidden overflow-x-auto lg:block">
-        <table className="w-full min-w-[620px] border-collapse text-left text-[11px]">
+        <table className="w-full min-w-155 border-collapse text-left text-[11px]">
           <thead className="text-[10px] font-semibold text-[#476253]">
             <tr className="border-b border-[#e8eee9]">
               <th className="px-2 py-2.5">{groupingByCity ? 'City' : 'Union Council'}</th>
@@ -157,7 +157,7 @@ function ReportsPage() {
 
   return (
     <div className="space-y-3">
-      <section className="grid grid-cols-1 gap-2.5 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:grid-cols-2 xl:grid-cols-[minmax(160px,1fr)_minmax(180px,1fr)_auto_auto] xl:items-end">
+      <section className="grid grid-cols-1 gap-2.5 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:grid-cols-2 xl:grid-cols-[minmax(160px,1fr)_minmax(180px,1fr)_auto_auto] xl:items-end">
         <label className="block text-[10px] font-medium text-[#365442]">
           Select Month
           <select
@@ -197,7 +197,7 @@ function ReportsPage() {
         <MetricCard label="Active Union Councils" value="18 UCs" detail="Top: UC-85 Model Town" Icon={MapPinned} highlight />
       </section>
 
-      <section className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4">
+      <section className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="m-0 text-sm font-semibold text-[#12602a] sm:text-base">{month} — By {breakdownLabel}</h2>
           <span className="text-[10px] text-[#587264]">Preview of export rows</span>

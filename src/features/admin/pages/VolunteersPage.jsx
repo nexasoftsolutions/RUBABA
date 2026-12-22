@@ -67,7 +67,7 @@ function VolunteerCard({ applicant, onStatusChange, onDelete }) {
   const nextStatus = applicant.status === 'Approved' ? 'Pending' : 'Approved'
 
   return (
-    <article className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-3.5 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-4">
+    <article className="min-w-0 rounded-[12px] border border-[#e8eee9]/70 bg-white p-3.5 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-2.5">
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#e7f4e9] text-[10px] font-semibold text-[#176b2d] sm:size-9">
@@ -85,13 +85,13 @@ function VolunteerCard({ applicant, onStatusChange, onDelete }) {
                 {applicant.status}
               </button>
             </div>
-            <p className="mb-0 mt-1 break-words text-[10px] leading-relaxed text-[#587264]">
+            <p className="mb-0 mt-1 wrap-break-word text-[10px] leading-relaxed text-[#587264]">
               {applicant.phone} <span aria-hidden="true">•</span> {applicant.email}
             </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 gap-2 pl-[42px] sm:pl-0">
+        <div className="flex shrink-0 gap-2 pl-10.5 sm:pl-0">
           <a
             className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[8px] bg-[#176b2d] px-2.5 text-[10px] font-semibold text-white no-underline transition-colors hover:bg-[#125623]"
             href={`https://wa.me/${phoneDigits}`}
@@ -117,19 +117,19 @@ function VolunteerCard({ applicant, onStatusChange, onDelete }) {
       <dl className="mb-0 mt-3 grid grid-cols-1 gap-x-3 gap-y-2 border-t border-[#e8eee9] pt-2.5 text-[10px] min-[420px]:grid-cols-2 xl:grid-cols-4">
         <div className="min-w-0">
           <dt className="text-[9px] font-medium text-[#476253]">City / District</dt>
-          <dd className="mb-0 mt-1 break-words text-[#324c3c]">{applicant.city}</dd>
+          <dd className="mb-0 mt-1 wrap-break-word text-[#324c3c]">{applicant.city}</dd>
         </div>
         <div className="min-w-0">
           <dt className="text-[9px] font-medium text-[#476253]">Occupation &amp; Workplace</dt>
-          <dd className="mb-0 mt-1 break-words text-[#324c3c]">{applicant.occupation}</dd>
+          <dd className="mb-0 mt-1 wrap-break-word text-[#324c3c]">{applicant.occupation}</dd>
         </div>
         <div className="min-w-0">
           <dt className="text-[9px] font-medium text-[#476253]">Help Area &amp; Availability</dt>
-          <dd className="mb-0 mt-1 break-words text-[#324c3c]">{applicant.availability}</dd>
+          <dd className="mb-0 mt-1 wrap-break-word text-[#324c3c]">{applicant.availability}</dd>
         </div>
         <div className="min-w-0">
           <dt className="text-[9px] font-medium text-[#476253]">Gender &amp; Date of Birth</dt>
-          <dd className="mb-0 mt-1 break-words text-[#324c3c]">{applicant.gender} • {applicant.dateOfBirth}</dd>
+          <dd className="mb-0 mt-1 wrap-break-word text-[#324c3c]">{applicant.gender} • {applicant.dateOfBirth}</dd>
         </div>
       </dl>
 
@@ -175,7 +175,7 @@ function VolunteersPage() {
 
   return (
     <div className="space-y-3">
-      <section className="flex flex-col gap-2.5 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-2.5 rounded-[12px] border border-[#e8eee9] bg-white p-3 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:flex-row sm:items-center sm:justify-between">
         <label className="relative block min-w-0 flex-1 sm:max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#587264]" size={15} aria-hidden="true" />
           <span className="sr-only">Search volunteers by name, city, phone, or area</span>
@@ -194,7 +194,7 @@ function VolunteersPage() {
           <label className="flex items-center gap-2 text-[10px] font-medium text-[#476253]">
             Status:
             <select
-              className="h-9 min-w-[120px] rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] px-2.5 text-[11px] font-normal text-[#365442] outline-none focus:border-[#176b2d]"
+              className="h-9 min-w-30 rounded-[8px] border border-[#e8eee9] bg-[#fbfcfb] px-2.5 text-[11px] font-normal text-[#365442] outline-none focus:border-[#176b2d]"
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
             >

@@ -12,7 +12,7 @@ function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f5f8f6] px-4 py-8 text-[#123b27]">
-      <section className="w-full max-w-[360px] rounded-2xl border border-dashed border-[#9a87ff] bg-white px-4 py-5 shadow-[0_6px_24px_rgb(22_57_37_/_4%)] sm:px-5 sm:py-6">
+      <section className="w-full max-w-90 rounded-2xl border border-dashed border-[#9a87ff] bg-white px-4 py-5 shadow-[0_6px_24px_rgb(22_57_37/4%)] sm:px-5 sm:py-6">
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center justify-center gap-2.5">
             <span className="grid size-9 place-items-center rounded-[8px] bg-[#176b2d] text-white">
@@ -22,7 +22,7 @@ function LoginPage() {
           </div>
           <span className="mt-2 rounded-full bg-[#fff0df] px-2.5 py-1 text-[9px] font-semibold text-[#974d19]">Authorized Staff Only</span>
           <h1 className="mb-0 mt-3 text-base font-semibold text-[#123b27]">Admin Portal Sign In</h1>
-          <p className="mb-0 mt-1 max-w-[290px] text-[10px] leading-relaxed text-[#587264]">
+          <p className="mb-0 mt-1 max-w-72.5 text-[10px] leading-relaxed text-[#587264]">
             Manage tree orders, Union Councils, SafePay verifications, and volunteer applications.
           </p>
         </div>
@@ -63,7 +63,7 @@ function LoginPage() {
             </span>
           </label>
 
-          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
+          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
             <LockKeyhole size={14} aria-hidden="true" />
             Sign In to Admin Panel
           </button>

@@ -46,7 +46,7 @@ const initialTrees = [
 
 function TreeThumbnail({ name, theme }) {
   return (
-    <div className={`grid size-12 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-gradient-to-br ${theme} text-white shadow-inner sm:size-[52px]`} aria-label={`${name} tree illustration`} role="img">
+    <div className={`grid size-12 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-linear-to-br ${theme} text-white shadow-inner sm:size-13`} aria-label={`${name} tree illustration`} role="img">
       <Sprout size={24} strokeWidth={1.7} aria-hidden="true" />
     </div>
   )
@@ -98,7 +98,7 @@ function TreesPage() {
 
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(230px,0.82fr)_minmax(0,1.18fr)] lg:gap-4">
-      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
+      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
         <h2 className="m-0 text-[15px] font-semibold text-[#12602a] sm:text-base">Add New Tree</h2>
         <p className="mb-4 mt-1 text-[11px] leading-relaxed text-[#587264]">Publish a tree species to the citizen donation catalog.</p>
 
@@ -141,7 +141,7 @@ function TreesPage() {
           <label className="block text-[11px] font-medium text-[#254534]">
             Small Description
             <textarea
-              className="mt-1.5 min-h-[82px] w-full resize-y rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 py-2.5 text-xs font-normal leading-relaxed text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
+              className="mt-1.5 min-h-20.5 w-full resize-y rounded-[8px] border border-[#e8eee9] bg-[#f7faf8] px-3 py-2.5 text-xs font-normal leading-relaxed text-[#123b27] outline-none placeholder:text-[#86978c] focus:border-[#176b2d] focus:ring-2 focus:ring-[#176b2d]/10"
               placeholder="Fast-growing native shade tree ideal for neighborhood streets and schoolyards."
               value={description}
               onChange={(event) => {
@@ -152,7 +152,7 @@ function TreesPage() {
             />
           </label>
 
-          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
+          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
             <PlusCircle size={15} aria-hidden="true" />
             Add Tree to Catalog
           </button>
@@ -160,7 +160,7 @@ function TreesPage() {
         </form>
       </section>
 
-      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
+      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
         <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <h2 className="m-0 text-[15px] font-semibold text-[#12602a] sm:text-base">Previously Added Trees</h2>

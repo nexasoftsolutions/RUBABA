@@ -57,7 +57,7 @@ function AreasPage() {
 
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(230px,0.82fr)_minmax(0,1.18fr)] lg:gap-4">
-      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
+      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
         <h2 className="m-0 text-[15px] font-semibold text-[#12602a] sm:text-base">Add New Area (UC)</h2>
         <p className="mb-4 mt-1 text-[11px] leading-relaxed text-[#587264]">Add a Union Council or neighborhood directly to the donor area selector.</p>
 
@@ -102,7 +102,7 @@ function AreasPage() {
             </select>
           </label>
 
-          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
+          <button className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[8px] bg-[#176b2d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#125623] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176b2d]" type="submit">
             <ShieldCheck size={15} aria-hidden="true" />
             Add Area to List
           </button>
@@ -110,7 +110,7 @@ function AreasPage() {
         </form>
       </section>
 
-      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37_/_5%)] sm:p-5">
+      <section className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
         <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <h2 className="m-0 text-[15px] font-semibold text-[#12602a] sm:text-base">Added Areas (Union Councils)</h2>
