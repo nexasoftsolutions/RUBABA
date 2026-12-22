@@ -2,60 +2,33 @@ import { Eye, EyeOff, ArrowLeft, ShieldCheck, Award, Sparkles } from "lucide-rea
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router";
 import { supabase } from "@/lib/supabaseClient";
-import { useRouteId } from "../hooks/useRouteId";
+import { useRouteId } from "@/hooks/useRouteId";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import { useState } from "react";
-import PageSeo from "../Components/PageSeo";
+import PageSeo from "@/Components/PageSeo";
 
-export default function Login() {
+export default function SignUp() {
 
   const id = useRouteId();
   const navigate = useNavigate();
 
-  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
 
   const {
     register,
     handleSubmit,
-    watch,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
     mode: "onChange",
     delayError: 500,
     defaultValues: {
+      name: "",
       email: "",
       password: "",
     },
   });
-
-  const loginEmail = watch("email");
-  const loginPassword = watch("password");
-
-  const loginMutation = useMutation({
-    mutationFn: async ({ email, password }) => {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-
-      if (error) {
-        throw error;
-      }
-
-      return data;
-    },
-    onSuccess: () => navigate(`/dashboard/${id}`),
-    onError: (error) => setAuthError(error.message),
-  });
-
-  const isLoginDisabled =
-    !loginEmail?.trim() || !loginPassword || loginMutation.isPending;
-
-  const handleLoginSubmit = (credentials) => {
-    setAuthError("");
-    loginMutation.mutate(credentials);
-  };
 
   const handleGoogleLogin = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -70,11 +43,45 @@ export default function Login() {
     }
   };
 
+  const signupMutation = useMutation({
+    mutationFn: async ({ name, email, password }) => {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/login/${id}`,
+          data: { full_name: name },
+        },
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      return data;
+    },
+    onSuccess: (data) => {
+      if (!data.session) {
+        toast.info(
+          "Account created. Check your email to confirm it before signing in.",
+        );
+      }
+
+      navigate(`/auth/login/${id}`);
+    },
+    onError: (error) => setAuthError(error.message),
+  });
+
+  const handleRegister = ({ name, email, password }) => {
+    setAuthError("");
+    signupMutation.mutate({ name, email, password });
+  };
+
   return (
     <div className="min-h-screen flex flex-col justify-between bg-surface text-on-surface antialiased">
       <PageSeo
-        title="Log in | RUBABA"
-        description="Log in to your RUBABA account to manage your tree donations and planting updates."
+        title="Sign up | RUBABA"
+        description="Create a RUBABA account to plant trees, manage donations, and follow your impact."
       />
       <header className="lg:hidden sticky top-0 z-20 bg-surface-lowest/95 backdrop-blur-sm border-b border-outline-variant">
         <div className="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
@@ -94,6 +101,7 @@ export default function Login() {
               RUBABA
             </span>
           </Link>
+
           <div className="w-12" aria-hidden="true" />
         </div>
       </header>
@@ -121,12 +129,12 @@ export default function Login() {
 
               <div className="flex flex-col gap-3">
                 <h2 className="font-display text-3xl font-extrabold leading-tight text-balance">
-                  Every sapling you pledge builds a greener neighbourhood.
+                  Join thousands of citizens greening their Union Councils.
                 </h2>
                 <p className="font-body text-sm text-primary-container/90 leading-relaxed">
-                  One quick sign-in saves your donor details, keeps all your
-                  Union Council plantation records in one place, and generates
-                  instant digital certificates.
+                  Create your account once to pledge free or sponsored saplings,
+                  download digital plantation certificates, and track every tree
+                  in your dashboard.
                 </p>
               </div>
 
@@ -140,10 +148,11 @@ export default function Login() {
                   </span>
                   <div>
                     <p className="font-label text-sm font-semibold">
-                      1-Tap Google Sign In
+                      Fast 1-Time Registration
                     </p>
                     <p className="font-body text-xs text-primary-container/80">
-                      Returning donors skip re-typing details on future pledges.
+                      Sign up with Google or email in seconds—your details stay
+                      saved for future pledges.
                     </p>
                   </div>
                 </li>
@@ -157,10 +166,11 @@ export default function Login() {
                   </span>
                   <div>
                     <p className="font-label text-sm font-semibold">
-                      Verified Digital Certificates
+                      Personalized Digital Certificates
                     </p>
                     <p className="font-body text-xs text-primary-container/80">
-                      Download PDF/Image certificates with your unique Order ID.
+                      Dedicate trees to loved ones and share verified
+                      certificates on WhatsApp.
                     </p>
                   </div>
                 </li>
@@ -174,10 +184,11 @@ export default function Login() {
                   </span>
                   <div>
                     <p className="font-label text-sm font-semibold">
-                      Local Union Council Tracking
+                      Transparent Order Tracking
                     </p>
                     <p className="font-body text-xs text-primary-container/80">
-                      Assigned directly to verified nurseries in your area.
+                      Every order receives a unique ID assigned to your local
+                      Union Council nursery.
                     </p>
                   </div>
                 </li>
@@ -198,7 +209,7 @@ export default function Login() {
           <section className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
             <div className="w-full max-w-md mx-auto flex flex-col gap-6">
               <header className="flex flex-col items-center lg:items-start text-center lg:text-start gap-3">
-                <div className="hidden lg:hidden items-center gap-2">
+                <div className="hidden sm:flex lg:hidden items-center gap-2">
                   <span className="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
                     <img src="/logo.jpeg" alt="RUBABA Logo" className="w-full h-full object-contain rounded-md"/>
                   </span>
@@ -209,10 +220,10 @@ export default function Login() {
 
                 <div className="flex flex-col gap-1">
                   <h1 className="font-headline text-2xl sm:text-[26px] font-bold text-on-surface">
-                    Welcome back
+                    Create your account
                   </h1>
-                  <p className="font-body text-sm text-on-surface-variant">
-                    Sign in to track your planted trees & certificates.
+                  <p className="font-body text-sm text-on-surface-variant text-pretty">
+                    Register once to plant trees and save your certificates.
                   </p>
                 </div>
               </header>
@@ -250,31 +261,67 @@ export default function Login() {
               <div className="flex items-center gap-3" aria-hidden="true">
                 <div className="flex-1 h-px bg-outline-variant" />
                 <span className="font-label text-xs font-medium text-on-surface-variant">
-                  or continue with email
+                  or register with email
                 </span>
                 <div className="flex-1 h-px bg-outline-variant" />
               </div>
-
+              
               <form
-                onSubmit={handleSubmit(handleLoginSubmit)}
+                onSubmit={handleSubmit(handleRegister)}
                 noValidate
                 className="flex flex-col gap-4"
               >
                 <div className="flex flex-col gap-1.5">
                   <label
-                    htmlFor="login-email"
+                    htmlFor="signup-name"
+                    className="font-label text-xs font-semibold text-on-surface"
+                  >
+                    Full name
+                  </label>
+                  <input
+                    id="signup-name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={
+                      errors.name ? "signup-name-error" : undefined
+                    }
+                    {...register("name", {
+                      required: "Enter your name.",
+                      minLength: {
+                        value: 2,
+                        message: "Your name must be at least 2 characters.",
+                      },
+                    })}
+                    placeholder="Ayesha Khan"
+                    className="w-full min-h-12 px-4 py-3 rounded-xl bg-surface border border-outline-variant text-on-surface font-body text-sm placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  />
+                  {errors.name && (
+                    <p
+                      id="signup-name-error"
+                      className="font-body text-xs text-red-600"
+                    >
+                      {errors.name.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="signup-email"
                     className="font-label text-xs font-semibold text-on-surface"
                   >
                     Email address
                   </label>
                   <input
-                    id="login-email"
+                    id="signup-email"
                     type="email"
                     autoComplete="email"
                     required
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={
-                      errors.email ? "login-email-error" : undefined
+                      errors.email ? "signup-email-error" : undefined
                     }
                     {...register("email", {
                       required: "Enter your email address.",
@@ -288,7 +335,7 @@ export default function Login() {
                   />
                   {errors.email && (
                     <p
-                      id="login-email-error"
+                      id="signup-email-error"
                       className="font-body text-xs text-red-600"
                     >
                       {errors.email.message}
@@ -297,40 +344,36 @@ export default function Login() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <label
-                      htmlFor="login-password"
-                      className="font-label text-xs font-semibold text-on-surface"
-                    >
-                      Password
-                    </label>
-                    <Link
-                      to={`/auth/forgot-password/${id}`}
-                      className="font-label text-xs font-semibold text-primary hover:text-primary-hover transition-colors"
-                    >
-                      Forgot password?
-                    </Link>
-                  </div>
-
+                  <label
+                    htmlFor="signup-password"
+                    className="font-label text-xs font-semibold text-on-surface"
+                  >
+                    Create password
+                  </label>
                   <div className="relative">
                     <input
-                      id="login-password"
-                      type={showLoginPassword ? "text" : "password"}
-                      autoComplete="current-password"
+                      id="signup-password"
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      minLength={8}
                       required
                       aria-invalid={Boolean(errors.password)}
                       aria-describedby={
-                        errors.password ? "login-password-error" : undefined
+                        errors.password ? "signup-password-error" : undefined
                       }
                       {...register("password", {
-                        required: "Enter your password.",
+                        required: "Enter a password.",
+                        minLength: {
+                          value: 8,
+                          message: "Password must be at least 8 characters.",
+                        },
                       })}
-                      placeholder="Enter your password"
+                      placeholder="At least 8 characters"
                       className="w-full min-h-12 pl-4 pr-12 py-3 rounded-xl bg-surface border border-outline-variant text-on-surface font-body text-sm placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                     />
                     {errors.password && (
                       <p
-                        id="login-password-error"
+                        id="signup-password-error"
                         className="mt-1 font-body text-xs text-red-600"
                       >
                         {errors.password.message}
@@ -338,13 +381,13 @@ export default function Login() {
                     )}
                     <button
                       type="button"
-                      onClick={() => setShowLoginPassword((prev) => !prev)}
+                      onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={
-                        showLoginPassword ? "Hide password" : "Show password"
+                        showPassword ? "Hide password" : "Show password"
                       }
                       className="absolute right-2 top-1/2 hover:cursor-pointer -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"
                     >
-                      {showLoginPassword ? (
+                      {showPassword ? (
                         <EyeOff className="w-5 h-5" aria-hidden="true" />
                       ) : (
                         <Eye className="w-5 h-5" aria-hidden="true" />
@@ -361,21 +404,21 @@ export default function Login() {
 
                 <button
                   type="submit"
-                  disabled={isLoginDisabled}
+                  disabled={!isValid || signupMutation.isPending}
                   className="mt-1 w-full inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-xl bg-primary text-on-primary font-label text-[15px] font-semibold hover:bg-primary-hover active:scale-[0.99] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shadow-[0_4px_20px_rgba(0,0,0,0.05)] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {loginMutation.isPending ? "Signing in..." : "Log In"}
+                  {signupMutation.isPending ? "Creating account..." : "Create Account"}
                 </button>
               </form>
 
               <footer className="pt-4 border-t border-outline-variant text-center">
                 <p className="font-body text-sm text-on-surface-variant">
-                  New to RUBABA?
+                  Already have an account?
                   <Link
-                    to={`/auth/signup/${id}`}
+                    to={`/auth/login/${id}`}
                     className="font-label text-xs sm:text-sm font-semibold text-primary hover:text-primary-hover underline underline-offset-2 ml-1.5"
                   >
-                    Sign Up
+                    Log In
                   </Link>
                 </p>
               </footer>

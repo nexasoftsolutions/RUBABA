@@ -35,3 +35,6 @@ server/orderConfirmationEmail.js,api/_lib/emails/orderConfirmationEmail.js,moved
 api/payment-match.js,api/_lib/payment-match.js,moved
 ,jsconfig.json,new (@/* -> src/* for editors)
 src/lib/supaBaseClient.js,src/lib/supabaseClient.js,moved (case-only rename)
+src/Auth/ForgotPassword.jsx,src/features/auth/ForgotPassword.jsx,moved
+src/Auth/Login.jsx,src/features/auth/Login.jsx,moved
+src/Auth/Signup.jsx,src/features/auth/Signup.jsx,moved
