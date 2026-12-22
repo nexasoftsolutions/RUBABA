@@ -8,8 +8,8 @@ import {
   paidAmountMatches,
   readOrderId,
   readTrackerToken,
-} from './payment-match.js';
-import { sendOrderConfirmationEmail } from '../server/orderConfirmationEmail.js';
+} from './_lib/payment-match.js';
+import { sendOrderConfirmationEmail } from './_lib/emails/orderConfirmationEmail.js';
 
 export const config = { api: { bodyParser: false } };
 

@@ -1,27 +1,29 @@
 import { Navigate, Route, Routes, useLocation } from "react-router"
-import SelectDetailsPage from "./Components/SelectDetailsPage"
-import PrivacyPolicyPage from "./Components/PrivacyPolicyPage"
-import RefundPolicyPage from "./Components/RefundPolicyPage"
-import SelectAreaPage from "./Components/SelectAreaPage"
+import SelectDetailsPage from "@/features/trees/SelectDetailsPage"
+import PrivacyPolicyPage from "@/features/info/PrivacyPolicyPage"
+import RefundPolicyPage from "@/features/info/RefundPolicyPage"
+import SelectAreaPage from "@/features/trees/SelectAreaPage"
 import { useAuthSession } from "./hooks/useAuthSession"
-import TreesProducts from "./Components/TreesProducts"
-import VolunteerPage from "./Components/VolunteerPage"
-import ThankYouPage from "./Components/ThankyouPage"
-import { useEffect, useLayoutEffect } from "react"
-import ForgotPassword from "./Auth/ForgotPassword"
-import PaymentPage from "./Components/PaymentPage"
-import Technology from "./Components/Technology"
-import { supabase } from "./lib/supaBaseClient"
-import Solutions from "./Components/Solutions"
-import Dashboard from "./Components/Dashboard"
-import TermsPage from "./Components/TermsPage"
-import LandingPage from "./pages/LandingPage"
-import CartPage from "./Components/CartPage"
-import Engage from "./Components/Engage"
+import TreesProducts from "@/features/trees/TreesProducts"
+import VolunteerPage from "@/features/info/VolunteerPage"
+import ThankYouPage from "@/features/trees/ThankyouPage"
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react"
+import ForgotPassword from "@/features/auth/ForgotPassword"
+import PaymentPage from "@/features/trees/PaymentPage"
+import Technology from "@/features/info/Technology"
+import { supabase } from "@/lib/supabaseClient"
+import Solutions from "@/features/info/Solutions"
+import Dashboard from "@/features/dashboard/Dashboard"
+import TermsPage from "@/features/info/TermsPage"
+import LandingPage from "@/features/home/LandingPage"
+import CartPage from "@/features/trees/CartPage"
+import Engage from "@/features/info/Engage"
 import { toast } from "react-toastify"
-import About from "./Components/About"
-import SignUp from "./Auth/Signup"
-import Login from "./Auth/Login"
+import About from "@/features/info/About"
+import SignUp from "@/features/auth/Signup"
+import Login from "@/features/auth/Login"
+
+const AdminRoutes = lazy(() => import("./admin/routes.jsx"))
 
 const App = () => {
 
@@ -84,6 +86,8 @@ const App = () => {
         <Route path="/select-details/:id" element={<SelectDetailsPage/>} />
         <Route path="/process-payment/:id" element={<PaymentPage/>} />
         <Route path="/thankyou/:id" element={<ThankYouPage/>} />
+
+        <Route path="/admin/*" element={<Suspense fallback={null}><AdminRoutes/></Suspense>} />
       </Routes>
     </>
   )

@@ -1,6 +1,6 @@
 import process from 'node:process';
 import { createClient } from '@supabase/supabase-js';
-import { readOrderTrackers } from './payment-match.js';
+import { readOrderTrackers } from './_lib/payment-match.js';
 
 const paymentMethods = new Set(['card', 'jazzcash', 'easypaisa']);
 

@@ -1,0 +1,65 @@
+old_path,new_path,action
+admin:.gitignore,,removed-shell(RUBABA .gitignore already covers node_modules/dist/logs/editor files)
+admin:README.md,docs/admin-README.md,moved
+admin:eslint.config.js,,removed-duplicate(identical to eslint.config.js apart from line endings)
+admin:index.html,,removed-shell(admin entry page; app now mounts at /admin/* inside RUBABA index.html; favicon kept in src/admin/assets)
+admin:package-lock.json,,merged-into:package-lock.json
+admin:package.json,,merged-into:package.json
+admin:public/favicon.svg,src/admin/assets/favicon.svg,moved
+admin:public/icons.svg,src/admin/assets/icons.svg,moved
+admin:src/App.jsx,src/admin/AdminLayout.jsx,merged-into:src/admin/AdminLayout.jsx (layout; Routes->Outlet; paths /admin/*) + src/admin/routes.jsx (routes) + src/admin/components/SectionPlaceholder.jsx (unused helper kept)
+admin:src/Components/AreasPage.jsx,src/admin/pages/AreasPage.jsx,moved
+admin:src/Components/Dashboard.jsx,src/admin/pages/Dashboard.jsx,moved
+admin:src/Components/Header.jsx,src/admin/components/Header.jsx,moved
+admin:src/Components/LoginPage.jsx,src/admin/pages/LoginPage.jsx,moved
+admin:src/Components/OrdersPage.jsx,src/admin/pages/OrdersPage.jsx,moved (initialOrders -> src/admin/data/orders.js; exportCsv/exportAllOrdersCsv -> src/admin/lib/exportOrdersCsv.js; approved by user)
+admin:src/Components/ReportsPage.jsx,src/admin/pages/ReportsPage.jsx,moved
+admin:src/Components/SafePayPage.jsx,src/admin/pages/SafePayPage.jsx,moved
+admin:src/Components/Sidebar.jsx,src/admin/components/Sidebar.jsx,moved
+admin:src/Components/TreesPage.jsx,src/admin/pages/TreesPage.jsx,moved
+admin:src/Components/VolunteersPage.jsx,src/admin/pages/VolunteersPage.jsx,moved
+admin:src/assets/hero.png,src/admin/assets/hero.png,moved
+admin:src/assets/react.svg,src/admin/assets/react.svg,moved
+admin:src/assets/vite.svg,src/admin/assets/vite.svg,moved
+admin:src/index.css,src/admin/admin.css,moved (second @import "tailwindcss" dropped: RUBABA index.css loads Tailwind once; adds .admin-root default font)
+admin:src/main.jsx,,removed-shell(providers QueryClient/BrowserRouter/ToastContainer already in RUBABA src/main.jsx with identical settings)
+admin:vercel.json,,removed-duplicate(identical to vercel.json apart from whitespace)
+admin:vite.config.js,,removed-duplicate(same plugins as vite.config.js)
+,src/admin/routes.jsx,new (all /admin/* routes)
+,src/admin/AdminRoute.jsx,new (design-phase guard with TODO role check)
+,src/admin/components/SectionPlaceholder.jsx,new (moved unchanged from admin src/App.jsx)
+,src/admin/data/orders.js,new (moved unchanged from admin OrdersPage.jsx)
+,src/admin/lib/exportOrdersCsv.js,new (moved unchanged from admin OrdersPage.jsx)
+,.env.example,new (names only)
+server/orderConfirmationEmail.js,api/_lib/emails/orderConfirmationEmail.js,moved
+api/payment-match.js,api/_lib/payment-match.js,moved
+,jsconfig.json,new (@/* -> src/* for editors)
+src/lib/supaBaseClient.js,src/lib/supabaseClient.js,moved (case-only rename)
+src/Auth/ForgotPassword.jsx,src/features/auth/ForgotPassword.jsx,moved
+src/Auth/Login.jsx,src/features/auth/Login.jsx,moved
+src/Auth/Signup.jsx,src/features/auth/Signup.jsx,moved
+src/Components/TreesProducts.jsx,src/features/trees/TreesProducts.jsx,moved
+src/Components/CartPage.jsx,src/features/trees/CartPage.jsx,moved
+src/Components/SelectAreaPage.jsx,src/features/trees/SelectAreaPage.jsx,moved
+src/Components/SelectDetailsPage.jsx,src/features/trees/SelectDetailsPage.jsx,moved
+src/Components/PaymentPage.jsx,src/features/trees/PaymentPage.jsx,moved
+src/Components/ThankyouPage.jsx,src/features/trees/ThankyouPage.jsx,moved
+src/pages/LandingPage.jsx,src/features/home/LandingPage.jsx,moved
+src/Components/Dashboard.jsx,src/features/dashboard/Dashboard.jsx,moved
+src/Components/About.jsx,src/features/info/About.jsx,moved
+src/Components/Engage.jsx,src/features/info/Engage.jsx,moved
+src/Components/Solutions.jsx,src/features/info/Solutions.jsx,moved
+src/Components/Technology.jsx,src/features/info/Technology.jsx,moved
+src/Components/TermsPage.jsx,src/features/info/TermsPage.jsx,moved
+src/Components/PrivacyPolicyPage.jsx,src/features/info/PrivacyPolicyPage.jsx,moved
+src/Components/RefundPolicyPage.jsx,src/features/info/RefundPolicyPage.jsx,moved
+src/Components/PolicyLayout.jsx,src/features/info/PolicyLayout.jsx,moved
+src/Components/VolunteerPage.jsx,src/features/info/VolunteerPage.jsx,moved
+src/Components/Footer.jsx,src/Components/layout/Footer.jsx,moved
+src/Components/PageSeo.jsx,src/Components/layout/PageSeo.jsx,moved
+src/Components/ProfileMenu.jsx,src/Components/layout/ProfileMenu.jsx,moved
+src/Components/layout/Footer.jsx,src/components/layout/Footer.jsx,moved (case-only folder rename)
+src/Components/layout/PageSeo.jsx,src/components/layout/PageSeo.jsx,moved (case-only folder rename)
+src/Components/layout/ProfileMenu.jsx,src/components/layout/ProfileMenu.jsx,moved (case-only folder rename)
+src/Components/sections/PageKit.jsx,src/components/sections/PageKit.jsx,moved (case-only folder rename)
+,supabase/README.md,new (placeholder: how to add migrations; supabase/ did not exist, no migration files to keep)

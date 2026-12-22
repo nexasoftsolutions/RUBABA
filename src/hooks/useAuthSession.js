@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supaBaseClient';
+import { supabase } from '@/lib/supabaseClient';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 

@@ -26,3 +26,6 @@ dist-ssr
 .env.local
 .vercel
 .env*
+
+# env template (names only, no values) must be committed
+!.env.example
