@@ -4,9 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouteId } from "@/hooks/useRouteId";
 import { createOrder } from "@/lib/createOrder";
 import { clearCart } from "@/store/cartSlice";
+import PageSeo from "@/components/PageSeo";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import PageSeo from "@/components/layout/PageSeo";
 
 export default function SelectDetailsPage() {
 

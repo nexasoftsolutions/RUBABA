@@ -1,4 +1,4 @@
-import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/components/sections/PageKit';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/components/PageKit';
 import { Award, BadgeCheck, Bird, Droplets, HandCoins, Leaf, Newspaper, Sprout, Star, Trophy, Wind } from 'lucide-react';
 import { usePublicDonatedTreeCount } from '@/hooks/usePublicDonatedTreeCount';
 import { useScrollToSlug } from '@/hooks/useScrollToSlug';
@@ -7,8 +7,8 @@ import { useLocation, Link } from 'react-router';
 import { useRouteId } from '@/hooks/useRouteId';
 import LandingPage from '@/features/home/LandingPage';
 import { routePaths } from '@/data/navMenu';
-import PageSeo from '@/components/layout/PageSeo';
-import Footer from '@/components/layout/Footer';
+import PageSeo from '@/components/PageSeo';
+import Footer from '@/components/Footer';
 
 const GROUP = {
   title: 'About',

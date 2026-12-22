@@ -6,8 +6,8 @@ import {
   normalizeReporterPayment,
   paidAmountMatches,
   readOrderId,
-} from './_lib/payment-match.js';
-import { sendOrderConfirmationEmail } from './_lib/emails/orderConfirmationEmail.js';
+} from './payment-match.js';
+import { sendOrderConfirmationEmail } from '../server/orderConfirmationEmail.js';
 
 const SAFEPAY_ENVIRONMENTS = {
   sandbox: 'https://sandbox.api.getsafepay.com',

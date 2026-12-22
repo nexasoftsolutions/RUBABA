@@ -1,5 +1,5 @@
 // Moved unchanged from pages/OrdersPage.jsx (a component file may only export components).
-import { initialOrders } from '@/admin/data/orders.js'
+import { initialOrders } from '@/features/admin/data/orders.js'
 
 export function exportCsv(orders) {
   const headers = ['Order ID', 'Date', 'Donor', 'Phone', 'Union Council', 'Trees', 'Payment', 'Status']

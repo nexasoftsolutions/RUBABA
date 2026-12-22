@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ArrowDownToLine, CheckCircle2, ChevronDown, Search } from 'lucide-react'
-import { initialOrders } from '@/admin/data/orders.js'
-import { exportCsv } from '@/admin/lib/exportOrdersCsv.js'
+import { initialOrders } from '@/features/admin/data/orders.js'
+import { exportCsv } from '@/features/admin/lib/exportOrdersCsv.js'
 
 const statusStyles = {
   Paid: 'bg-[#e7f4e9] text-[#17632c]',

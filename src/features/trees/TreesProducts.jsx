@@ -2,13 +2,13 @@ import { Trees, User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight
 import { changeCartItem, clearCart } from "@/store/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect, useMemo } from "react";
+import ProfileMenu from "@/components/ProfileMenu";
+import { useQuery } from "@tanstack/react-query";
 import { useRouteId } from "@/hooks/useRouteId";
 import { supabase } from "@/lib/supabaseClient";
-import { useQuery } from "@tanstack/react-query";
-import ProfileMenu from "@/components/layout/ProfileMenu";
+import PageSeo from "@/components/PageSeo";
+import Footer from "@/components/Footer";
 import { Link } from "react-router";
-import Footer from "@/components/layout/Footer";
-import PageSeo from "@/components/layout/PageSeo";
 
 const CATEGORIES = [
   { id: "all", label: "All Trees" },

@@ -4,8 +4,8 @@ import { supabase } from "@/lib/supabaseClient";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 import { useState } from "react";
-import PageSeo from "@/components/layout/PageSeo";
-import Footer from "@/components/layout/Footer";
+import PageSeo from "@/components/PageSeo";
+import Footer from "@/components/Footer";
 
 const faqs = [
   {

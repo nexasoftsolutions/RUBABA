@@ -3,10 +3,10 @@ import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router";
 import { supabase } from "@/lib/supabaseClient";
 import { useRouteId } from "@/hooks/useRouteId";
+import PageSeo from "@/components/PageSeo";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useState } from "react";
-import PageSeo from "@/components/layout/PageSeo";
 
 export default function SignUp() {
 

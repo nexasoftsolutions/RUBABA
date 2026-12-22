@@ -6,9 +6,9 @@ import { SOLUTIONS_GROUP } from '@/features/info/Solutions';
 import { supabase  } from '@/lib/supabaseClient';
 import { Link, useLocation } from 'react-router';
 import { useRouteId } from '@/hooks/useRouteId';
-import PageSeo from '@/components/layout/PageSeo';
+import PageSeo from '@/components/PageSeo';
 import { navPath } from '@/data/navMenu';
-import Footer from '@/components/layout/Footer';
+import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
 
 const fadeUp   = { hidden: { opacity: 0, y: 36 },  show: { opacity: 1, y: 0,  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } } };

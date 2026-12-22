@@ -1,11 +1,11 @@
 import { Home, CheckCircle2, Copy, Check, Trees, Download, Share2, Loader2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { useRouteId } from '@/hooks/useRouteId';
 import { useQuery } from '@tanstack/react-query';
+import { useRouteId } from '@/hooks/useRouteId';
 import { supabase } from '@/lib/supabaseClient';
+import PageSeo from '@/components/PageSeo';
 import { toBlob } from 'html-to-image';
-import PageSeo from '@/components/layout/PageSeo';
 
 const formatCertificateDate = (value) => {
   if (!value) return 'Unavailable';

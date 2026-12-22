@@ -1,12 +1,12 @@
 import { LogOut, Plus, Leaf, Download, MapPin, Calendar } from "lucide-react";
 import { useNavigate, useSearchParams, Link } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import ProfileMenu from "@/components/ProfileMenu";
 import { useRouteId } from "@/hooks/useRouteId";
 import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useState } from "react";
-import ProfileMenu from "@/components/layout/ProfileMenu";
-import PageSeo from "@/components/layout/PageSeo";
-import Footer from "@/components/layout/Footer";
+import PageSeo from "@/components/PageSeo";
+import Footer from "@/components/Footer";
 
 const formatOrderTrees = (trees) => {
   if (!Array.isArray(trees) || trees.length === 0) return "Tree donation";

@@ -1,12 +1,12 @@
 import { Camera, ScanEye, CloudRain, Globe, LayoutDashboard, Map, MessageCircle, Ruler, FileBarChart, BadgeCheck, CheckCircle2 } from 'lucide-react';
-import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/components/sections/PageKit';
+import { PageHero, SectionNav, Section, SectionHeading, ImageCard, IconCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/components/PageKit';
 import { useScrollToSlug } from '@/hooks/useScrollToSlug';
 import { PK, pkImg } from '@/data/pakistanImages';
 import { useRouteId } from '@/hooks/useRouteId';
 import LandingPage from '@/features/home/LandingPage';
 import { useParams } from 'react-router';
-import PageSeo from '@/components/layout/PageSeo';
-import Footer from '@/components/layout/Footer';
+import PageSeo from '@/components/PageSeo';
+import Footer from '@/components/Footer';
 
 export const TECHNOLOGY_GROUP = {
   title: 'Technology & Research',
