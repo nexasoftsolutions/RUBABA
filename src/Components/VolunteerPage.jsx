@@ -1,6 +1,6 @@
 import { ArrowLeft, CheckCircle2, Clock3, Leaf, MapPin, Minus, Plus } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
-import { supabase } from "../lib/supaBaseClient";
+import { supabase } from "@/lib/supabaseClient";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 import { useState } from "react";

@@ -4,7 +4,7 @@ import { useScrollToSlug } from '../hooks/useScrollToSlug';
 import { useMutation } from '@tanstack/react-query';
 import { PK, pkImg } from '../data/pakistanImages';
 import { useLocation, Link } from 'react-router';
-import { supabase } from '../lib/supaBaseClient';
+import { supabase } from '@/lib/supabaseClient';
 import { useRouteId } from '../hooks/useRouteId';
 import LandingPage from '../pages/LandingPage';
 import { routePaths } from '../data/navMenu';

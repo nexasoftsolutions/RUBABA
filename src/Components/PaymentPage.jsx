@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router";
 import { createOrder } from "../lib/createOrder";
-import { supabase } from "../lib/supaBaseClient";
+import { supabase } from "@/lib/supabaseClient";
 import { useRouteId } from "../hooks/useRouteId";
 import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";

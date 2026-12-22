@@ -34,3 +34,4 @@ admin:vite.config.js,,removed-duplicate(same plugins as vite.config.js)
 server/orderConfirmationEmail.js,api/_lib/emails/orderConfirmationEmail.js,moved
 api/payment-match.js,api/_lib/payment-match.js,moved
 ,jsconfig.json,new (@/* -> src/* for editors)
+src/lib/supaBaseClient.js,src/lib/supabaseClient.js,moved (case-only rename)

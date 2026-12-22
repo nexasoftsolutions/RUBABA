@@ -1,7 +1,7 @@
 import { Eye, EyeOff, ArrowLeft, ShieldCheck, Award, Sparkles } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router";
-import { supabase } from "../lib/supaBaseClient";
+import { supabase } from "@/lib/supabaseClient";
 import { useRouteId } from "../hooks/useRouteId";
 import { useForm } from "react-hook-form";
 import { useState } from "react";

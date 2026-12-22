@@ -3,7 +3,7 @@ import { changeCartItem, clearCart } from "../store/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect, useMemo } from "react";
 import { useRouteId } from "../hooks/useRouteId";
-import { supabase } from "../lib/supaBaseClient";
+import { supabase } from "@/lib/supabaseClient";
 import { useQuery } from "@tanstack/react-query";
 import ProfileMenu from "./ProfileMenu";
 import { Link } from "react-router";

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '../lib/supaBaseClient';
+import { supabase } from '@/lib/supabaseClient';
 import { toBlob } from 'html-to-image';
 import PageSeo from './PageSeo';
 

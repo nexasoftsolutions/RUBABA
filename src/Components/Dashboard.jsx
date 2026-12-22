@@ -2,7 +2,7 @@ import { LogOut, Plus, Leaf, Download, MapPin, Calendar } from "lucide-react";
 import { useNavigate, useSearchParams, Link } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouteId } from "../hooks/useRouteId";
-import { supabase } from "../lib/supaBaseClient";
+import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useState } from "react";
 import ProfileMenu from "./ProfileMenu";
 import PageSeo from "./PageSeo";

@@ -3,7 +3,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useState, useRef, useEffect } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router';
-import { supabase } from '../lib/supaBaseClient';
+import { supabase } from '@/lib/supabaseClient';
 import { useRouteId } from '../hooks/useRouteId';
 import PageSeo from '../Components/PageSeo';
 

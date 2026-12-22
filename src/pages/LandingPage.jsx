@@ -3,7 +3,7 @@ import { usePublicDonatedTreeCount } from '../hooks/usePublicDonatedTreeCount';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { TECHNOLOGY_GROUP } from '../Components/Technology';
 import { SOLUTIONS_GROUP } from '../Components/Solutions';
-import { supabase  } from '../lib/supaBaseClient';
+import { supabase  } from '@/lib/supabaseClient';
 import { Link, useLocation } from 'react-router';
 import { useRouteId } from '../hooks/useRouteId';
 import PageSeo from '../Components/PageSeo';
