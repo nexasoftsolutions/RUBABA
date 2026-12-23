@@ -21,7 +21,8 @@ function AdminLayout() {
 
   const { pathname } = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const currentPage = pageDetails[pathname] || pageDetails['/admin/dashboard']
+  const pagePath = `/admin/${pathname.split('/')[2] || 'dashboard'}`
+  const currentPage = pageDetails[pagePath] || pageDetails['/admin/dashboard']
 
   if (LOGIN_PATHS.includes(pathname)) {
     return (
@@ -46,7 +47,7 @@ function AdminLayout() {
           title={currentPage.title}
           description={currentPage.description}
           onMenuClick={() => setSidebarOpen(true)}
-          onExport={pathname === '/admin/orders' ? exportAllOrdersCsv : undefined}
+          onExport={pagePath === '/admin/orders' ? exportAllOrdersCsv : undefined}
           exportLabel={currentPage.exportLabel}
           showAction={currentPage.showAction}
         />

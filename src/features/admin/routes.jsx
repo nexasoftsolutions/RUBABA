@@ -17,13 +17,13 @@ function AdminRoutes() {
         <Route index element={<LoginPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route element={<AdminRoute />}>
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="orders" element={<OrdersPage />} />
-          <Route path="trees" element={<TreesPage />} />
-          <Route path="areas" element={<AreasPage />} />
-          <Route path="volunteers" element={<VolunteersPage />} />
-          <Route path="safepay" element={<SafePayPage />} />
-          <Route path="reports" element={<ReportsPage />} />
+          <Route path="dashboard/:id?" element={<Dashboard />} />
+          <Route path="orders/:id?" element={<OrdersPage />} />
+          <Route path="trees/:id?" element={<TreesPage />} />
+          <Route path="areas/:id?" element={<AreasPage />} />
+          <Route path="volunteers/:id?" element={<VolunteersPage />} />
+          <Route path="safepay/:id?" element={<SafePayPage />} />
+          <Route path="reports/:id?" element={<ReportsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
       </Route>

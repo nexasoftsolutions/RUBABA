@@ -1,4 +1,5 @@
 import { Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { getAdminRouteId } from '../adminRouteId.js'
 import { useMutation } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabaseClient'
 import { useEffect, useState } from 'react'
@@ -35,7 +36,7 @@ function LoginPage() {
 
       return data.user
     },
-    onSuccess: () => navigate('/admin/dashboard', { replace: true }),
+    onSuccess: (user) => navigate(`/admin/dashboard/${getAdminRouteId(user)}`, { replace: true }),
   })
 
   const googleLoginMutation = useMutation({
@@ -66,7 +67,7 @@ function LoginPage() {
       if (!user) return
 
       if (user.app_metadata?.role === 'admin') {
-        navigate('/admin/dashboard', { replace: true })
+        navigate(`/admin/dashboard/${getAdminRouteId(user)}`, { replace: true })
         return
       }
 

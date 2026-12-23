@@ -3,8 +3,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 const SESSION_DURATION_MS = 3 * 60 * 60 * 1000;
+const ADMIN_SESSION_DURATION_MS = 2 * 24 * 60 * 60 * 1000;
 const LEGACY_LOGIN_TIME_KEY = 'sabz_login_time';
 const loginTimeKey = (userId) => `sabz_login_time:${userId}`;
+const sessionDuration = (user) =>
+  user?.app_metadata?.role === 'admin'
+    ? ADMIN_SESSION_DURATION_MS
+    : SESSION_DURATION_MS;
 
 export function useAuthSession() {
   const [user, setUser] = useState(null);
@@ -46,10 +51,10 @@ export function useAuthSession() {
       );
     };
 
-    const scheduleExpiration = (signedInAt) => {
+    const scheduleExpiration = (signedInAt, user) => {
       clearTimer();
       const remainingTime =
-        signedInAt + SESSION_DURATION_MS - Date.now();
+        signedInAt + sessionDuration(user) - Date.now();
 
       if (remainingTime <= 0) {
         timeoutId = window.setTimeout(() => {
@@ -92,7 +97,7 @@ export function useAuthSession() {
       localStorage.removeItem(LEGACY_LOGIN_TIME_KEY);
       setUser(session.user);
       setLoading(false);
-      scheduleExpiration(signedInAt);
+      scheduleExpiration(signedInAt, session.user);
     };
 
     const {
@@ -127,7 +132,7 @@ export function useAuthSession() {
         localStorage.removeItem(LEGACY_LOGIN_TIME_KEY);
         setUser(session.user);
         setLoading(false);
-        scheduleExpiration(signedInAt);
+        scheduleExpiration(signedInAt, session.user);
         return;
       }
 

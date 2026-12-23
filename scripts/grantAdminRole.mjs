@@ -1,6 +1,6 @@
 import { createInterface } from 'node:readline/promises'
-import { stdin, stdout } from 'node:process'
 import { createClient } from '@supabase/supabase-js'
+import { stdin, stdout } from 'node:process'
 
 const { argv, env } = globalThis.process
 const userId = argv[2]
