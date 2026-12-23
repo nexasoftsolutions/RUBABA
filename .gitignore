@@ -26,6 +26,7 @@ dist-ssr
 .env.local
 .vercel
 .env*
+.env.local.admin
 
 # kept locally only, not on GitHub
 docs/

@@ -2,14 +2,14 @@ import { ArrowLeft, Lock, CreditCard, Smartphone, ShieldCheck, Trees } from "luc
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import PageSeo from "@/components/PageSeo";
 import { Link, useLocation } from "react-router";
-import Footer from "@/components/Footer";
 import { createOrder } from "@/lib/createOrder";
 import { supabase } from "@/lib/supabaseClient";
 import { useRouteId } from "@/hooks/useRouteId";
+import PageSeo from "@/components/PageSeo";
 import { useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
+import Footer from "@/components/Footer";
 
 const CHECKOUT_HOST =
   import.meta.env.VITE_SAFEPAY_CHECKOUT_HOST || "sandbox.api.getsafepay.com";

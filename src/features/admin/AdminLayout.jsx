@@ -1,5 +1,5 @@
-import { Outlet, useLocation } from 'react-router'
 import { exportAllOrdersCsv } from './lib/exportOrdersCsv.js'
+import { Outlet, useLocation } from 'react-router'
 import Sidebar from './components/Sidebar.jsx'
 import Header from './components/Header.jsx'
 import { useState } from 'react'
@@ -15,7 +15,6 @@ const pageDetails = {
   '/admin/reports': { title: 'Monthly Reports', description: 'Export monthly donation and plantation summaries in CSV or Excel format.', showAction: false },
 }
 
-// Paths that showed the login screen without the admin shell (were "/" and "/login" in the admin repo).
 const LOGIN_PATHS = ['/admin', '/admin/', '/admin/login']
 
 function AdminLayout() {
@@ -37,12 +36,12 @@ function AdminLayout() {
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       {sidebarOpen && (
         <button
-          className="fixed inset-0 z-[25] border-0 bg-[#0d2216]/40 md:hidden"
+          className="fixed inset-0 z-25 border-0 bg-[#0d2216]/40 md:hidden"
           aria-label="Close navigation"
           onClick={() => setSidebarOpen(false)}
         />
       )}
-      <div className="min-h-screen md:ml-[220px] lg:ml-[248px]">
+      <div className="min-h-screen md:ml-55 lg:ml-62">
         <Header
           title={currentPage.title}
           description={currentPage.description}

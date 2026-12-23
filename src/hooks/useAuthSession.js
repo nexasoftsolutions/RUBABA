@@ -40,7 +40,10 @@ export function useAuthSession() {
       activeUserId = undefined;
       setUser(null);
       setLoading(false);
-      navigate('/', { replace: true });
+      navigate(
+        window.location.pathname.startsWith('/admin') ? '/admin/login' : '/',
+        { replace: true },
+      );
     };
 
     const scheduleExpiration = (signedInAt) => {
@@ -105,7 +108,10 @@ export function useAuthSession() {
         expirationInProgress = false;
         setUser(null);
         setLoading(false);
-        navigate('/', { replace: true });
+        navigate(
+          window.location.pathname.startsWith('/admin') ? '/admin/login' : '/',
+          { replace: true },
+        );
         return;
       }
 

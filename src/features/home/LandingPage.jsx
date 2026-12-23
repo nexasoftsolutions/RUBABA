@@ -305,7 +305,8 @@ export default function HomePage({ headerOnly = false, children }) {
       const ucResult = await supabase
         .from('union_councils')
         .select('id', { count: 'exact', head: true })
-        .eq('province', 'Punjab');
+        .eq('province', 'Punjab')
+        .eq('is_active', true);
 
       if (!isMounted) return;
 

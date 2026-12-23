@@ -1,13 +1,15 @@
 import { Navigate, Outlet } from 'react-router'
 import { useAuthSession } from '@/hooks/useAuthSession'
 
-// Design-phase guard: only requires a signed-in user so the admin design can be viewed.
-// TODO: check profiles.role === 'admin' (comes later with the database work).
 function AdminRoute() {
   const { user, loading } = useAuthSession()
 
-  if (loading) return null
-  if (!user) return <Navigate to="/admin/login" replace />
+  if (loading) {
+    return <p className="p-6 text-sm text-[#587264]" role="status">Checking admin access…</p>
+  }
+  if (user?.app_metadata?.role !== 'admin') {
+    return <Navigate to="/admin/login" replace />
+  }
 
   return <Outlet />
 }

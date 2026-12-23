@@ -3,9 +3,9 @@ import { Link, useLocation } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useRouteId } from '@/hooks/useRouteId';
 import { supabase } from '@/lib/supabaseClient';
-import { useState, useMemo } from 'react';
-import Footer from '@/components/Footer';
 import PageSeo from '@/components/PageSeo';
+import Footer from '@/components/Footer';
+import { useState, useMemo } from 'react';
 
 const EMPTY_AREAS = [];
 
@@ -25,7 +25,8 @@ export default function SelectAreaPage() {
       const { data, error } = await supabase
         .from('union_councils')
         .select('id, uc_code, uc_name, tehsil, province')
-        .eq('province', 'Punjab');
+        .eq('province', 'Punjab')
+        .eq('is_active', true);
 
       if (error) throw error;
 
