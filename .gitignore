@@ -31,3 +31,6 @@ dist-ssr
 # kept locally only, not on GitHub
 docs/
 supabase/
+!supabase/
+!supabase/migrations/
+!supabase/migrations/*.sql

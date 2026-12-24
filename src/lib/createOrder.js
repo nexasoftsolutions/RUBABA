@@ -18,6 +18,7 @@ export async function createOrder(orderPayload) {
     .from('orders')
     .insert({
       user_id: user.id,
+      email: user.email,
       order_code: orderPayload.orderId,
       full_name: orderPayload.fullName,
       phone: orderPayload.phone,

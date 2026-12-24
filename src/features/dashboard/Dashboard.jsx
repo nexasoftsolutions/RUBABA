@@ -83,7 +83,7 @@ export default function Dashboard() {
           "id, order_code, status, trees, tehsil, union_council, plant_in_name, occasion, created_at"
         )
         .eq("user_id", userId)
-        .in("status", ["Paid", "Confirmed", "Pending Payment"])
+        .in("status", ["Paid", "Confirmed", "Pending Payment", "Cancelled"])
         .order("created_at", { ascending: false });
 
       if (error) throw error;
@@ -95,6 +95,8 @@ export default function Dashboard() {
   );
   const returnedOrderIsPaid =
     returnedOrder?.status === "Paid" || returnedOrder?.status === "Confirmed";
+  const returnedOrderCanBeVerified =
+    !returnedOrder || returnedOrder.status === "Pending Payment";
   const pendingOrder = (ordersQuery.data || []).find(
     (order) => order.status === "Pending Payment",
   );
@@ -109,6 +111,7 @@ export default function Dashboard() {
     ],
     enabled: Boolean(
       userId &&
+        returnedOrderCanBeVerified &&
         !returnedOrderIsPaid &&
         (justReturnedFromPayment || pendingOrder) &&
         (verifyOrderId || verifyTracker),
@@ -159,6 +162,7 @@ export default function Dashboard() {
 
   const shouldRefreshPaymentData =
     isConfirmingPayment &&
+    returnedOrderCanBeVerified &&
     !returnedOrderIsPaid &&
     paymentVerificationQuery.data?.status !== "Paid";
   const totalsQuery = useQuery({
@@ -496,11 +500,13 @@ export default function Dashboard() {
                     </span>
                     <span
                       className={`px-3 py-1 rounded-full font-label text-xs font-semibold ${
-                        order.status === "Paid"
+                        order.status === "Paid" || order.status === "Confirmed"
                           ? "bg-primary-container text-on-primary-container"
                           : order.status === "Pending Payment"
                             ? "bg-surface-container-low text-on-surface-variant"
-                            : "bg-secondary-container text-on-secondary-container"
+                            : order.status === "Cancelled"
+                              ? "bg-[#fff0df] text-[#974d19]"
+                              : "bg-secondary-container text-on-secondary-container"
                       }`}
                     >
                       {order.status}
@@ -553,6 +559,10 @@ export default function Dashboard() {
                   {order.status === "Pending Payment" ? (
                     <p className="font-label text-xs sm:text-sm font-semibold text-on-surface-variant">
                       Waiting for SafePay to confirm this payment.
+                    </p>
+                  ) : order.status === "Cancelled" ? (
+                    <p className="font-label text-xs sm:text-sm font-semibold text-[#974d19]">
+                      This order was cancelled. Contact RUBABA if you need help.
                     </p>
                   ) : (
                     <Link

@@ -3,6 +3,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { NavLink, useNavigate, useParams } from 'react-router'
 import { supabase } from '@/lib/supabaseClient'
 import { useState } from 'react'
+import {
+  getPendingSafePayCutoff,
+  PENDING_PAYMENTS_COUNT_QUERY_KEY,
+} from '@/features/admin/lib/safepayQueries.js'
 
 const navigation = [
   { label: 'Dashboard', to: '/admin/dashboard', Icon: LayoutDashboard },
@@ -10,7 +14,7 @@ const navigation = [
   { label: 'Trees', to: '/admin/trees', Icon: Sprout },
   { label: 'Areas (UCs)', to: '/admin/areas', Icon: Building2 },
   { label: 'Volunteers', to: '/admin/volunteers', Icon: UsersRound },
-  { label: 'SafePay', to: '/admin/safepay', Icon: WalletCards, count: '4', warning: true },
+  { label: 'SafePay', to: '/admin/safepay', Icon: WalletCards, warning: true },
   { label: 'Reports', to: '/admin/reports', Icon: FileText },
 ]
 
@@ -28,6 +32,22 @@ function Sidebar({ isOpen, onClose }) {
 
       if (error) throw error
       return data.user
+    },
+  })
+
+  const pendingSafePayCountQuery = useQuery({
+    queryKey: PENDING_PAYMENTS_COUNT_QUERY_KEY,
+    retry: false,
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from('orders')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'Pending Payment')
+        .lt('created_at', getPendingSafePayCutoff())
+
+      if (error) throw error
+      return count ?? 0
     },
   })
 
@@ -76,6 +96,19 @@ function Sidebar({ isOpen, onClose }) {
             <Icon size={16} aria-hidden="true" />
             <span className="text-[13px]">{label}</span>
             {count && <span className={`ml-auto rounded-full px-1.75 py-0.75 text-[10px] font-bold ${warning ? 'bg-[#fff0df] text-[#a45b20]' : 'bg-[#e4f2e7] text-[#176b2d]'}`}>{count}</span>}
+            {label === 'SafePay' && (
+              <span
+                className={`ml-auto rounded-full px-1.75 py-0.75 text-[10px] font-bold ${pendingSafePayCountQuery.isError || pendingSafePayCountQuery.data > 0 ? 'bg-[#fff0df] text-[#a45b20]' : 'bg-[#e4f2e7] text-[#176b2d]'}`}
+                aria-label={
+                  pendingSafePayCountQuery.isError
+                    ? `Could not load pending SafePay count: ${pendingSafePayCountQuery.error.message}`
+                    : `${pendingSafePayCountQuery.data ?? 0} pending SafePay orders`
+                }
+                title={pendingSafePayCountQuery.isError ? pendingSafePayCountQuery.error.message : undefined}
+              >
+                {pendingSafePayCountQuery.isLoading ? '…' : pendingSafePayCountQuery.isError ? '!' : pendingSafePayCountQuery.data}
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>

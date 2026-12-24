@@ -152,7 +152,7 @@ async function createCertificatePdf(order) {
     borderColor: PALE_GREEN,
     borderWidth: 2,
   });
-  drawCentered(page, 'SABZ CIVIC', 510, boldFont, 24, GREEN);
+  drawCentered(page, 'RUBABA', 510, boldFont, 24, GREEN);
   drawCentered(page, 'CERTIFICATE OF PLANTATION', 465, boldFont, 16, MUTED);
   drawCentered(page, 'Planted in the name of', 414, regularFont, 12, MUTED);
   drawCentered(page, honoree, 377, boldFont, 28, GREEN);
@@ -210,7 +210,7 @@ async function createReceiptPdf(order) {
   let page = document.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let y = PAGE_HEIGHT - 60;
 
-  page.drawText('SABZ CIVIC', {
+  page.drawText('RUBABA', {
     x: 48,
     y,
     font: boldFont,
@@ -225,7 +225,7 @@ async function createReceiptPdf(order) {
     size: 15,
     color: DARK,
   });
-  page.drawText('PAID', {
+  page.drawText(Number(order.total_price) > 0 ? 'PAID' : 'CONFIRMED', {
     x: PAGE_WIDTH - 93,
     y,
     font: boldFont,
@@ -309,7 +309,7 @@ async function createReceiptPdf(order) {
     color: PALE_GREEN,
   });
   y -= 27;
-  page.drawText('TOTAL PAID', {
+  page.drawText(Number(order.total_price) > 0 ? 'TOTAL PAID' : 'DONATION TOTAL', {
     x: 48,
     y,
     font: boldFont,
@@ -335,7 +335,7 @@ async function createReceiptPdf(order) {
   return Buffer.from(await document.save()).toString('base64');
 }
 
-export async function sendOrderConfirmationEmail(supabase, orderId) {
+export async function sendOrderConfirmationEmail(supabase, orderId, { idempotencyKey } = {}) {
   const apiKey = process.env.RESEND_API_KEY;
   const sender = process.env.ORDER_EMAIL_FROM;
   if (!apiKey || !sender) {
@@ -345,21 +345,34 @@ export async function sendOrderConfirmationEmail(supabase, orderId) {
   const { data: order, error: orderError } = await supabase
     .from('orders')
     .select(
-      'id, user_id, order_code, status, full_name, plant_in_name, occasion, union_council, tehsil, trees, total_price, created_at',
+      'id, user_id, email, order_code, status, full_name, plant_in_name, occasion, union_council, tehsil, trees, total_price, created_at, planting_proof_path',
     )
     .eq('id', orderId)
     .single();
   if (orderError) throw orderError;
-  if (!order || order.status !== 'Paid') {
-    throw new Error('Cannot send an order confirmation before payment is marked Paid.');
+  if (!order || !['Paid', 'Confirmed', 'Planted'].includes(order.status)) {
+    throw new Error('Cannot send an order confirmation before the order is confirmed.');
   }
 
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.admin.getUserById(order.user_id);
-  if (userError) throw userError;
-  if (!user?.email) throw new Error('The customer account has no email address.');
+  let recipientEmail = order.email;
+  if (!recipientEmail) {
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.admin.getUserById(order.user_id);
+    if (userError) throw userError;
+    recipientEmail = user?.email;
+  }
+  if (!recipientEmail) throw new Error('The customer account has no email address.');
+
+  let proofUrl = '';
+  if (order.planting_proof_path) {
+    const { data: proofData, error: proofError } = await supabase.storage
+      .from('order-planting-proofs')
+      .createSignedUrl(order.planting_proof_path, 30 * 24 * 60 * 60);
+    if (proofError) throw proofError;
+    proofUrl = proofData.signedUrl;
+  }
 
   const [certificatePdf, receiptPdf] = await Promise.all([
     createCertificatePdf(order),
@@ -368,6 +381,13 @@ export async function sendOrderConfirmationEmail(supabase, orderId) {
   const orderCode = order.order_code || order.id;
   const customerName = order.full_name || 'there';
   const trees = getTrees(order);
+  const totalLabel = Number(order.total_price) > 0 ? 'Total paid' : 'Donation total';
+  const confirmationText = Number(order.total_price) > 0
+    ? 'Your payment has been received and your tree order is confirmed. Your plantation certificate and order receipt are attached as PDF files.'
+    : 'Your tree donation order is confirmed. Your plantation certificate and order receipt are attached as PDF files.';
+  const proofSection = proofUrl
+    ? `<p style="margin:22px 0 0;line-height:1.6">Your planting photo is ready to view: <a href="${htmlEscape(proofUrl)}" style="color:#176b2d;font-weight:700">View plantation proof</a>. This secure link expires in 30 days.</p>`
+    : '';
   const treeRows = trees.length
     ? trees.map((tree) => `
         <tr>
@@ -379,21 +399,22 @@ export async function sendOrderConfirmationEmail(supabase, orderId) {
     <div style="background:#f5f8f5;padding:28px 12px;font-family:Arial,sans-serif;color:#202820">
       <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2ebe4;border-radius:16px;overflow:hidden">
         <div style="background:#1c5b2b;padding:24px 28px;color:#ffffff">
-          <div style="font-size:22px;font-weight:700">Sabz Civic</div>
+          <div style="font-size:22px;font-weight:700">RUBABA</div>
           <div style="margin-top:8px;font-size:14px">Your order is confirmed</div>
         </div>
         <div style="padding:28px">
           <p style="font-size:16px">Hello ${htmlEscape(customerName)},</p>
-          <p style="line-height:1.6">Your payment has been received and your tree order is confirmed. Your plantation certificate and order receipt are attached as PDF files.</p>
+          <p style="line-height:1.6">${confirmationText}</p>
           <p style="margin:22px 0 8px"><strong>Order ID:</strong> ${htmlEscape(orderCode)}</p>
           <p style="margin:0 0 18px"><strong>Planting area:</strong> ${htmlEscape([order.tehsil, order.union_council].filter(Boolean).join(' - ') || 'Unavailable')}</p>
           <table style="width:100%;border-collapse:collapse;font-size:14px">
             <thead><tr style="background:#eef6ef"><th style="padding:10px 12px;text-align:left">Trees</th><th style="padding:10px 12px;text-align:right">Amount</th></tr></thead>
             <tbody>${treeRows}</tbody>
-            <tfoot><tr><td style="padding:14px 12px;font-weight:700">Total paid</td><td style="padding:14px 12px;text-align:right;font-weight:700">${htmlEscape(formatAmount(order.total_price))}</td></tr></tfoot>
+            <tfoot><tr><td style="padding:14px 12px;font-weight:700">${totalLabel}</td><td style="padding:14px 12px;text-align:right;font-weight:700">${htmlEscape(formatAmount(order.total_price))}</td></tr></tfoot>
           </table>
+          ${proofSection}
           <p style="margin:24px 0 0;line-height:1.6">Thank you for helping grow a greener community.</p>
-          <p style="margin:18px 0 0;color:#637067;font-size:12px">Sabz Civic</p>
+          <p style="margin:18px 0 0;color:#637067;font-size:12px">RUBABA</p>
         </div>
       </div>
     </div>`;
@@ -402,20 +423,20 @@ export async function sendOrderConfirmationEmail(supabase, orderId) {
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
-      'Idempotency-Key': `order-confirmation/${order.id}`,
+      'Idempotency-Key': idempotencyKey || `order-confirmation/${order.id}`,
     },
     body: JSON.stringify({
       from: sender,
-      to: [user.email],
-      subject: `Your Sabz Civic order ${orderCode} is confirmed`,
+      to: [recipientEmail],
+      subject: `Your RUBABA order ${orderCode} is confirmed`,
       html,
       attachments: [
         {
-          filename: `Sabz-Civic-Plantation-Certificate-${orderCode}.pdf`,
+          filename: `RUBABA-Plantation-Certificate-${orderCode}.pdf`,
           content: certificatePdf,
         },
         {
-          filename: `Sabz-Civic-Order-Receipt-${orderCode}.pdf`,
+          filename: `RUBABA-Order-Receipt-${orderCode}.pdf`,
           content: receiptPdf,
         },
       ],
