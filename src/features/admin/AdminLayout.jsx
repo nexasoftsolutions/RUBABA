@@ -1,4 +1,3 @@
-import { exportAllOrdersCsv } from './lib/exportOrdersCsv.js'
 import { Outlet, useLocation } from 'react-router'
 import Sidebar from './components/Sidebar.jsx'
 import Header from './components/Header.jsx'
@@ -6,8 +5,8 @@ import { useState } from 'react'
 import './admin.css'
 
 const pageDetails = {
-  '/admin/dashboard': { title: 'Campaign Dashboard', description: 'Live overview of donations, planted trees, Union Councils, and SafePay status.' },
-  '/admin/orders': { title: 'Orders & Planting', description: 'Track every tree order, update statuses, upload planting proof photos, and export CSV.', exportLabel: 'Export CSV' },
+  '/admin/dashboard': { title: 'Campaign Dashboard', description: 'Live overview of donations, planted trees, Union Councils, and SafePay status.', showAction: false },
+  '/admin/orders': { title: 'Orders & Planting', description: 'Track confirmed tree orders, manage planting proof photos, and export the filtered list as Excel.', showAction: false },
   '/admin/trees': { title: 'Trees Catalog', description: 'Add new tree species with pricing and descriptions, or manage previously added trees.', showAction: false },
   '/admin/areas': { title: 'Areas & Union Councils', description: 'Add new Union Councils or cities and manage active plantation areas.', showAction: false },
   '/admin/volunteers': { title: 'Volunteer Applications', description: 'Review volunteer sign-ups, contact applicants on WhatsApp, or delete requests.', showAction: false },
@@ -47,7 +46,7 @@ function AdminLayout() {
           title={currentPage.title}
           description={currentPage.description}
           onMenuClick={() => setSidebarOpen(true)}
-          onExport={pagePath === '/admin/orders' ? exportAllOrdersCsv : undefined}
+          onExport={undefined}
           exportLabel={currentPage.exportLabel}
           showAction={currentPage.showAction}
         />

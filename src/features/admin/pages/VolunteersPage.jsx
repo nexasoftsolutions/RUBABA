@@ -162,7 +162,9 @@ function VolunteerCard({ applicant, onApprove, onDelete, isApproving, isDeleting
 }
 
 function VolunteersPage() {
+
   const [applicantPendingDelete, setApplicantPendingDelete] = useState(null)
+  
   const queryClient = useQueryClient()
   const { register, control } = useForm({
     defaultValues: {

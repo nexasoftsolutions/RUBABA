@@ -39,6 +39,7 @@ function formatDateTime(createdAt) {
 function SafePayPage() {
 
   const queryClient = useQueryClient()
+  
   const [copyError, setCopyError] = useState('')
   const { register, control } = useForm({
     defaultValues: { search: '' },

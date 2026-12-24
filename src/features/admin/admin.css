@@ -1,14 +1,3 @@
-/*
-  Admin-only global styles. Imported only by AdminLayout.jsx.
-
-  The admin repo's file was just `@import "tailwindcss"`. That line is not repeated here:
-  RUBABA's src/index.css already loads Tailwind for the whole app, and a second Tailwind
-  build would override RUBABA's theme on the public site once the admin chunk has loaded.
-
-  RUBABA sets html { font-family: "Roboto Mono" } and maps font-sans to Roboto Mono.
-  The admin design uses Tailwind's default --font-sans (the value in tailwindcss/theme.css),
-  so that exact stack is restored inside .admin-root.
-*/
 .admin-root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }

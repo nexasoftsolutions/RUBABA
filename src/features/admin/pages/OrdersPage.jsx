@@ -1,6 +1,6 @@
-import { ArrowDownToLine, CheckCircle2, ChevronDown, Search } from 'lucide-react'
+import { CheckCircle2, ChevronDown, FileSpreadsheet, Search } from 'lucide-react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { exportCsv } from '@/features/admin/lib/exportOrdersCsv.js'
+import { exportOrdersExcel } from '@/features/admin/lib/exportOrdersExcel.js'
 import { useForm, useWatch } from 'react-hook-form'
 import { supabase } from '@/lib/supabaseClient'
 import { toast } from 'react-toastify'
@@ -200,7 +200,9 @@ async function sendOrderEmail(orderId) {
 }
 
 function OrdersPage() {
+
   const queryClient = useQueryClient()
+
   const { register, control } = useForm({
     defaultValues: {
       query: '',
@@ -209,6 +211,7 @@ function OrdersPage() {
       methodFilter: 'All Payment Methods',
     },
   })
+  
   const query = useWatch({ control, name: 'query' }) || ''
   const statusFilter = useWatch({ control, name: 'statusFilter' }) || 'All Confirmed Orders'
   const councilFilter = useWatch({ control, name: 'councilFilter' }) || 'All Union Councils'
@@ -386,8 +389,10 @@ function OrdersPage() {
           <h2 className="m-0 text-sm font-semibold text-[#12602a] sm:text-base">Confirmed Tree Orders</h2>
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-[#e7f4e9] px-2.5 py-1 text-[10px] font-semibold text-[#17632c]">{filteredOrders.length} orders shown</span>
-            <button className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#176b2d] px-2.5 text-[10px] font-semibold text-white sm:hidden" style={{ cursor: 'pointer' }} type="button" onClick={() => exportCsv(filteredOrders)}>
-              <ArrowDownToLine size={13} aria-hidden="true" /> CSV
+            <button className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#176b2d] px-2.5 text-[10px] font-semibold text-white sm:px-3" style={{ cursor: 'pointer' }} type="button" onClick={() => exportOrdersExcel(filteredOrders)}>
+              <FileSpreadsheet size={13} aria-hidden="true" />
+              <span className="sm:hidden">Excel</span>
+              <span className="hidden sm:inline">Export Excel (.xls)</span>
             </button>
           </div>
         </div>
@@ -434,9 +439,6 @@ function OrdersPage() {
                 />
               ))}
               {filteredOrders.length === 0 && <p className="m-0 px-2 py-8 text-center text-sm text-[#587264]">No confirmed orders match these filters.</p>}
-              <button className="inline-flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-[#eaf4ec] text-xs font-semibold text-[#176b2d]" style={{ cursor: 'pointer' }} type="button" onClick={() => exportCsv(filteredOrders)}>
-                <ArrowDownToLine size={14} aria-hidden="true" /> Export CSV
-              </button>
             </div>
           </>
         )}
