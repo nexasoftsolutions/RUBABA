@@ -1,14 +1,18 @@
-import { exportDashboardMonthlyReportExcel, exportOrdersExcel } from '@/features/admin/lib/exportOrdersExcel.js'
+import { exportDashboardMonthlyReportExcel, exportOrdersExcel } from '@/features/admin/lib/exportAdminExcel.js'
 import { Building2, CircleDollarSign, FileSpreadsheet, Leaf, Search, UsersRound } from 'lucide-react'
 import { getPendingSafePayCutoff } from '@/features/admin/lib/safepayQueries.js'
+import {
+  ADMIN_ALL_ORDERS_QUERY_KEY,
+  ADMIN_AREAS_QUERY_KEY,
+  CONFIRMED_ORDER_STATUSES,
+  fetchAllAdminOrders,
+} from '@/features/admin/lib/orderQueries.js'
 import { useForm, useWatch } from 'react-hook-form'
 import { NavLink, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabaseClient'
 import { useMemo } from 'react'
 
-const ORDER_PAGE_SIZE = 1000
-const CONFIRMED_ORDER_STATUSES = ['Paid', 'Confirmed', 'Planted']
 const EMPTY_LIST = []
 
 const statusStyles = {
@@ -17,22 +21,6 @@ const statusStyles = {
   Planted: 'bg-[#e7f4e9] text-[#17632c]',
   'Pending Payment': 'bg-[#fff0df] text-[#974d19]',
   Cancelled: 'bg-[#fce8e8] text-[#9b2c2c]',
-}
-
-async function fetchAllOrders() {
-  const orders = []
-
-  for (let from = 0; ; from += ORDER_PAGE_SIZE) {
-    const { data, error } = await supabase
-      .from('orders')
-      .select('id, order_code, full_name, union_council, trees, status, total_price, created_at')
-      .order('created_at', { ascending: false })
-      .range(from, from + ORDER_PAGE_SIZE - 1)
-
-    if (error) throw error
-    orders.push(...(data ?? []))
-    if (!data || data.length < ORDER_PAGE_SIZE) return orders
-  }
 }
 
 async function fetchRegisteredUserCount() {
@@ -117,13 +105,13 @@ function Dashboard() {
   const statusFilter = useWatch({ control, name: 'statusFilter' }) || 'All statuses'
 
   const ordersQuery = useQuery({
-    queryKey: ['admin-dashboard-orders'],
+    queryKey: ADMIN_ALL_ORDERS_QUERY_KEY,
     retry: false,
     refetchInterval: 60_000,
-    queryFn: fetchAllOrders,
+    queryFn: () => fetchAllAdminOrders(supabase),
   })
   const areasQuery = useQuery({
-    queryKey: ['admin-dashboard-areas'],
+    queryKey: ADMIN_AREAS_QUERY_KEY,
     retry: false,
     refetchInterval: 60_000,
     queryFn: async () => {

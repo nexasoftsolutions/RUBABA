@@ -9,7 +9,10 @@ import {
   PENDING_PAYMENTS_COUNT_QUERY_KEY,
   PENDING_PAYMENTS_QUERY_KEY,
 } from '@/features/admin/lib/safepayQueries.js'
-import { CONFIRMED_ORDERS_COUNT_QUERY_KEY } from '@/features/admin/lib/orderQueries.js'
+import {
+  ADMIN_ALL_ORDERS_QUERY_KEY,
+  CONFIRMED_ORDERS_COUNT_QUERY_KEY,
+} from '@/features/admin/lib/orderQueries.js'
 
 const EMPTY_PAYMENTS = []
 
@@ -90,6 +93,7 @@ function SafePayPage() {
         queryClient.invalidateQueries({ queryKey: PENDING_PAYMENTS_QUERY_KEY }),
         queryClient.invalidateQueries({ queryKey: PENDING_PAYMENTS_COUNT_QUERY_KEY }),
         queryClient.invalidateQueries({ queryKey: CONFIRMED_ORDERS_COUNT_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: ADMIN_ALL_ORDERS_QUERY_KEY }),
         queryClient.invalidateQueries({ queryKey: ['dashboard-orders', order.user_id] }),
         queryClient.invalidateQueries({ queryKey: ['dashboard-donation-totals', order.user_id] }),
       ])

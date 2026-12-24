@@ -9,7 +9,10 @@ function escapeXml(value) {
 
 function downloadExcelWorkbook(rows, fileName, sheetName) {
   const xmlRows = rows.map((row) => (
-    `<Row>${row.map((value) => `<Cell><Data ss:Type="String">${escapeXml(value)}</Data></Cell>`).join('')}</Row>`
+    `<Row>${row.map((value) => {
+      const type = typeof value === 'number' && Number.isFinite(value) ? 'Number' : 'String'
+      return `<Cell><Data ss:Type="${type}">${escapeXml(value)}</Data></Cell>`
+    }).join('')}</Row>`
   )).join('')
   const workbook = `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="${escapeXml(sheetName)}"><Table>${xmlRows}</Table></Worksheet></Workbook>`
   const url = URL.createObjectURL(new Blob([workbook], { type: 'application/vnd.ms-excel;charset=utf-8' }))
@@ -20,6 +23,10 @@ function downloadExcelWorkbook(rows, fileName, sheetName) {
   link.click()
   link.remove()
   window.setTimeout(() => URL.revokeObjectURL(url), 0)
+}
+
+export function exportExcelTable(rows, fileName, sheetName) {
+  downloadExcelWorkbook(rows, fileName, sheetName)
 }
 
 export function exportOrdersExcel(orders) {

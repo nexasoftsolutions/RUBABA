@@ -1,11 +1,12 @@
 import { CheckCircle2, ChevronDown, FileSpreadsheet, Search } from 'lucide-react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { exportOrdersExcel } from '@/features/admin/lib/exportOrdersExcel.js'
+import { exportOrdersExcel } from '@/features/admin/lib/exportAdminExcel.js'
 import { useForm, useWatch } from 'react-hook-form'
 import { supabase } from '@/lib/supabaseClient'
 import { toast } from 'react-toastify'
 import { useMemo } from 'react'
 import {
+  ADMIN_ALL_ORDERS_QUERY_KEY,
   CONFIRMED_ORDERS_QUERY_KEY,
   CONFIRMED_ORDER_STATUSES,
 } from '@/features/admin/lib/orderQueries.js'
@@ -248,7 +249,10 @@ function OrdersPage() {
     },
     onSuccess: () => toast.success('Order status updated.'),
     onError: (error) => toast.error(error.message || 'Could not update the order status.'),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: CONFIRMED_ORDERS_QUERY_KEY }),
+    onSettled: () => Promise.all([
+      queryClient.invalidateQueries({ queryKey: CONFIRMED_ORDERS_QUERY_KEY }),
+      queryClient.invalidateQueries({ queryKey: ADMIN_ALL_ORDERS_QUERY_KEY }),
+    ]),
   })
 
   const uploadProofMutation = useMutation({
