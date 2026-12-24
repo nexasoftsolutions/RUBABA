@@ -7,10 +7,14 @@ import {
   getPendingSafePayCutoff,
   PENDING_PAYMENTS_COUNT_QUERY_KEY,
 } from '@/features/admin/lib/safepayQueries.js'
+import {
+  CONFIRMED_ORDERS_COUNT_QUERY_KEY,
+  CONFIRMED_ORDER_STATUSES,
+} from '@/features/admin/lib/orderQueries.js'
 
 const navigation = [
   { label: 'Dashboard', to: '/admin/dashboard', Icon: LayoutDashboard },
-  { label: 'Orders & Planting', to: '/admin/orders', Icon: ClipboardList, count: '38' },
+  { label: 'Orders & Planting', to: '/admin/orders', Icon: ClipboardList },
   { label: 'Trees', to: '/admin/trees', Icon: Sprout },
   { label: 'Areas (UCs)', to: '/admin/areas', Icon: Building2 },
   { label: 'Volunteers', to: '/admin/volunteers', Icon: UsersRound },
@@ -45,6 +49,21 @@ function Sidebar({ isOpen, onClose }) {
         .select('id', { count: 'exact', head: true })
         .eq('status', 'Pending Payment')
         .lt('created_at', getPendingSafePayCutoff())
+
+      if (error) throw error
+      return count ?? 0
+    },
+  })
+
+  const confirmedOrdersCountQuery = useQuery({
+    queryKey: CONFIRMED_ORDERS_COUNT_QUERY_KEY,
+    retry: false,
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from('orders')
+        .select('id', { count: 'exact', head: true })
+        .in('status', CONFIRMED_ORDER_STATUSES)
 
       if (error) throw error
       return count ?? 0
@@ -96,6 +115,19 @@ function Sidebar({ isOpen, onClose }) {
             <Icon size={16} aria-hidden="true" />
             <span className="text-[13px]">{label}</span>
             {count && <span className={`ml-auto rounded-full px-1.75 py-0.75 text-[10px] font-bold ${warning ? 'bg-[#fff0df] text-[#a45b20]' : 'bg-[#e4f2e7] text-[#176b2d]'}`}>{count}</span>}
+            {label === 'Orders & Planting' && (
+              <span
+                className={`ml-auto rounded-full px-1.75 py-0.75 text-[10px] font-bold ${confirmedOrdersCountQuery.isError || confirmedOrdersCountQuery.data > 0 ? 'bg-[#fff0df] text-[#a45b20]' : 'bg-[#e4f2e7] text-[#176b2d]'}`}
+                aria-label={
+                  confirmedOrdersCountQuery.isError
+                    ? `Could not load confirmed orders count: ${confirmedOrdersCountQuery.error.message}`
+                    : `${confirmedOrdersCountQuery.data ?? 0} confirmed orders`
+                }
+                title={confirmedOrdersCountQuery.isError ? confirmedOrdersCountQuery.error.message : undefined}
+              >
+                {confirmedOrdersCountQuery.isLoading ? '…' : confirmedOrdersCountQuery.isError ? '!' : confirmedOrdersCountQuery.data}
+              </span>
+            )}
             {label === 'SafePay' && (
               <span
                 className={`ml-auto rounded-full px-1.75 py-0.75 text-[10px] font-bold ${pendingSafePayCountQuery.isError || pendingSafePayCountQuery.data > 0 ? 'bg-[#fff0df] text-[#a45b20]' : 'bg-[#e4f2e7] text-[#176b2d]'}`}

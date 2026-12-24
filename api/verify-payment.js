@@ -7,7 +7,6 @@ import {
   paidAmountMatches,
   readOrderId,
 } from './payment-match.js';
-import { sendOrderConfirmationEmail } from '../server/orderConfirmationEmail.js';
 
 const SAFEPAY_ENVIRONMENTS = {
   sandbox: 'https://sandbox.api.getsafepay.com',
@@ -117,9 +116,6 @@ export default async function handler(req, res) {
     if (!order) return res.status(404).json({ error: 'Order not found.' });
 
     if (order.status === 'Paid' || order.status === 'Confirmed') {
-      if (order.status === 'Paid') {
-        await sendOrderConfirmationEmail(adminSupabase, order.id);
-      }
       return res.status(200).json({ status: order.status });
     }
     if (order.status !== 'Pending Payment') {
@@ -236,7 +232,6 @@ export default async function handler(req, res) {
       }
     }
 
-    await sendOrderConfirmationEmail(adminSupabase, order.id);
     return res.status(200).json({ status: 'Paid' });
   } catch (error) {
     console.error('Unable to verify SafePay payment:', error);

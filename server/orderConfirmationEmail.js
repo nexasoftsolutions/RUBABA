@@ -353,6 +353,9 @@ export async function sendOrderConfirmationEmail(supabase, orderId, { idempotenc
   if (!order || !['Paid', 'Confirmed', 'Planted'].includes(order.status)) {
     throw new Error('Cannot send an order confirmation before the order is confirmed.');
   }
+  if (!order.planting_proof_path) {
+    throw new Error('Upload a plantation proof before sending the confirmation email.');
+  }
 
   let recipientEmail = order.email;
   if (!recipientEmail) {

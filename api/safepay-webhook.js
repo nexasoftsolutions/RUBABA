@@ -9,7 +9,6 @@ import {
   readOrderId,
   readTrackerToken,
 } from './payment-match.js';
-import { sendOrderConfirmationEmail } from '../server/orderConfirmationEmail.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -173,7 +172,6 @@ export default async function handler(req, res) {
       }
     }
 
-    await sendOrderConfirmationEmail(supabase, order.id);
     console.log('SafePay webhook: order marked Paid:', order.id);
     return res.status(200).json({ received: true });
   } catch (error) {
