@@ -10,6 +10,7 @@ const pageDetails = {
   '/admin/trees': { title: 'Trees Catalog', description: 'Add new tree species with pricing and descriptions, or manage previously added trees.', showAction: false },
   '/admin/areas': { title: 'Areas & Union Councils', description: 'Add new Union Councils or cities and manage active plantation areas.', showAction: false },
   '/admin/volunteers': { title: 'Volunteer Applications', description: 'Review volunteer sign-ups, contact applicants on WhatsApp, or delete requests.', showAction: false },
+  '/admin/applications': { title: 'Contact Applications', description: 'Review contact form submissions, approve requests, contact applicants on WhatsApp, or delete submissions.', showAction: false },
   '/admin/safepay': { title: 'SafePay Pending Payments', description: 'Orders stuck in Pending Payment for more than 10 minutes. Re-verify trackers or record manual settlement.', showAction: false },
   '/admin/reports': { title: 'Monthly Reports', description: 'Export monthly donation and plantation summaries in CSV or Excel format.', showAction: false },
 }

@@ -1,12 +1,12 @@
 import { PageHero, SectionNav, Section, SectionHeading, ImageCard, RevealGroup, RevealItem, Reveal, GoTopButton } from '@/components/PageKit';
 import { ArrowRight, Trees, Users, Megaphone, Mail, Sprout, HeartHandshake, GraduationCap, Gift, Wheat, HandCoins } from 'lucide-react';
 import { useScrollToSlug } from '@/hooks/useScrollToSlug';
+import LandingPage from '@/features/home/LandingPage';
 import { useMutation } from '@tanstack/react-query';
 import { PK, pkImg } from '@/data/pakistanImages';
 import { useLocation, Link } from 'react-router';
 import { supabase } from '@/lib/supabaseClient';
 import { useRouteId } from '@/hooks/useRouteId';
-import LandingPage from '@/features/home/LandingPage';
 import { routePaths } from '@/data/navMenu';
 import { useForm } from 'react-hook-form';
 import PageSeo from '@/components/PageSeo';
@@ -95,6 +95,17 @@ const contactReasons = [
   'Media & Press',
 ];
 
+function normalizePakistaniPhone(value) {
+  let digits = value.replace(/\D/g, '');
+  if (digits.startsWith('0092')) {
+    digits = digits.slice(4);
+  } else if (digits.startsWith('92')) {
+    digits = digits.slice(2);
+  }
+  if (digits.startsWith('0')) digits = digits.slice(1);
+  return digits;
+}
+
 function RaisedHandIcon() {
   return (
     <svg
@@ -116,6 +127,7 @@ function RaisedHandIcon() {
 }
 
 export default function EngageMore() {
+  
   const slug = useLocation().pathname.split('/')[2];
   const routeId = useRouteId();
   const [title, description] = ENGAGE_SEO[slug] || [
@@ -126,9 +138,9 @@ export default function EngageMore() {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
-    mode: 'onBlur',
+    mode: 'onChange',
     defaultValues: {
       full_name: '',
       city: '',
@@ -158,7 +170,7 @@ export default function EngageMore() {
       full_name: values.full_name.trim(),
       city: values.city.trim(),
       email: values.email.trim().toLowerCase(),
-      phone: `+92 ${values.phone.trim()}`,
+      phone: `+92 ${normalizePakistaniPhone(values.phone)}`,
       organization: values.organization.trim() || null,
       reason: values.reason,
       message: values.message.trim() || null,
@@ -397,6 +409,7 @@ export default function EngageMore() {
                       required: 'Enter your full name.',
                       minLength: { value: 2, message: 'Name must be at least 2 characters.' },
                       maxLength: { value: 120, message: 'Name must be 120 characters or fewer.' },
+                      validate: (value) => value.trim().length >= 2 || 'Name must be at least 2 characters.',
                     })}
                     type="text"
                     autoComplete="name"
@@ -412,6 +425,7 @@ export default function EngageMore() {
                       required: 'Enter your city.',
                       minLength: { value: 2, message: 'City must be at least 2 characters.' },
                       maxLength: { value: 120, message: 'City must be 120 characters or fewer.' },
+                      validate: (value) => value.trim().length >= 2 || 'City must be at least 2 characters.',
                     })}
                     type="text"
                     autoComplete="address-level2"
@@ -447,13 +461,18 @@ export default function EngageMore() {
                     <input
                       {...register('phone', {
                         required: 'Enter your phone number.',
-                        pattern: {
-                            value: /^(?=(?:.*\d){7,})[0-9\s()-]{7,20}$/,
-                          message: 'Enter a valid phone number.',
+                        validate: (value) => {
+                          const trimmed = value.trim();
+                          if (!/^\+?[0-9\s()-]+$/.test(trimmed)) {
+                            return 'Enter a valid phone number.';
+                          }
+                          return normalizePakistaniPhone(trimmed).length === 10
+                            || 'Enter a valid 10-digit Pakistani mobile number.';
                         },
                       })}
                       type="tel"
                       autoComplete="tel"
+                      placeholder="e.g. 300 1234567"
                       className="h-full w-full bg-white px-3 text-sm font-normal normal-case tracking-normal text-gray-900 focus:outline-none"
                       aria-invalid={Boolean(errors.phone)}
                     />
@@ -526,8 +545,8 @@ export default function EngageMore() {
 
               <button
                 type="submit"
-                disabled={contactMutation.isPending}
-                className="h-12 w-full rounded-full bg-[#09150E] text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#050C08] focus:outline-none focus:ring-2 focus:ring-white/50 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+                disabled={!isValid || contactMutation.isPending}
+                className="h-12 w-full cursor-pointer rounded-full bg-[#09150E] text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#050C08] focus:outline-none focus:ring-2 focus:ring-white/50 disabled:cursor-not-allowed disabled:bg-gray-400 disabled:text-gray-100 disabled:opacity-100 disabled:hover:bg-gray-400 sm:text-sm"
               >
                 {contactMutation.isPending ? 'Submitting…' : 'Submit'}
               </button>

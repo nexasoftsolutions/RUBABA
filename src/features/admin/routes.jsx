@@ -5,6 +5,7 @@ import ReportsPage from './pages/ReportsPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
 import TreesPage from './pages/TreesPage.jsx'
 import AreasPage from './pages/AreasPage.jsx'
+import ApplicationsPage from './pages/ApplicationsPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import AdminLayout from './AdminLayout.jsx'
@@ -22,6 +23,7 @@ function AdminRoutes() {
           <Route path="trees/:id?" element={<TreesPage />} />
           <Route path="areas/:id?" element={<AreasPage />} />
           <Route path="volunteers/:id?" element={<VolunteersPage />} />
+          <Route path="applications/:id?" element={<ApplicationsPage />} />
           <Route path="safepay/:id?" element={<SafePayPage />} />
           <Route path="reports/:id?" element={<ReportsPage />} />
         </Route>

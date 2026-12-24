@@ -1,12 +1,7 @@
+import { ADMIN_ALL_ORDERS_QUERY_KEY, ADMIN_AREAS_QUERY_KEY, CONFIRMED_ORDER_STATUSES, fetchAllAdminOrders } from '@/features/admin/lib/orderQueries.js'
 import { exportDashboardMonthlyReportExcel, exportOrdersExcel } from '@/features/admin/lib/exportAdminExcel.js'
 import { Building2, CircleDollarSign, FileSpreadsheet, Leaf, Search, UsersRound } from 'lucide-react'
 import { getPendingSafePayCutoff } from '@/features/admin/lib/safepayQueries.js'
-import {
-  ADMIN_ALL_ORDERS_QUERY_KEY,
-  ADMIN_AREAS_QUERY_KEY,
-  CONFIRMED_ORDER_STATUSES,
-  fetchAllAdminOrders,
-} from '@/features/admin/lib/orderQueries.js'
 import { useForm, useWatch } from 'react-hook-form'
 import { NavLink, useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
@@ -137,6 +132,20 @@ function Dashboard() {
       return data ?? []
     },
   })
+  const contactApplicationsQuery = useQuery({
+    queryKey: ['admin-dashboard-contact-applications'],
+    retry: false,
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from('contact_submissions')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'pending')
+
+      if (error) throw error
+      return count ?? 0
+    },
+  })
   const userCountQuery = useQuery({
     queryKey: ['admin-dashboard-user-count'],
     retry: false,
@@ -147,6 +156,7 @@ function Dashboard() {
   const orders = ordersQuery.data ?? EMPTY_LIST
   const areas = areasQuery.data ?? EMPTY_LIST
   const volunteers = volunteersQuery.data ?? EMPTY_LIST
+  const pendingContactApplications = contactApplicationsQuery.data ?? 0
   const analytics = useMemo(() => {
     const now = new Date()
     const todayStart = getDateStart(now)
@@ -238,6 +248,7 @@ function Dashboard() {
     ['Orders', ordersQuery.error],
     ['Areas', areasQuery.error],
     ['Volunteers', volunteersQuery.error],
+    ['Contact applications', contactApplicationsQuery.error],
     ['Registered users', userCountQuery.error],
   ].filter(([, error]) => error)
 
@@ -362,8 +373,8 @@ function Dashboard() {
         <article className="min-w-0 rounded-2xl border border-[#e8eee9]/70 bg-white p-4 shadow-[0_5px_18px_rgb(22_57_37/5%)] sm:p-5">
           <div className="mb-3 flex min-h-7.5 items-center justify-between gap-3">
             <h2 className="m-0 text-[15px] font-semibold tracking-tight text-[#12602a] sm:text-[17px]">Operations Queue</h2>
-            <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold leading-tight ${analytics.pendingSafePayCount || analytics.pendingVolunteers ? 'bg-[#fff0df] text-[#974d19]' : 'bg-[#e7f4e9] text-[#17632c]'}`}>
-              {analytics.pendingSafePayCount || analytics.pendingVolunteers ? 'Needs Review' : 'Up to date'}
+            <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold leading-tight ${analytics.pendingSafePayCount || analytics.pendingVolunteers || pendingContactApplications ? 'bg-[#fff0df] text-[#974d19]' : 'bg-[#e7f4e9] text-[#17632c]'}`}>
+              {analytics.pendingSafePayCount || analytics.pendingVolunteers || pendingContactApplications ? 'Needs Review' : 'Up to date'}
             </span>
           </div>
           <div className="flex flex-col gap-2.5">
@@ -386,6 +397,19 @@ function Dashboard() {
                 <span className="text-[10px] text-[#587264] sm:text-[11px]">Awaiting admin approval</span>
               </div>
               <NavLink className="shrink-0 rounded-[8px] bg-[#eaf4ec] px-2.5 py-2 text-[10px] font-semibold text-[#176b2d] no-underline" to={`/admin/volunteers/${id}`}>
+                Review
+              </NavLink>
+            </div>
+            <div className="flex min-h-16 items-center justify-between gap-2 rounded-[12px] bg-[#f5f8f6] p-2.5 sm:p-3">
+              <div className="flex min-w-0 flex-col gap-1">
+                <strong className="text-[11px] font-semibold sm:text-xs">
+                  {contactApplicationsQuery.isLoading
+                    ? 'Loading contact applications…'
+                    : `${formatNumber(pendingContactApplications)} Contact Applications`}
+                </strong>
+                <span className="text-[10px] text-[#587264] sm:text-[11px]">Awaiting admin approval</span>
+              </div>
+              <NavLink className="shrink-0 rounded-[8px] bg-[#eaf4ec] px-2.5 py-2 text-[10px] font-semibold text-[#176b2d] no-underline" to={`/admin/applications/${id}`}>
                 Review
               </NavLink>
             </div>

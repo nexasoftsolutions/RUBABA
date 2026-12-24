@@ -422,7 +422,7 @@ export default function HomePage({ headerOnly = false, children }) {
             )}
           </button>
 
-          <span className="hidden sm:inline font-label text-sm md:text-base font-bold uppercase leading-tight">
+          <span className="hidden md:inline font-label text-sm md:text-base font-bold uppercase leading-tight">
             Plant or gift a tree
           </span>
 
@@ -430,7 +430,7 @@ export default function HomePage({ headerOnly = false, children }) {
             <div
               role="group"
               aria-label="Language toggle"
-              className="hidden sm:inline-flex items-center p-1 rounded-full bg-on-primary/10 border border-on-primary/20"
+              className="hidden md:inline-flex items-center p-1 rounded-full bg-on-primary/10 border border-on-primary/20"
             >
               <button
                 type="button"
@@ -460,10 +460,19 @@ export default function HomePage({ headerOnly = false, children }) {
 
             <Link
               to={`/auth/login/${id}`}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 sm:px-4 min-h-10 rounded-full text-on-primary hover:bg-on-primary/10 font-label text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-on-primary"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 sm:px-4 min-h-10 rounded-full text-on-primary hover:bg-on-primary/10 font-label text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-on-primary"
             >
               <User className="w-4 h-4" aria-hidden="true" />
               <span>{t.myTreesLink}</span>
+            </Link>
+
+            <Link
+              to={id ? `/track-order/${id}` : '/track-order'}
+              aria-label="Track your order"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full px-2 sm:px-3 font-label text-xs font-semibold text-on-primary transition-colors duration-150 hover:bg-on-primary/10 focus-visible:outline-2 focus-visible:outline-on-primary"
+            >
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden md:inline">Track Order</span>
             </Link>
 
             <Link
@@ -471,7 +480,7 @@ export default function HomePage({ headerOnly = false, children }) {
               className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 min-h-10 rounded-full bg-on-primary text-primary hover:bg-primary-container font-label text-xs sm:text-sm font-semibold transition-colors duration-150 shadow-sm"
             >
               <Trees className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">{t.donateCta}</span>
+              <span className="hidden md:inline">{t.donateCta}</span>
             </Link>
           </div>
         </div>
@@ -551,6 +560,14 @@ export default function HomePage({ headerOnly = false, children }) {
                   className="px-2 py-2 font-label text-sm font-semibold text-on-primary hover:underline"
                 >
                   {t.volunteerCta}
+                </Link>
+                <Link
+                  to={id ? `/track-order/${id}` : '/track-order'}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full px-2 font-label text-sm font-semibold text-on-primary transition-colors hover:bg-on-primary/10"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  Track Order
                 </Link>
               </div>
             </div>
@@ -636,6 +653,13 @@ export default function HomePage({ headerOnly = false, children }) {
                 })}
               </nav>
               <div className="flex flex-col gap-1 border-t border-outline-variant pt-4">
+                <Link
+                  to={id ? `/track-order/${id}` : '/track-order'}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="rounded-xl px-4 py-2.5 font-label text-sm font-semibold text-primary hover:bg-primary-container"
+                >
+                  Track Order
+                </Link>
                 <Link
                   to="/#how-it-works"
                   onClick={() => setIsMobileMenuOpen(false)}

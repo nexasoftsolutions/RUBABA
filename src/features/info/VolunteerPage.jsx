@@ -1,11 +1,11 @@
 import { ArrowLeft, CheckCircle2, Clock3, Leaf, MapPin, Minus, Plus } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabaseClient";
+import PageSeo from "@/components/PageSeo";
 import { useForm } from "react-hook-form";
+import Footer from "@/components/Footer";
 import { Link } from "react-router";
 import { useState } from "react";
-import PageSeo from "@/components/PageSeo";
-import Footer from "@/components/Footer";
 
 const faqs = [
   {

@@ -1,4 +1,4 @@
-import { Building2, ClipboardList, FileText, LayoutDashboard, LogOut, Sprout, UsersRound, WalletCards, X } from 'lucide-react'
+import { Building2, ClipboardCheck, ClipboardList, FileText, LayoutDashboard, LogOut, Sprout, UsersRound, WalletCards, X } from 'lucide-react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { NavLink, useNavigate, useParams } from 'react-router'
 import { supabase } from '@/lib/supabaseClient'
@@ -18,6 +18,7 @@ const navigation = [
   { label: 'Trees', to: '/admin/trees', Icon: Sprout },
   { label: 'Areas (UCs)', to: '/admin/areas', Icon: Building2 },
   { label: 'Volunteers', to: '/admin/volunteers', Icon: UsersRound },
+  { label: 'Applications', to: '/admin/applications', Icon: ClipboardCheck },
   { label: 'SafePay', to: '/admin/safepay', Icon: WalletCards, warning: true },
   { label: 'Reports', to: '/admin/reports', Icon: FileText },
 ]
@@ -64,6 +65,20 @@ function Sidebar({ isOpen, onClose }) {
         .from('orders')
         .select('id', { count: 'exact', head: true })
         .in('status', CONFIRMED_ORDER_STATUSES)
+
+      if (error) throw error
+      return count ?? 0
+    },
+  })
+
+  const applicationsCountQuery = useQuery({
+    queryKey: ['contact-submissions-count', 'admin'],
+    retry: false,
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from('contact_submissions')
+        .select('id', { count: 'exact', head: true })
 
       if (error) throw error
       return count ?? 0
@@ -139,6 +154,19 @@ function Sidebar({ isOpen, onClose }) {
                 title={pendingSafePayCountQuery.isError ? pendingSafePayCountQuery.error.message : undefined}
               >
                 {pendingSafePayCountQuery.isLoading ? '…' : pendingSafePayCountQuery.isError ? '!' : pendingSafePayCountQuery.data}
+              </span>
+            )}
+            {label === 'Applications' && (
+              <span
+                className={`ml-auto rounded-full px-1.75 py-0.75 text-[10px] font-bold ${applicationsCountQuery.isError || applicationsCountQuery.data > 0 ? 'bg-[#fff0df] text-[#a45b20]' : 'bg-[#e4f2e7] text-[#176b2d]'}`}
+                aria-label={
+                  applicationsCountQuery.isError
+                    ? `Could not load applications count: ${applicationsCountQuery.error.message}`
+                    : `${applicationsCountQuery.data ?? 0} contact applications`
+                }
+                title={applicationsCountQuery.isError ? applicationsCountQuery.error.message : undefined}
+              >
+                {applicationsCountQuery.isLoading ? '…' : applicationsCountQuery.isError ? '!' : applicationsCountQuery.data}
               </span>
             )}
           </NavLink>

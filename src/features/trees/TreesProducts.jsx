@@ -1,4 +1,4 @@
-import { Trees, User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight } from "lucide-react";
+import { Trees, User, LogOut, ShoppingBag, ShoppingCart, Plus, Minus, ArrowRight, MapPin } from "lucide-react";
 import { changeCartItem, clearCart } from "@/store/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useState, useEffect, useMemo } from "react";
@@ -140,9 +140,23 @@ export default function TreesProducts() {
                 >
                   My Planted Trees
                 </Link>
+                <Link
+                  to={`/track-order/${routeId}`}
+                  className="inline-flex items-center gap-1.5 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  Track Order
+                </Link>
               </nav>
 
               <div className="relative flex items-center gap-2 sm:gap-3 max-[359px]:gap-1.5 shrink-0">
+                <Link
+                  to={`/track-order/${routeId}`}
+                  aria-label="Track your order"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-low text-on-surface-container transition-colors hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </Link>
                 <div
                   onPointerDown={(event) => event.stopPropagation()}
                 >

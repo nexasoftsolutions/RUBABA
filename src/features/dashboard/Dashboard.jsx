@@ -289,9 +289,24 @@ export default function Dashboard() {
             >
               My Planted Trees
             </Link>
+            <Link
+              to={`/track-order/${routeId}`}
+              className="inline-flex items-center gap-1.5 font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary"
+            >
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              Track Order
+            </Link>
           </nav>
 
-          <div className="relative flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="relative flex items-center gap-1 sm:gap-3 shrink-0">
+            <Link
+              to={`/track-order/${routeId}`}
+              aria-label="Track your order"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full bg-surface-container-low px-2 font-label text-xs font-semibold text-on-surface-container transition-colors hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-primary sm:px-3 md:hidden"
+            >
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Track Order</span>
+            </Link>
             <div
               onPointerDown={(event) => event.stopPropagation()}
             >
@@ -314,7 +329,7 @@ export default function Dashboard() {
             <Link
               to={`/donate-tree/${routeId}`}
               aria-label="Donate a Tree"
-              className="inline-flex min-w-10 items-center justify-center hover:cursor-pointer gap-1.5 px-3 sm:px-5 min-h-10 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary shadow-sm"
+              className="inline-flex min-w-10 items-center justify-center hover:cursor-pointer gap-1.5 px-2 sm:px-5 min-h-10 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary shadow-sm"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Donate a Tree</span>

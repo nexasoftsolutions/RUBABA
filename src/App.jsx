@@ -8,6 +8,7 @@ import ForgotPassword from "@/features/auth/ForgotPassword"
 import TreesProducts from "@/features/trees/TreesProducts"
 import VolunteerPage from "@/features/info/VolunteerPage"
 import ThankYouPage from "@/features/trees/ThankyouPage"
+import TrackOrderPage from "@/features/trees/TrackOrderPage"
 import { useAuthSession } from "./hooks/useAuthSession"
 import PaymentPage from "@/features/trees/PaymentPage"
 import Dashboard from "@/features/dashboard/Dashboard"
@@ -86,6 +87,7 @@ const App = () => {
         <Route path="/select-details/:id" element={<SelectDetailsPage/>} />
         <Route path="/process-payment/:id" element={<PaymentPage/>} />
         <Route path="/thankyou/:id" element={<ThankYouPage/>} />
+        <Route path="/track-order/:id?" element={<TrackOrderPage/>} />
 
         <Route path="/admin/*" element={<Suspense fallback={null}><AdminRoutes/></Suspense>} />
       </Routes>

@@ -390,6 +390,14 @@ export default function ThankYouPage() {
                   {copied ? 'Copied!' : 'Copy'}
                 </span>
               </button>
+
+              <Link
+                to={`/track-order/${routeId}?order=${encodeURIComponent(orderId === 'Unavailable' ? '' : orderId)}`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-primary px-5 text-sm font-semibold text-primary transition-colors hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <Trees className="h-4 w-4" aria-hidden="true" />
+                Track your order
+              </Link>
             </section>
 
             <article
