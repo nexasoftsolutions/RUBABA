@@ -22,6 +22,7 @@ export default function PaymentPage() {
   const { user, loading: isAuthLoading } = useAuthSession();
 
   const pendingOrderRef = useRef(null);
+  const [verifiedOrder, setVerifiedOrder] = useState(null);
 
   const stateData = location.state || {};
   const selectedArea = stateData.unionCouncil || "";
@@ -29,18 +30,22 @@ export default function PaymentPage() {
     Array.isArray(stateData.selectedTrees) && stateData.selectedTrees.length > 0
       ? stateData.selectedTrees
       : cartItems;
-  const selectedTrees = sourceTrees.map((tree) => ({
+  const requestedTrees = sourceTrees.map((tree) => ({
     ...tree,
     qty: Number(tree.qty) || 0,
     price: Number(tree.price) || 0,
   }));
+  const selectedTrees = verifiedOrder?.trees || requestedTrees;
   const stateTotalPrice = Number(stateData.totalPrice);
-  const totalPrice =
+  const requestedTotalPrice =
     stateData.totalPrice !== undefined &&
     stateData.totalPrice !== null &&
     Number.isFinite(stateTotalPrice)
       ? stateTotalPrice
-      : selectedTrees.reduce((total, tree) => total + tree.qty * tree.price, 0);
+      : requestedTrees.reduce((total, tree) => total + tree.qty * tree.price, 0);
+  const totalPrice = verifiedOrder
+    ? Number(verifiedOrder.total_price)
+    : requestedTotalPrice;
   const hasOrderData =
     Boolean(selectedArea) &&
     selectedTrees.some((tree) => tree.qty > 0) &&
@@ -88,8 +93,7 @@ export default function PaymentPage() {
       const signature = JSON.stringify({
         user: user.id,
         area: selectedArea,
-        trees: selectedTrees.map((t) => [t.id ?? t.name, t.qty, t.price]),
-        totalPrice,
+        trees: requestedTrees.map((tree) => [tree.id, tree.qty]),
         method,
         phone: orderPhone,
       });
@@ -97,18 +101,14 @@ export default function PaymentPage() {
       let orderId;
       if (pendingOrderRef.current?.signature === signature) {
         orderId = pendingOrderRef.current.orderId;
+        setVerifiedOrder(pendingOrderRef.current.order);
       } else {
-        const paymentOrderCode = `TREE-${new Date().getFullYear()}-${crypto.randomUUID()}`;
         const orderPayload = {
           ...stateData,
-          orderId: paymentOrderCode,
           fullName: stateData.fullName || user.user_metadata?.full_name || "",
           phone: orderPhone,
           unionCouncil: selectedArea,
-          selectedTrees,
-          totalPrice,
-          paymentMethod: method,
-          status: "Pending Payment",
+          selectedTrees: requestedTrees,
         };
         const { data: order, error: orderError } =
           await createOrder(orderPayload);
@@ -116,7 +116,8 @@ export default function PaymentPage() {
         if (!order?.id) throw new Error("The pending order could not be saved.");
 
         orderId = order.id;
-        pendingOrderRef.current = { signature, orderId };
+        setVerifiedOrder(order);
+        pendingOrderRef.current = { signature, orderId, order };
       }
 
       const response = await fetch("/api/create-payment", {
@@ -127,7 +128,6 @@ export default function PaymentPage() {
         },
         body: JSON.stringify({
           orderId,
-          amount: totalPrice,
           method,
           routeId,
         }),

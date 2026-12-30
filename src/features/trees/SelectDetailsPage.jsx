@@ -81,7 +81,6 @@ export default function SelectDetailsPage() {
     if (isFreeOrder) {
       const freeOrderPayload = {
         ...orderPayload,
-        orderId: `TREE-${new Date().getFullYear()}-${crypto.randomUUID()}`,
       };
 
       const { data, error } = await createOrder(freeOrderPayload);
@@ -94,7 +93,13 @@ export default function SelectDetailsPage() {
 
       dispatch(clearCart());
       navigate(`/thankyou/${routeId}`, {
-        state: { ...freeOrderPayload, dbRecord: data },
+        state: {
+          ...freeOrderPayload,
+          orderId: data.order_code || data.id,
+          totalPrice: data.total_price,
+          selectedTrees: data.trees,
+          dbRecord: data,
+        },
       });
     } else {
       navigate(`/process-payment/${routeId}`, { state: orderPayload });

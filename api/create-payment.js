@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   const accessToken = authorization.startsWith('Bearer ')
     ? authorization.slice('Bearer '.length)
     : '';
-  const { orderId, amount: requestedAmount, method, routeId } = req.body || {};
+  const { orderId, method, routeId } = req.body || {};
 
   if (!accessToken) {
     return res.status(401).json({ error: 'Sign in to start payment.' });
@@ -110,13 +110,6 @@ export default async function handler(req, res) {
     if (!Number.isFinite(amountPkr) || amountPkr <= 0) {
       return res.status(400).json({ error: 'Order amount is invalid.' });
     }
-    if (
-      !Number.isFinite(Number(requestedAmount)) ||
-      Math.round(Number(requestedAmount) * 100) !== Math.round(amountPkr * 100)
-    ) {
-      return res.status(409).json({ error: 'Order amount has changed. Please retry.' });
-    }
-
     const gatewayResponse = await fetch(`${safepay.api}/order/payments/v3/`, {
       method: 'POST',
       headers: {
