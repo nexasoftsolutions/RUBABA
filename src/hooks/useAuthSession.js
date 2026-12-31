@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router';
 
 const SESSION_DURATION_MS = 3 * 60 * 60 * 1000;
 const ADMIN_SESSION_DURATION_MS = 2 * 24 * 60 * 60 * 1000;
-const LEGACY_LOGIN_TIME_KEY = 'sabz_login_time';
-const loginTimeKey = (userId) => `sabz_login_time:${userId}`;
+const LEGACY_LOGIN_TIME_KEY = 'rubaba_login_time';
+const loginTimeKey = (userId) => `rubaba_login_time:${userId}`;
 const sessionDuration = (user) =>
   user?.app_metadata?.role === 'admin'
     ? ADMIN_SESSION_DURATION_MS

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
+import { useEffect, useState } from 'react';
 
 export function usePublicDonatedTreeCount(enabled = true) {
   const [donatedTreeCount, setDonatedTreeCount] = useState(null);

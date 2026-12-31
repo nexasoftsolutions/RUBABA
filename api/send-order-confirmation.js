@@ -1,7 +1,7 @@
-import process from 'node:process';
-import { randomUUID } from 'node:crypto';
-import { createClient } from '@supabase/supabase-js';
 import { sendOrderConfirmationEmail } from '../server/orderConfirmationEmail.js';
+import { createClient } from '@supabase/supabase-js';
+import { randomUUID } from 'node:crypto';
+import process from 'node:process';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

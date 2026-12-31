@@ -1,14 +1,8 @@
-import { Buffer } from 'node:buffer';
-import crypto from 'node:crypto';
-import process from 'node:process';
+import { findOrderForPayment, markOrderPaid, paidAmountMatches, readOrderId, readTrackerToken } from './payment-match.js';
 import { createClient } from '@supabase/supabase-js';
-import {
-  findOrderForPayment,
-  markOrderPaid,
-  paidAmountMatches,
-  readOrderId,
-  readTrackerToken,
-} from './payment-match.js';
+import { Buffer } from 'node:buffer';
+import process from 'node:process';
+import crypto from 'node:crypto';
 
 export const config = { api: { bodyParser: false } };
 
@@ -75,9 +69,6 @@ export default async function handler(req, res) {
     keys: Object.keys(data || {}),
   });
 
-  // SafePay marks captured payments with payment.succeeded. The state may be
-  // on the event or on a nested tracker, and metadata.order_id may be a string
-  // or { value }.
   const eventType = String(event?.type || '').toLowerCase();
   const tracker =
     readTrackerToken(data?.tracker) ||
@@ -142,8 +133,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ received: true });
     }
 
-    // Safety check: the paid amount must match the order. SafePay may report
-    // it in rupees or in paisa, so accept either.
     const amountMatches = paidAmountMatches(data, Number(order.total_price));
     if (amountMatches !== true) {
       console.error('SafePay webhook amount mismatch:', {
@@ -175,7 +164,6 @@ export default async function handler(req, res) {
     console.log('SafePay webhook: order marked Paid:', order.id);
     return res.status(200).json({ received: true });
   } catch (error) {
-    // A non-2xx response makes SafePay retry the delivery.
     console.error('SafePay webhook could not finish payment processing:', error);
     return res.status(500).json({ error: 'Could not finish payment confirmation.' });
   }

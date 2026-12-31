@@ -1,5 +1,5 @@
-import process from 'node:process';
 import { createClient } from '@supabase/supabase-js';
+import process from 'node:process';
 
 const USERS_PER_PAGE = 1000;
 

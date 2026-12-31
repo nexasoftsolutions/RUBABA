@@ -1,12 +1,6 @@
-import process from 'node:process';
+import { findOrderForPayment, markOrderPaid, normalizeReporterPayment, paidAmountMatches, readOrderId } from './payment-match.js';
 import { createClient } from '@supabase/supabase-js';
-import {
-  findOrderForPayment,
-  markOrderPaid,
-  normalizeReporterPayment,
-  paidAmountMatches,
-  readOrderId,
-} from './payment-match.js';
+import process from 'node:process';
 
 const SAFEPAY_ENVIRONMENTS = {
   sandbox: 'https://sandbox.api.getsafepay.com',

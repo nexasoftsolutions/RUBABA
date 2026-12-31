@@ -1,6 +1,6 @@
+import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import process from 'node:process';
-import { createClient } from '@supabase/supabase-js';
 
 const MAX_ORDER_ITEMS = 30;
 const MAX_ITEM_QUANTITY = 500;
